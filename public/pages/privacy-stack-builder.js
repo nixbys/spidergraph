@@ -186,7 +186,7 @@ const DATA = [
           },
           {
             id: 'atomic',
-            label: 'Fedora Atomic (Silverblue/Kinoite)',
+            label: 'Fedora Atomic Desktops',
             tier: 2,
             cost: 0,
           },
