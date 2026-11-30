@@ -23,8 +23,14 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+// Safe in text and in quoted attributes (href, title).
 function esc(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // Domain and runbook headings, as written in the Playbook and Runbooks markdown.
@@ -47,13 +53,18 @@ export function playbookParts(md: string) {
 export function csfSectionHtml(md: string, map: CsfMapping): string {
   const { domains, runbooks } = playbookParts(md);
   // The headings' text as the browser sees it (markdown rendered, tags stripped), so
-  // the anchor matches the id doc-page.js gives the heading.
-  const plain = (s: string) =>
-    (marked.parseInline(s) as string)
-      .replace(/<[^>]+>/g, '')
-      .replace(/&amp;/g, '&')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'");
+  // the anchor matches the id doc-page.js gives the heading. Tags are stripped until
+  // none are left, and entities dropped rather than decoded: slugify removes every
+  // character they could stand for, so the slug is the same.
+  const plain = (s: string) => {
+    let text = marked.parseInline(s) as string;
+    let prev;
+    do {
+      prev = text;
+      text = text.replace(/<[^>]*>/g, '');
+    } while (text !== prev);
+    return text.replace(/&#?\w+;/g, '');
+  };
   const row = (p: { title: string; heading: string }, ids: string[] = []) =>
     `<tr><td><a href="#${slugify(plain(p.heading))}">${esc(p.title)}</a></td><td><code>${ids.map(esc).join('</code>, <code>')}</code></td></tr>`;
   return `
