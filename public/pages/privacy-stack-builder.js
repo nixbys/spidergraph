@@ -518,7 +518,7 @@ const DATA = [
       },
       {
         id: 'privacy-free',
-        label: 'Privacy.com (Free or Plus tier)',
+        label: 'Privacy.com (Free or Plus tier; US only)',
         tier: 2,
         cost: 0,
       },

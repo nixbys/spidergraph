@@ -15,6 +15,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Where you live: the site says it's written for US readers and marks US-only steps
+  (credit freezes, Privacy.com, Google Voice, IdentityTheft.gov, the broker list) with
+  a pointer for everyone else, including GDPR's right to erasure in the EU and UK.
 - Home page and README: how Spidergraph relates to Privacy Guides, The New Oil and the
   other guides it draws on.
 - Accessibility: a "Skip to content" link and a main landmark on every page, and a

@@ -70,7 +70,7 @@ const DOMAINS = [
     name: 'Legal & Documentation',
     items: [
       {
-        t: 'Credit is frozen at all three bureaus (Equifax, Experian, TransUnion)',
+        t: "Credit is frozen at all three bureaus (Equifax, Experian, TransUnion), or outside the US, protected with whatever freeze or fraud alert my country's bureaus offer",
         crit: true,
       },
       {
