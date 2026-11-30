@@ -44,6 +44,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- The incident-response runbooks moved from the end of the Playbook to their own page,
+  with a nav entry beside the Incident Response Card. Old `playbook/#runbook-…` links
+  redirect there, and the Playbook keeps a short pointer (#53).
 - Phones: on tool pages only the score card sits above the tool; the summary, export
   and history cards follow it instead of pushing the checklist down. The nav stays on
   one line (shorter "Report" label, logo-only brand below 420px), touch targets are at

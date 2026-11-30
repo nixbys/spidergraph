@@ -158,9 +158,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
   }
   lines.push('');
   lines.push('-'.repeat(60));
-  lines.push(
-    "Full runbooks: see the Playbook's Incident Response Runbooks section.",
-  );
+  lines.push('Full runbooks: https://nixbys.github.io/spidergraph/runbooks/');
 
   const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
   const url = URL.createObjectURL(blob);

@@ -1,6 +1,6 @@
-// Builds the Playbook's "Framework references" section at build time from
-// src/content/csf-mapping.json: one plain explainer and a table of each domain and
-// runbook with its NIST CSF 2.0 subcategories. The Playbook's own prose stays as it
+// Builds the "Framework references" section of the Playbook (domains) and the Runbooks
+// page (runbooks) at build time from src/content/csf-mapping.json: one plain explainer
+// and a table of each part with its NIST CSF 2.0 subcategories. The Playbook's own prose stays as it
 // is; the framework layer lives only here (and in the JSON, which carries no voice).
 import { marked } from 'marked';
 
@@ -27,7 +27,7 @@ function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// Domain and runbook headings, as written in the Playbook markdown.
+// Domain and runbook headings, as written in the Playbook and Runbooks markdown.
 export function playbookParts(md: string) {
   const domains = [...md.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => ({
     key: m[1],
