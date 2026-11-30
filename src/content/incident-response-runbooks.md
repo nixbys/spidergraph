@@ -83,8 +83,12 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 
 ### Runbook J: Identity Theft (accounts, loans or tax returns in your name that you didn't open)
 
+_Steps 2–4 use US services; outside the US, see the note after the steps._
+
 1. **Detect**: An account you don't recognize on your credit report, a debt collector calling about a debt that isn't yours, an IRS notice about a second tax return, or credit denied for no reason you know of.
 2. **Contain (first day)**: Freeze your credit at all three bureaus (free, and it blocks new accounts) and add a fraud alert, which one bureau passes to the others.
 3. **Eradicate**: Report it at [identitytheft.gov](https://www.identitytheft.gov) for a recovery plan and an Identity Theft Report, then use that report with each company's fraud department to close the accounts and with the bureaus to dispute the entries. For tax fraud, request an IRS Identity Protection PIN.
 4. **Recover**: Follow up in writing until every account is closed and every entry corrected. Check your reports at [AnnualCreditReport.com](https://www.annualcreditreport.com) (free) until they're clean.
 5. **Lessons learned**: Keep the freezes in place and lift them only briefly when you apply for credit. Work out how your details got out: a breach (the [Breach Check Tracker](../breach-check-tracker/)) or a people-search listing (the [Broker Removal Tracker](../broker-removal-tracker/)).
+
+**Outside the US:** report it to the police and to your country's fraud or consumer-protection agency, ask the credit bureaus there about a freeze or fraud alert, and contact each company's fraud department directly.

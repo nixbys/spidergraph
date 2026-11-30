@@ -92,7 +92,7 @@ A company that collects personal information from public records, apps and marke
 
 ### Opt-out
 
-A request to a data broker to remove your listing. It removes the listing, not the underlying record, so listings can come back, which is why the Playbook says to re-check every quarter.
+A request to a data broker to remove your listing. It removes the listing, not the underlying record, so listings can come back, which is why the Playbook says to re-check every quarter. In the EU and UK, GDPR's right to erasure lets you ask any organisation to delete your data ([ICO guidance](https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/)).
 
 ### OSINT
 
@@ -188,7 +188,7 @@ A pouch lined with metal mesh that blocks wireless signals, so a phone or car ke
 
 ### Credit freeze
 
-A free US lock on your credit file at the three bureaus (Equifax, Experian and TransUnion). No one, including you, can open new credit until you lift it, which you can do temporarily in minutes.
+A free US lock on your credit file at the three bureaus (Equifax, Experian and TransUnion). No one, including you, can open new credit until you lift it, which you can do temporarily in minutes. Outside the US, ask your country's credit bureaus whether they offer a freeze, a lock or a fraud alert.
 
 ### Fraud alert
 
