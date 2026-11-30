@@ -103,8 +103,15 @@ const base = import.meta.env.BASE_URL;
             </span>
           </div>
           <div class="field">
-            <label>Password manager emergency access</label>
-            <div class="radio-group" id="emergencyAccessGroup">
+            <label id="emergencyAccessLabel">
+              Password manager emergency access
+            </label>
+            <div
+              class="radio-group"
+              id="emergencyAccessGroup"
+              role="radiogroup"
+              aria-labelledby="emergencyAccessLabel"
+            >
               <label class="radio-option">
                 <input type="radio" name="ea" value="not-set-up" />
                 <span>
@@ -172,6 +179,7 @@ const base = import.meta.env.BASE_URL;
           <div class="field">
             <textarea
               id="notes"
+              aria-label="Additional notes"
               placeholder="Anything else your trusted contact would need to know — attorney contact, business/creator entity details, anything from Domain 11 that applies to you."
               maxlength="1000"
               style="min-height:100px;"

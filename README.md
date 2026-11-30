@@ -56,10 +56,13 @@ every pull request. Pushes to `main` deploy to GitHub Pages.
 src/pages/         one folder per page (markup)
 src/layouts/       the shared <head> and nav
 src/components/    the nav and brand mark
-src/content/       the Playbook and Report in Markdown, compiled at build time
+src/content/       the Playbook, Runbooks, Glossary and Report in Markdown, and the
+                   CSF 2.0 mapping, compiled at build time
+src/lib/           build-time helpers (the CSF 2.0 tables and tags)
 public/pages/      each page's CSS and script
-public/shared/     design tokens, nav, storage helpers, scoring logic
-test/              Vitest tests for the scoring logic
+public/shared/     design tokens, fonts, nav, storage helpers, scoring logic
+public/fonts/      self-hosted fonts (SIL Open Font License)
+test/              Vitest tests for the scoring, the decoy generator and the CSF mapping
 ```
 
 Built with [Astro](https://astro.build) as a static site; the pages themselves are plain
@@ -71,8 +74,8 @@ HTML, CSS and JavaScript.
 - [SECURITY.md](SECURITY.md) and [THREAT_MODEL.md](THREAT_MODEL.md): what's in scope and how to report a problem
 - [CHANGELOG.md](CHANGELOG.md)
 
-Prices and recommendations change. They are re-checked against vendor sources every
-quarter, and each checked figure carries the date it was verified.
+Prices and recommendations change. A figure that has been re-checked against the
+vendor's own page carries the date of that check, so you can see how fresh it is.
 
 ## License
 

@@ -154,9 +154,10 @@ These are open and acknowledged, not hidden:
    `<style>` and `style=""` attributes set at runtime. Injected CSS can restyle a page
    but not run script. `script-src` has been `'self'` only since 2026-11-16, when every
    page script moved into `public/pages/`; inline scripts and event handlers are blocked.
-2. **No Subresource Integrity (SRI).** Not currently needed — the only non-`self`
-   resource loaded is the Google Fonts stylesheet, and there's no CDN-hosted script
-   dependency to pin. If that ever changes (a CDN script is reintroduced), add SRI
+2. **No Subresource Integrity (SRI).** Not currently needed — every resource is
+   `self`: the fonts are self-hosted (since 2026-11-29; before that they came from Google
+   Fonts, which showed each visitor's IP address to Google), and there's no CDN-hosted
+   script dependency to pin. If that ever changes (a CDN script is reintroduced), add SRI
    hashes at the same time.
 3. **`main` is protected by a repository ruleset, not by anything in the repo.**
    Changes go through a pull request, the CI and security checks (build, CodeQL,

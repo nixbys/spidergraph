@@ -279,7 +279,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 function render() {
-  // Scoring itself lives in src/lib/opsec-scoring.js (unit-tested there) — this just
+  // Scoring itself lives in public/shared/opsec-scoring.js (unit-tested there) — this just
   // maps the computed result to this page's own DOM.
   const r = computeReadiness(DOMAINS, state);
 
@@ -403,7 +403,7 @@ function generateReport() {
     month: 'long',
     day: 'numeric',
   });
-  // Same scoring as render() above, from src/lib/opsec-scoring.js — this function
+  // Same scoring as render() above, from public/shared/opsec-scoring.js — this function
   // only adds its own per-item [x]/[ ] text formatting on top.
   const r = computeReadiness(DOMAINS, state);
   const lines = [];
