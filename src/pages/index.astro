@@ -15,13 +15,13 @@ const base = import.meta.env.BASE_URL;
     <div class="hero">
       <div class="eyebrow">Spidergraph · Personal security program</div>
       <h1>
-        See your whole <span>security posture.</span>
+        See your whole <span>security picture.</span>
       </h1>
       <p class="lede">
-        Spidergraph is a complete privacy and security stack — from the tiered
-        playbook that explains every control, to the interactive tools that
-        audit what you actually have against it, plotted as one shape across
-        every domain that matters.
+        Spidergraph is a free guide to protecting your accounts, devices, money
+        and personal information, from first steps to expert setups. The
+        Playbook says what to do, the tools check what you already have, and
+        your progress shows up as one shape across every area that matters.
       </p>
       <div class="flow">
         <span class="node">Read the Playbook</span>
@@ -31,6 +31,39 @@ const base = import.meta.env.BASE_URL;
         <span class="node">See your Spidergraph</span>
       </div>
     </div>
+
+    <section class="start-here" aria-labelledby="startHereTitle">
+      <h2 id="startHereTitle">New to this? Start with three things</h2>
+      <p class="hint">
+        They're free, take an afternoon, and stop most of what actually happens
+        to people. Everything else here builds on them.
+      </p>
+      <ol>
+        <li>
+          <b>Use a password manager</b>, so every account has its own strong
+          password. When one site leaks, the rest stay safe.{' '}
+          <a href={`${base}playbook/#1-identity-account-foundation`}>How →</a>
+        </li>
+        <li>
+          <b>Turn on two-factor authentication (2FA) for your email</b>: a
+          second step at login, such as a code from an app, so a stolen password
+          isn't enough. Email first, because it can reset everything else.{' '}
+          <a href={`${base}playbook/#2-authentication-hardware-security`}>
+            How →
+          </a>
+        </li>
+        <li>
+          <b>Freeze your credit</b> at Equifax, Experian and TransUnion (US).
+          It's free, and it stops anyone opening loans or cards in your name.{' '}
+          <a href={`${base}playbook/#11-legal-documentation`}>How →</a>
+        </li>
+      </ol>
+      <p>
+        Done those? The <a href={`${base}playbook/`}>Playbook</a> takes it from
+        there, and the <a href={`${base}glossary/`}>Glossary</a> explains any
+        term you don't know.
+      </p>
+    </section>
 
     <div class="mystatus" id="myStatus">
       <div class="mystatus-head">
@@ -78,9 +111,9 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Personal Security Playbook</h2>
         <p>
-          Twelve control domains, each tiered Budget → Mid → No-Limit. Its ten
-          incident-response runbooks, in the Detect → Contain → Eradicate →
-          Recover structure security teams actually use, have their own page.
+          What to do, area by area: accounts, devices, network, money, your
+          public footprint and more. Twelve domains, each with a free starting
+          point and upgrades from Budget → Mid → No-Limit.
         </p>
         <div class="go">Read the playbook →</div>
       </a>
@@ -92,9 +125,9 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Privacy Stack Builder</h2>
         <p>
-          Pick a target tier, select what you currently run across 15 product
-          slots, and see live gap analysis, cost totals, and a radar chart of
-          your coverage — modeled on a PC-part-picker build sheet.
+          Pick what you use now in 15 slots (password manager, browser, VPN and
+          more) and a target tier. See the gaps, what upgrades cost, and a radar
+          chart of your coverage, like a parts list for your security.
         </p>
         <div class="go">Open the builder →</div>
       </a>
@@ -106,9 +139,9 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>OPSEC Field Manual</h2>
         <p>
-          44 behavioral controls across six domains — social engineering,
-          physical security, legal documentation, operational discipline,
-          incident readiness, and audit cadence. Habits, not purchases.
+          OPSEC (operational security) is the habits side: 44 of them across six
+          areas, from spotting scam calls to locking devices and keeping
+          documents in order. Nothing to buy; check off what you already do.
         </p>
         <div class="go">Start the audit →</div>
       </a>
@@ -120,9 +153,10 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Broker Removal Tracker</h2>
         <p>
-          Direct links to the official opt-out page for the ~16 highest-traffic
-          people-search sites — Spokeo, BeenVerified, Whitepages, MyLife, and
-          more — with your progress tracked locally as you work through them.
+          People-search sites publish your address, phone number and relatives.
+          Direct links to the official opt-out page for ~16 of the biggest
+          (Spokeo, BeenVerified, Whitepages, MyLife and more), with your
+          progress tracked as you go.
         </p>
         <div class="go">Start tracking →</div>
       </a>
@@ -134,9 +168,9 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Breach Check Tracker</h2>
         <p>
-          List your own email addresses and aliases, then work through your own
-          quarterly Have I Been Pwned check for each — this page tracks your
-          progress locally, it never looks anything up for you.
+          Check each of your email addresses once a quarter on Have I Been
+          Pwned, a free site that shows if an address was in a data breach. This
+          page tracks which you've checked; it never looks anything up itself.
         </p>
         <div class="go">Start tracking →</div>
       </a>
@@ -162,9 +196,9 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Incident Response Card</h2>
         <p>
-          Fill in your own bank, card, and carrier fraud lines once, then print
-          or export a compact card with the first three things to do — ready
-          before you need it under pressure.
+          Fill in your bank, card and phone company fraud numbers once, then
+          print a compact card with the first three things to do if you're
+          hacked or scammed, ready before you need it under pressure.
         </p>
         <div class="go">Build your card →</div>
       </a>
@@ -176,9 +210,9 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Stuck Account Ledger</h2>
         <p>
-          For accounts a service won't delete: generate plausible replacement
-          details in your browser and record what you changed, where and when,
-          so a reset question can't lock you out later.
+          For accounts a service won't delete: replace your real details with
+          made-up ones generated in your browser, and record what you changed,
+          where and when, so a security question can't lock you out later.
         </p>
         <div class="go">Start the ledger →</div>
       </a>
@@ -190,31 +224,55 @@ const base = import.meta.env.BASE_URL;
         </div>
         <h2>Recommendations Report</h2>
         <p>
-          Top picks per category, best practices to close any gap to 100%, and
-          full source documentation — both the research trail behind this
-          project and where to keep learning going forward.
+          The single best pick in each category, the habits that close the
+          remaining gaps, and every source behind this site, plus where to keep
+          learning.
         </p>
         <div class="go">View the report →</div>
+      </a>
+
+      <a class="card doc" href={`${base}runbooks/`}>
+        <div class="card-top">
+          <span class="card-code">DOC-03</span>
+          <span class="card-type">Reference</span>
+        </div>
+        <h2>Incident Response Runbooks</h2>
+        <p>
+          Something already went wrong? Ten step-by-step plans, from a phishing
+          click or a lost phone to a SIM swap or identity theft, in the Detect →
+          Contain → Eradicate → Recover order security teams use.
+        </p>
+        <div class="go">Open the runbooks →</div>
+      </a>
+
+      <a class="card doc" href={`${base}glossary/`}>
+        <div class="card-top">
+          <span class="card-code">DOC-04</span>
+          <span class="card-type">Reference</span>
+        </div>
+        <h2>Glossary</h2>
+        <p>
+          Every term on the site in plain language, from 2FA and TOTP to OSINT
+          and zero-knowledge, with the technical detail for those who want it.
+        </p>
+        <div class="go">Look up a term →</div>
       </a>
     </div>
 
     <div class="about">
       <h3>How the pieces connect</h3>
       <p>
-        The Playbook is the source of truth for every recommendation. The Stack
-        Builder and OPSEC Field Manual audit your actual setup against it and
-        can export a personalized version of the Recommendations Report
-        reflecting your real selections — use the "Generate report" button
-        inside either one rather than reading the static version here if you
-        want your own results. The Broker Removal Tracker, Breach Check Tracker,
-        Digital Legacy Worksheet, and Incident Response Card are narrower by
-        design: flat checklists and worksheets that track your own progress and
-        export their own plain-text (or printable) output, rather than scoring
-        you against the Playbook's domains. Nothing you enter in any tool leaves
-        your browser; there's no backend, no account, and no tracking — which
-        also means this browser's storage is the <i>only</i> copy of your data.
-        Use "Back up your data" above before clearing site data or switching
-        browsers.
+        The Playbook is the source for every recommendation. The Stack Builder
+        and OPSEC Field Manual check your actual setup against it, and their
+        "Generate report" button makes a personal version of the Recommendations
+        Report from your own answers. The Broker Removal Tracker, Breach Check
+        Tracker, Digital Legacy Worksheet, Incident Response Card and Stuck
+        Account Ledger are simpler checklists and worksheets: they track your
+        own progress and export plain text or a printout, without scoring you
+        against the Playbook. Nothing you enter in any tool leaves your browser;
+        there's no backend, no account, and no tracking — which also means this
+        browser's storage is the <i>only</i> copy of your data. Use "Back up
+        your data" above before clearing site data or switching browsers.
       </p>
     </div>
   </div>

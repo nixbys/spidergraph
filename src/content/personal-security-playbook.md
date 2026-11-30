@@ -2,7 +2,9 @@
 
 ### Budget → No-Limit, Zero to Full Coverage
 
-Modeled on the structure real security teams use — domain-by-domain controls, tiered by investment, backed by incident-response runbooks for when prevention fails. This is the reference document; the companion **Stack Builder** is the interactive tool for auditing your current setup against it.
+What to do to protect your accounts, devices, money and personal information, one area (or _domain_) at a time. Each domain has a free starting point and paid upgrades, from **Budget** to **No-Limit**. It's modeled on the way real security teams organize their work, scaled down to one person or household. The companion **Stack Builder** checks what you use now against it.
+
+**New to this?** Each domain opens with what it means in plain terms and one first step. The tables after that go deeper, for when you're ready. Every unfamiliar term is explained in the [Glossary](../glossary/).
 
 ---
 
@@ -19,20 +21,28 @@ A real security program isn't "buy the most expensive thing in every category." 
 
 ## 0. Threat Modeling & Governance
 
+**In plain terms:** before buying anything, decide what you're protecting and from whom. That list is your _threat model_. Most people face scammers, data brokers and automated attacks, not someone targeting them personally, and that changes what's worth doing.
+
+**Start here:** answer the four questions below and write the answers down.
+
 Before any tier selection, answer these — write the answers down, revisit every 6 months:
 
-| Question                               | Why it matters                                                                                                                                                                                                                                                              |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What am I actually protecting?         | Identity, financial access, location, communications, source material, reputation — pick your top 3, not all of them                                                                                                                                                        |
-| Who is the realistic adversary?        | Opportunistic (data brokers, credential-stuffing bots, spam) vs. targeted (an individual, a stalker, a competitor) vs. state-level — 95% of people are only ever facing the first category, and over-engineering for the third wastes money that should go toward the first |
-| What's the cost of failure per domain? | A leaked email address costs you spam. A leaked home address costs you physical safety. Weight spend accordingly — this is why identity/OSINT hardening usually outranks VPN choice                                                                                         |
-| What's my actual friction tolerance?   | A $400/year tool you abandon in a month protects you less than a free tool you use daily                                                                                                                                                                                    |
+| Question                               | Why it matters                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What am I actually protecting?         | Identity, financial access, location, communications, source material, reputation — pick your top 3, not all of them                                                                                                                                                                                                 |
+| Who is the realistic adversary?        | Opportunistic (data brokers, credential-stuffing bots that try leaked passwords on other sites, spam) vs. targeted (an individual, a stalker, a competitor) vs. state-level — 95% of people are only ever facing the first category, and over-engineering for the third wastes money that should go toward the first |
+| What's the cost of failure per domain? | A leaked email address costs you spam. A leaked home address costs you physical safety. Weight spend accordingly — this is why identity/OSINT hardening usually outranks VPN choice                                                                                                                                  |
+| What's my actual friction tolerance?   | A $400/year tool you abandon in a month protects you less than a free tool you use daily                                                                                                                                                                                                                             |
 
 **Professional framing worth adopting**: treat this like a security program with an owner (you), an asset inventory (accounts, devices, data), a risk register (what could go wrong, ranked), and a review cadence — not a shopping list.
 
 ---
 
 ## 1. Identity & Account Foundation
+
+**In plain terms:** your email account and passwords are the keys to everything else. A _password manager_ is an app that creates and remembers a different strong password for every account. An _email alias_ is a forwarding address you give out instead of your real one.
+
+**Start here:** install a free password manager such as Bitwarden, and give your email account a new, unique password first.
 
 The root layer. Everything downstream depends on this being solid first.
 
@@ -49,6 +59,10 @@ The root layer. Everything downstream depends on this being solid first.
 
 ## 2. Authentication & Hardware Security
 
+**In plain terms:** a password alone isn't enough. _Two-factor authentication (2FA)_ adds a second step when you log in: a six-digit code from an app (_TOTP_) or a small _hardware security key_ you plug in or tap (such as a YubiKey; _FIDO2_ is the standard it uses). Either one stops someone who only has your password, and a key also stops fake login pages.
+
+**Start here:** turn on 2FA with a free code app for your email and your password manager, and write the recovery codes on paper.
+
 |              | **Budget**                                             | **Mid**                                                                    | **No-Limit**                                                                                                                                                                             |
 | ------------ | ------------------------------------------------------ | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2FA method   | Free TOTP app (Ente Auth, Aegis)                       | Same, on every account that supports it                                    | Same, plus...                                                                                                                                                                            |
@@ -62,7 +76,13 @@ The root layer. Everything downstream depends on this being solid first.
 
 ## 3. Operating Systems & Endpoint
 
+**In plain terms:** _endpoint_ just means your devices, your computer and phone. The biggest wins are free: install updates promptly and turn on the protections already built in. Switching to a different operating system is an advanced step, not a requirement.
+
+**Start here:** turn on automatic updates on every device, and delete apps you no longer use.
+
 OS hardening rows are split by platform below — pick the row(s) matching what you actually run, desktop and mobile independently.
+
+**Step-by-step hardening for each platform:** Privacy Guides keeps current guides for [Windows](https://www.privacyguides.org/en/os/windows/), [macOS](https://www.privacyguides.org/en/os/macos-overview/), [Linux](https://www.privacyguides.org/en/os/linux-overview/), [iOS](https://www.privacyguides.org/en/os/ios-overview/) and [Android](https://www.privacyguides.org/en/os/android-overview/). The rows below say what to aim for at each tier; those guides walk through the settings.
 
 Privacy Guides and Techlore both point to Linux (desktop) and GrapheneOS (Android) as the stronger privacy default — mainstream proprietary OSes ship with telemetry that's genuinely difficult to fully remove, which is the core of that reasoning. Neither source treats staying on Windows, macOS, or iOS as a failure to correct, though: Techlore has written explicitly against shaming people for the informed, often practical decision to stay in an ecosystem (work software, hardware, comfort). The rows below give every platform — including Windows and macOS — a real Budget → No-Limit hardening ceiling, not just a nudge to switch.
 
@@ -82,6 +102,10 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 
 ## 4. Network & Infrastructure
 
+**In plain terms:** this is about how your internet traffic travels. A _VPN_ hides the sites you visit from your internet provider and hides your location (your _IP address_) from those sites, but it doesn't make you anonymous or stop tracking on its own. _DNS_ is the internet's phone book, and changing it is a small gain. Your browser and its ad blocker matter more than either.
+
+**Start here:** use Firefox with the uBlock Origin extension.
+
 |         | **Budget**                                                 | **Mid**                                                | **No-Limit**                                                                                       |
 | ------- | ---------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | VPN     | Proton VPN free tier                                       | Mullvad, IVPN, or Proton VPN paid (~$60–120/yr)        | Same, plus a self-hosted WireGuard exit node on a rented VPS for full trust control                |
@@ -95,6 +119,10 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 
 ## 5. Communications
 
+**In plain terms:** use messaging apps with _end-to-end encryption_, meaning only you and the people you're talking to can read the messages, not the company running the app.
+
+**Start here:** install Signal and move your closest contacts to it.
+
 |                                | **Budget**    | **Mid**                                                                                                                  | **No-Limit**                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Primary messaging              | Signal (free) | Same, with disappearing messages + registration lock enforced org-wide (family/close contacts)                           | Same + SimpleX Chat for any relationship requiring zero persistent identifier                                                                                                                                                                                                                                                                             |
@@ -104,6 +132,10 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 ---
 
 ## 6. Data Storage & Backup
+
+**In plain terms:** keep copies of what you can't afford to lose, and keep private files where the storage company can't read them. The _3-2-1 rule_ means three copies, on two kinds of storage, with one kept somewhere else. _Client-side encryption_ means files are locked on your own device before they're uploaded.
+
+**Start here:** copy your photos and important documents to an external drive, and keep one copy in the cloud.
 
 |                        | **Budget**                                                                     | **Mid**                                                                                                                                                                                                                                                                                                   | **No-Limit**                                                                                                               |
 | ---------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -115,6 +147,10 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 
 ## 7. Financial & Transactional
 
+**In plain terms:** limit what a thief can do with your cards and your credit. _Card masking_ gives each shop its own virtual card number, so a leak at one store doesn't expose your real card.
+
+**Start here:** turn on transaction alerts in your bank app, and freeze your credit (Domain 11).
+
 |                            | **Budget**                                                                         | **Mid**                                                                                                 | **No-Limit**                                                                                                           |
 | -------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Card masking               | Bank's built-in virtual card feature if available (often free)                     | Privacy.com (free tier or ~$5–10/mo for advanced limits)                                                | Dedicated per-vendor virtual cards on every recurring subscription, spend-limit automation                             |
@@ -124,6 +160,10 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 ---
 
 ## 8. OSINT & Digital Footprint
+
+**In plain terms:** _OSINT_ (open-source intelligence) is whatever anyone can find out about you from public sources: search engines, old accounts, people-search sites. _Data brokers_ collect that information and sell it. This domain is about finding it and shrinking it.
+
+**Start here:** search your own name, email addresses, phone number and usernames, and note what comes up.
 
 |                     | **Budget**                                                                                                               | **Mid**                                                   | **No-Limit**                                                                                                                 |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -172,6 +212,10 @@ Unlike broker opt-outs, archive cleanup is mostly one-time per old site, but che
 
 ## 9. Social Engineering & Human-Layer Defense
 
+**In plain terms:** _social engineering_ means tricking people instead of breaking into computers: fake emails (_phishing_), scam calls (_vishing_), scam texts (_smishing_), or a made-up story to get information out of you (_pretexting_).
+
+**Start here:** if a message or call pushes you to act fast, stop. Contact the company through a number, website or app you already have, not the one in the message.
+
 This is the domain with no dollar cost and the highest neglect rate — most breaches start here, not with a technical exploit.
 
 |                                | **Budget / Mid / No-Limit — same controls at every tier, this domain is about discipline, not spend**                                                                                                                                                                                                          |
@@ -188,6 +232,10 @@ This is the domain with no dollar cost and the highest neglect rate — most bre
 
 ## 10. Physical Security
 
+**In plain terms:** locks, screens, and what's in view when you're out or traveling.
+
+**Start here:** set a passcode on your phone (not just a swipe or pattern) and a short auto-lock time.
+
 |                          | **Budget**                                                                             | **Mid**                                                             | **No-Limit**                                                            |
 | ------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Device physical security | Auto-lock timers set aggressively, Find My/anti-theft enabled                          | Cable locks for stationary equipment, privacy screens in public     | Faraday bags for travel with sensitive devices, tamper-evident seals    |
@@ -197,6 +245,10 @@ This is the domain with no dollar cost and the highest neglect rate — most bre
 ---
 
 ## 11. Legal & Documentation
+
+**In plain terms:** paperwork that protects you. A _credit freeze_ stops anyone opening loans or cards in your name; it's free in the US at Equifax, Experian and TransUnion, and you can lift it when you apply for credit yourself. A _digital legacy_ plan lets someone you trust handle your accounts if you can't.
+
+**Start here:** freeze your credit at all three bureaus.
 
 |                                    | **Budget**                                                                                                                 | **Mid**                                                                                                            | **No-Limit**                                                            |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
@@ -208,7 +260,9 @@ This is the domain with no dollar cost and the highest neglect rate — most bre
 
 ## 12. Maintenance Cadence
 
-The domain that turns this from a project into a program:
+**In plain terms:** security isn't a one-time job. These are small check-ins on a schedule, and the domain that turns this from a project into a habit.
+
+**Start here:** put a reminder in your calendar every three months to go through the Quarterly row.
 
 | Frequency     | Action                                                                                                                                                                                        |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -228,4 +282,4 @@ The ten runbooks (A–J) for when prevention fails have their own page: **[Incid
 
 ## Closing note on tier selection
 
-The right answer for most people isn't "max out every row." It's: fully saturate Domains 1, 2, 8, and 9 (identity foundation, hardware auth, OSINT hygiene, social engineering discipline) at whatever tier you can sustain — these are the highest-leverage, and largely free or near-free — before spending real money climbing the tiers in Domains 3–7. A No-Limit VPN and a Budget password manager is a worse security posture than the reverse.
+The right answer for most people isn't "max out every row." It's: fully cover Domains 1, 2, 8, and 9 (passwords and email, two-factor login, your public footprint, and spotting scams) at whatever tier you can sustain — these are the highest-leverage, and largely free or near-free — before spending real money climbing the tiers in Domains 3–7. A No-Limit VPN and a Budget password manager is a worse security posture than the reverse.

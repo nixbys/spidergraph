@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { marked } from 'marked';
+// Plain-language meanings of the terms used across the site, rendered the same way
+// as the Playbook (see src/pages/playbook/index.astro).
+import md from '../../content/glossary.md?raw';
+
+const contentHtml = marked.parse(md) as string;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Spidergraph — Glossary"
+  description="Plain-language meanings of the security and privacy terms used across Spidergraph, from 2FA to zero-knowledge."
+  path="glossary/"
+  current="glossary"
+  accent="blue"
+>
+  <link rel="stylesheet" href={`${base}shared/doc-page.css`} slot="head" />
+  <div class="doc-wrap">
+    <div class="doc-head">
+      <div class="eyebrow">Reference</div>
+      <select
+        id="sectionJump"
+        class="section-jump"
+        aria-label="Jump to section"
+      >
+        <option value="">Jump to section…</option>
+      </select>
+    </div>
+    <div id="content" set:html={contentHtml} />
+  </div>
+  <button
+    type="button"
+    id="scrollTopBtn"
+    class="scroll-top-btn"
+    aria-label="Scroll to top"
+  >
+    ↑
+  </button>
+  <script src={`${base}shared/doc-page.js`} is:inline></script>
+</BaseLayout>
