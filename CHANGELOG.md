@@ -15,6 +15,8 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Home page and README: how Spidergraph relates to Privacy Guides, The New Oil and the
+  other guides it draws on.
 - Accessibility: a "Skip to content" link and a main landmark on every page, and a
   system "reduce motion" setting now turns off smooth scrolling and animation.
 - Printing the Playbook, Runbooks, Glossary or Report gives dark text on white without

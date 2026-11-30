@@ -322,6 +322,12 @@ h1 span {
   margin: 0 0 12px;
   color: var(--muted);
 }
+.about h3.about-next {
+  margin-top: 28px;
+}
+.about a {
+  color: var(--teal);
+}
 .about p {
   color: var(--muted2);
   font-size: 13px;
