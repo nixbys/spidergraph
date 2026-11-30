@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { playbookParts } from '../src/lib/csf-section.ts';
+import { playbookParts, csfSectionHtml } from '../src/lib/csf-section.ts';
 
 const md = readFileSync(
   new URL('../src/content/personal-security-playbook.md', import.meta.url),
@@ -45,6 +45,16 @@ describe('CSF 2.0 mapping', () => {
     );
     expect(Object.keys(map.runbooks).sort()).toEqual(
       runbooks.map((r) => r.key).sort(),
+    );
+  });
+
+  it('links each row to the anchor the pages already use', () => {
+    // Tool pages deep-link these ids, so the anchors must not change.
+    expect(csfSectionHtml(runbooksMd, map)).toContain(
+      'href="#runbook-h-stuck-account-no-delete-option-deactivate-only-data-kept-after-deletion-or-other-services-still-sign-in-through-it"',
+    );
+    expect(csfSectionHtml(md, map)).toContain(
+      'href="#9-social-engineering-human-layer-defense"',
     );
   });
 
