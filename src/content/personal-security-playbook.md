@@ -153,6 +153,21 @@ Two things follow from that:
 
 **Use the <a href="../broker-removal-tracker/">Broker Removal Tracker</a>** to work through opt-out requests for the ~16 highest-traffic broker sites directly, with progress tracked locally in your browser. It links out to each site's own official opt-out page — never a third party claiming to submit it "for" you for free, which is itself a common scam pattern in this space.
 
+### Web archives: the copy that outlives the deletion
+
+Deleting an old account, blog or post doesn't touch the copies the Internet Archive's Wayback Machine or archive.today (archive.ph) may already hold. Both are standard OSINT lookups precisely because they surface what someone already cleaned up.
+
+- **Delete at the source first.** A request about a page that's still live just gets recaptured. Remove the original, then go after the copies.
+- **Find the captures.** Search `web.archive.org/web/*/example.com/*` and archive.ph for every old domain, profile URL and username from your self-audit, and list the exact capture URLs.
+- **Domains you own:** Bazzell's free <a href="https://inteltechniques.com/archive">Archive Site Removal guide</a> has the full procedure and templates for both services: a `verify.txt` file at the site root, a request sent from an address on that domain, and domain purchase receipts (as PDFs, not screenshots) if they ask for proof. Archive.today requests go through the "report bug or abuse" link on a capture.
+- **Pages on sites you don't own:** email info@archive.org with the URLs, the time period to exclude, the period you controlled the account (if it was yours, such as an old profile), and why you want them excluded (<a href="https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/">Internet Archive help</a>). Review is case by case and nothing is guaranteed. A copyright (DMCA) notice only fits material you actually hold the rights to, such as your own photo: it's a statement under penalty of perjury, not a general removal form.
+- **Exclusion isn't a promise of deletion.** An approved request takes pages off web.archive.org; the Archive doesn't say it destroys its own copies. Save requests for material that genuinely matters.
+- **robots.txt and `noarchive` won't do it alone.** Per Bazzell's guide, the Wayback Machine no longer honors them. A robots.txt block is part of the request, not a substitute for it.
+- **Mind which identity sends the request.** It ties the sending address to the URLs, so send it from an address in the same compartment as the content.
+- **Paid "Wayback removal" services** can't do anything you can't do yourself, and nobody can guarantee an archive removal.
+
+Unlike broker opt-outs, archive cleanup is mostly one-time per old site, but check again whenever you delete something new.
+
 ---
 
 ## 9. Social Engineering & Human-Layer Defense

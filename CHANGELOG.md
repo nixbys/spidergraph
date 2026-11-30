@@ -15,6 +15,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Playbook: a web archives subsection in OSINT & Digital Footprint, covering removal
+  from the Wayback Machine and archive.today, what exclusion does and doesn't do, and
+  which identity should send the request (#52).
 - Playbook: Runbook I, Estate / Legacy Access, and Runbook J, Identity Theft, with their
   CSF 2.0 references (#37).
 - Recommendations Report: a NIST CSF 2.0 tag beside each top-pick category and under
