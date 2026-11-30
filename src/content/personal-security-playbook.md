@@ -10,7 +10,7 @@ Modeled on the structure real security teams use — domain-by-domain controls, 
 
 1. **Threat Modeling & Governance** — the meta-layer that decides how hard you should be working at all of this
 2. **Twelve control domains**, each with Budget / Mid / No-Limit tiers (the "spidergraph" — coverage across every axis, not depth on one)
-3. **Incident Response Runbooks** — what a security team actually does when something goes wrong, adapted to personal scale
+3. **Incident Response Runbooks** — what a security team actually does when something goes wrong, adapted to personal scale (on [their own page](../runbooks/))
 4. **Maintenance Cadence** — the audit calendar that keeps this from decaying into a one-time project
 
 A real security program isn't "buy the most expensive thing in every category." It's balanced coverage across domains, sized to an honest threat model. Skipping Phase 0 and jumping straight to hardware keys and a $130/month VPN is a classic mistake — professionals call it security theater when spend doesn't map to actual risk.
@@ -222,88 +222,7 @@ The domain that turns this from a project into a program:
 
 ## Incident Response Runbooks
 
-Adapted from the Preparation → Detection → Containment → Eradication → Recovery → Lessons-Learned structure used in professional security operations.
-
-### Runbook A: Suspected Credential Compromise (phishing click, password reuse breach, suspicious login alert)
-
-1. **Detect**: Login alert from an unfamiliar location/device, password manager breach-monitor flag, or you clicked something you shouldn't have.
-2. **Contain (first 15 minutes)**: Change the password on the affected account immediately from a known-clean device. If it's your email, do this first, before anything else — email is the recovery path for everything else.
-3. **Eradicate**: Revoke all active sessions/devices on the account. Check and remove any unfamiliar forwarding rules, recovery emails, or connected apps that may have been added.
-4. **Recover**: Re-enable 2FA/hardware key if it was somehow removed. Check every account that uses this one for password recovery — assume lateral compromise until verified otherwise.
-5. **Lessons learned**: Was the password unique? If not, that's the actual root cause — fix the password manager gap, not just this one account.
-
-### Runbook B: Lost or Stolen Device
-
-1. **Detect**: You know immediately.
-2. **Contain**: Trigger remote lock/wipe (Find My, Android Find My Device) within minutes. Change the passwords for any accounts that were logged in and not behind a separate app lock.
-3. **Eradicate**: Revoke that device's sessions from your password manager and any service with "manage devices" (Signal, Proton, etc.).
-4. **Recover**: Restore to a new device from your encrypted backup (Domain 6 — this is why the 3-2-1 exists).
-5. **Lessons learned**: Was full-disk encryption on? If not, treat this as a full breach of everything on the device, not just a hardware loss.
-
-### Runbook C: SIM Swap Attempt or Detected
-
-1. **Detect**: Sudden loss of cell service, unexpected "your SIM has been updated" notification, or 2FA codes stop arriving via SMS.
-2. **Contain**: Call your carrier immediately using a second phone/line; request an immediate freeze on the account and SIM.
-3. **Eradicate**: Change passwords on any account that had SMS-based 2FA, in order of sensitivity (email/financial first). This is the strongest argument in the entire document for hardware keys/TOTP over SMS 2FA — SMS is the attack vector, not the defense.
-4. **Recover**: Set a carrier PIN/passcode requirement for any future SIM changes.
-5. **Lessons learned**: Audit every account still using SMS 2FA and migrate it.
-
-### Runbook D: Doxxing / Personal Info Exposed Publicly
-
-1. **Detect**: You find (or someone alerts you to) your real name, address, or other PII posted publicly and tied to an identity you meant to keep separate.
-2. **Contain**: Document everything (screenshots, URLs, timestamps) before it can be edited or deleted — you'll need this for platform reports and potentially law enforcement. Do not engage publicly.
-3. **Eradicate**: File takedown/report requests with the hosting platform. If it's on a data broker/people-search site, expedite manual opt-out rather than waiting for the automated service's next cycle.
-4. **Recover**: Assess whether physical safety is a concern; if so, this escalates beyond a document like this — involve law enforcement and consider a temporary change in routine.
-5. **Lessons learned**: Trace back how the link was made (username reuse is the most common cause) and close that specific gap — this is exactly what Domain 8's username audit is meant to prevent.
-
-### Runbook E: Suspected Malware Infection
-
-1. **Detect**: Unusual battery drain, unexpected pop-ups, programs you didn't install, antivirus alert.
-2. **Contain**: Disconnect from the network immediately (kills most exfiltration and C2 communication).
-3. **Eradicate**: Boot from a clean external OS/rescue media to scan, or in the worst case, wipe and reinstall from a known-clean backup. Don't trust the infected OS to clean itself.
-4. **Recover**: Restore data from backup, change every password that was ever entered on that device, treated as potentially compromised.
-5. **Lessons learned**: How did it get in? Tighten that specific vector (email attachment discipline, browser extension audit, download source hygiene).
-
-### Runbook F: Social Engineering Attempt (impersonation call, pretexting, vishing)
-
-1. **Detect**: A call/message creating urgency around money, credentials, or access, especially claiming to be someone you know or a trusted institution.
-2. **Contain**: Do not act during the call. Hang up. Do not use any callback number they provided.
-3. **Verify**: Call back using a number you already had on file, or the family passphrase system from Domain 9.
-4. **Recover**: If any information was given before you caught it, treat it like Runbook A/D depending on what was disclosed.
-5. **Lessons learned**: Share the specific pretext used with anyone else who might be targeted the same way (family, close contacts) — social engineers often run the same script against multiple people in a network.
-
-### Runbook G: Financial Fraud / Unauthorized Transaction (on an account you already have)
-
-1. **Detect**: An unrecognized charge, a bank/card fraud alert, or money missing that you didn't move. A new account or credit inquiry you didn't start is identity theft: go to Runbook J.
-2. **Contain (first 15 minutes)**: Call the fraud line on the back of your card or your bank's official number — not a number from a text or email claiming to be them. Freeze the specific card/account if the institution supports instant in-app freezing; this is faster than waiting on hold and doesn't require explaining anything yet.
-3. **Eradicate**: Dispute the specific transaction(s) formally, in writing where the institution allows it, not just verbally. If you find a new account or credit line in your name, follow Runbook J as well.
-4. **Recover**: Rotate the password on the affected account and any account that shares a password with it, and check that the replacement card is what's saved with your merchants.
-5. **Lessons learned**: Trace how the exposure likely happened — card skimmed, merchant breach, phished, or a data-broker-listed detail used for account takeover — and close that specific gap. This is exactly why the incident-contact list from the OPSEC Field Manual's Legal & Documentation domain (bank fraud line, carrier fraud line, non-emergency police line, written down _before_ you need it) is worth having ready rather than searched for mid-incident.
-
-### Runbook H: Stuck Account (no delete option, deactivate-only, data kept after "deletion", or other services still sign in through it)
-
-1. **Detect**: You looked for the deletion path (account settings first, then the privacy policy's "your rights" section) and it doesn't exist, only deactivates the account, or the service says it keeps your profile anyway. Before settling for less, send a formal deletion request: where the GDPR or a US state privacy law such as California's CCPA applies, the service has to answer one even when its settings have no delete button.
-2. **Contain**: List what the account still exposes (profile fields, photos and posts, contacts, linked accounts, saved payment methods). Then cut its ties: remove the "Sign in with…" links other services rely on, detach any recovery email or phone that leads to an account you're protecting, and remove saved payment methods.
-3. **Eradicate**: Overwrite what's left. Replace personal details with plausible made-up values, delete the photos and content you can, and turn off search visibility and "find me by email or phone". Leave alone any field you still need to sign in or recover the account. Some services' terms forbid false details; whether to overwrite there is your decision.
-4. **Recover**: Write down which fields you changed, to what, and when, somewhere you'll find it again: the [Stuck Account Ledger](../stuck-account-ledger/) makes the replacement values in your browser and keeps this record, or use your password manager's notes. Reset flows and security questions may now depend on values you won't remember, and the record is what lets you get back in to close the account later.
-5. **Verify**: Check again after 30 and 90 days that the new values stuck. Some services restore old profile data or suggest it back to you.
-6. **Lessons learned**: Before signing up somewhere new, check whether you can leave. An email alias and the minimum real details (Domain 1) keep the next stuck account harmless.
-
-### Runbook I: Estate / Legacy Access (a family member has died or can no longer manage their accounts)
-
-1. **Detect**: You're the executor, next of kin, or the person they named, and their accounts, devices and mail now need handling.
-2. **Contain**: Secure their phone, computer and mail first. Don't sign in with their password: most services forbid it, and their own legacy process is the clean path. Send each of the three credit bureaus a copy of the death certificate and ask for a deceased flag so no one can open credit in their name.
-3. **Eradicate**: Close or memorialize accounts through each service's own process: Google's Inactive Account Manager, Apple's Legacy Contact, Facebook's memorialization or legacy contact. Cancel cards and subscriptions so payments stop.
-4. **Recover**: Download what the family needs (photos, documents) through those legacy tools, and keep several certified copies of the death certificate; almost every institution asks for one.
-5. **Lessons learned**: Set up your own legacy contacts now and fill in the [Digital Legacy Worksheet](../digital-legacy-worksheet/), so someone doing this for you doesn't have to start from nothing.
-
-### Runbook J: Identity Theft (accounts, loans or tax returns in your name that you didn't open)
-
-1. **Detect**: An account you don't recognize on your credit report, a debt collector calling about a debt that isn't yours, an IRS notice about a second tax return, or credit denied for no reason you know of.
-2. **Contain (first day)**: Freeze your credit at all three bureaus (free, and it blocks new accounts) and add a fraud alert, which one bureau passes to the others.
-3. **Eradicate**: Report it at [identitytheft.gov](https://www.identitytheft.gov) for a recovery plan and an Identity Theft Report, then use that report with each company's fraud department to close the accounts and with the bureaus to dispute the entries. For tax fraud, request an IRS Identity Protection PIN.
-4. **Recover**: Follow up in writing until every account is closed and every entry corrected. Check your reports at [AnnualCreditReport.com](https://www.annualcreditreport.com) (free) until they're clean.
-5. **Lessons learned**: Keep the freezes in place and lift them only briefly when you apply for credit. Work out how your details got out: a breach (the [Breach Check Tracker](../breach-check-tracker/)) or a people-search listing (the [Broker Removal Tracker](../broker-removal-tracker/)).
+The ten runbooks (A–J) for when prevention fails have their own page: **[Incident Response Runbooks](../runbooks/)**. Each one walks from spotting the incident through containing it to recovery and lessons learned.
 
 ---
 

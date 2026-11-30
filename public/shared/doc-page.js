@@ -1,4 +1,4 @@
-// Shared behavior for the two markdown-rendering pages (playbook/, report/).
+// Shared behavior for the markdown-rendering pages (playbook/, runbooks/, report/).
 //
 // 2026-08-05 Astro migration: markdown now compiles to HTML at BUILD time (see
 // src/pages/playbook/index.astro / report/index.astro, which import `marked` as an npm
@@ -18,14 +18,14 @@
   }
 
   function buildSectionJump() {
-    // h3s get ids too, so each runbook can be linked (playbook/#runbook-h-…).
+    // h3s get ids too, so each runbook can be linked (runbooks/#runbook-h-…).
     const headings = document.querySelectorAll(
       '#content h1, #content h2, #content h3',
     );
     const seen = {};
     const jumpSel = document.getElementById('sectionJump');
-    // The runbooks are the Playbook's most-used part but sit at the end of a long
-    // page, so they get their own group in the menu rather than only their section.
+    // Runbook headings are h3s, so they get their own group in the menu rather than
+    // being left out like the other h3s.
     let runbooks = null;
     headings.forEach((h) => {
       let slug = slugify(h.textContent) || 'section';

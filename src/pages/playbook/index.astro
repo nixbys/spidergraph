@@ -17,12 +17,18 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout
   title="Spidergraph — Playbook"
-  description="The Personal Security Playbook: twelve control domains tiered Budget to No-Limit, plus incident-response runbooks and full source citations."
+  description="The Personal Security Playbook: threat modeling, twelve control domains tiered Budget to No-Limit, a maintenance calendar and full source citations."
   path="playbook/"
   current="playbook"
   accent="blue"
 >
   <link rel="stylesheet" href={`${base}shared/doc-page.css`} slot="head" />
+  <script define:vars={{ runbooksUrl: `${base}runbooks/` }}>
+    // The runbooks moved to their own page (#53); old playbook/#runbook-… links follow them.
+    if (/^#runbook-/.test(location.hash)) {
+      location.replace(runbooksUrl + location.hash);
+    }
+  </script>
   <div class="doc-wrap">
     <div class="doc-head">
       <div class="eyebrow">Reference document</div>

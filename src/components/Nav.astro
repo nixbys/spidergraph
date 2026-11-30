@@ -69,6 +69,14 @@ const TOOLS = [
     accent: 'red',
     blurb: "Accounts that won't delete",
   },
+  {
+    id: 'runbooks',
+    label: 'Incident Runbooks',
+    href: 'runbooks/',
+    code: 'RUN A–J',
+    accent: 'amber',
+    blurb: 'Step by step, when something goes wrong',
+  },
 ];
 const TOOL_GROUPS = [
   { label: 'Domain audits', ids: ['stack-builder', 'opsec'] },
@@ -76,7 +84,8 @@ const TOOL_GROUPS = [
     label: 'Trackers',
     ids: ['broker-tracker', 'breach-check', 'stuck-ledger'],
   },
-  { label: 'Worksheets', ids: ['digital-legacy', 'incident-response'] },
+  { label: 'Worksheets', ids: ['digital-legacy'] },
+  { label: 'Incident response', ids: ['incident-response', 'runbooks'] },
 ];
 
 interface Props {

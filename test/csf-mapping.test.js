@@ -12,7 +12,12 @@ const map = JSON.parse(
     'utf8',
   ),
 );
-const { domains, runbooks } = playbookParts(md);
+const runbooksMd = readFileSync(
+  new URL('../src/content/incident-response-runbooks.md', import.meta.url),
+  'utf8',
+);
+const { domains } = playbookParts(md);
+const { runbooks } = playbookParts(runbooksMd);
 const report = readFileSync(
   new URL('../src/content/recommendations-report.md', import.meta.url),
   'utf8',
@@ -27,7 +32,13 @@ describe('CSF 2.0 mapping', () => {
     expect(map.reviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('maps every domain and runbook in the playbook, and nothing else', () => {
+  it('keeps the runbooks on their own page only', () => {
+    expect(runbooks.length).toBeGreaterThan(0);
+    expect(playbookParts(md).runbooks).toEqual([]);
+    expect(playbookParts(runbooksMd).domains).toEqual([]);
+  });
+
+  it('maps every domain and runbook, and nothing else', () => {
     expect(domains.length).toBeGreaterThan(10);
     expect(Object.keys(map.domains).sort()).toEqual(
       domains.map((d) => d.key).sort(),
