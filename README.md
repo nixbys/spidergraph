@@ -13,6 +13,24 @@ across every security domain as one shape.
 
 ![Stack Builder demo](public/spidergraph-demo.gif)
 
+## How it differs from the guides it draws on
+
+Privacy Guides, The New Oil, Techlore, EFF's Surveillance Self-Defense and
+IntelTechniques say which tools are good and why. Spidergraph cites them and adds what a
+reading list can't:
+
+- **One program:** their advice combined into twelve domains, each with Budget, Mid and
+  No-Limit options and rough yearly costs.
+- **An audit, not a checklist:** the Stack Builder and OPSEC Field Manual score what you
+  actually use and do, and the radar chart shows every gap at once.
+- **Response, not only prevention:** ten incident runbooks, a printable fraud-line card
+  and a ledger for accounts that won't delete.
+- **Progress that persists:** trackers for broker opt-outs, breach checks and digital
+  legacy, kept in your browser with no account.
+- **A professional frame:** every domain and runbook is tagged with NIST CSF 2.0.
+
+For in-depth tool reviews, go to the sources; the Recommendations Report links them all.
+
 ## Pages
 
 | Page                                                                                       | What it does                                                                                                                            |
