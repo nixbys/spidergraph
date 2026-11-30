@@ -833,7 +833,7 @@ function render() {
     const noteEl = document.getElementById(`note-${d.code}`);
     cost += cur.tier > 0 ? cur.cost : 0;
 
-    // Classification itself lives in src/lib/stack-builder-scoring.js (unit-tested
+    // Classification itself lives in public/shared/stack-builder-scoring.js (unit-tested
     // there) — this just maps the returned status to this page's own DOM/copy.
     const statusKey = classifyStatus(cur.tier, target);
     if (isCovered(statusKey)) atTarget++;
@@ -1018,7 +1018,7 @@ function generateReport() {
   DATA.forEach((d) => {
     const cur = getOption(d, state[d.code]);
     cost += cur.tier > 0 ? cur.cost : 0;
-    // Same classification as render() above, from src/lib/stack-builder-scoring.js —
+    // Same classification as render() above, from public/shared/stack-builder-scoring.js —
     // only the report's own label/action wording differs per branch below.
     const statusKey = classifyStatus(cur.tier, target);
     if (isCovered(statusKey)) atTarget++;

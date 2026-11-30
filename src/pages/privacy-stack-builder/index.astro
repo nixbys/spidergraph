@@ -73,7 +73,7 @@ const base = import.meta.env.BASE_URL;
     <div class="platform-bar" id="platformBar">
       <div class="platform-field">
         <div class="tier-label">Desktop platform</div>
-        <select id="platformDesktop">
+        <select id="platformDesktop" aria-label="Desktop platform">
           <option value="windows">Windows</option>
           <option value="macos">macOS</option>
           <option value="linux">Linux</option>
@@ -81,7 +81,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div class="platform-field">
         <div class="tier-label">Mobile platform</div>
-        <select id="platformMobile">
+        <select id="platformMobile" aria-label="Mobile platform">
           <option value="ios">iOS</option>
           <option value="android">Android</option>
         </select>
@@ -189,11 +189,11 @@ const base = import.meta.env.BASE_URL;
       <b>Not in this picker:</b> social engineering discipline, physical
       security habits, and legal/documentation steps aren't product slots —
       they're behavior, not purchases. The companion <b>OPSEC Field Manual</b>{' '}
-      covers exactly that discipline layer as a checklist; see{' '}
-      <b>personal-security-playbook.md</b> for the full write-ups on those
-      domains, and the <b>Runbooks</b> page for incident response. Costs shown
-      are rough annual estimates for the paid tier of each option and may not
-      reflect current pricing — verify at checkout.
+      covers exactly that discipline layer as a checklist; see the{' '}
+      <a href="../playbook/">Playbook</a> for the full write-ups on those
+      domains, and the <a href="../runbooks/">Runbooks</a> page for incident
+      response. Costs shown are rough annual estimates for the paid tier of each
+      option and may not reflect current pricing — verify at checkout.
       <br />
       <br />
       <b>On the Linux/GrapheneOS recommendations:</b> Privacy Guides and

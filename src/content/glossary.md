@@ -42,6 +42,14 @@ A forwarding address you give to a website instead of your real email. If that s
 
 When attackers take usernames and passwords leaked from one site and try them automatically on many others. It only works on reused passwords, which is why a password manager matters most.
 
+### Passphrase
+
+A password made of several random words, such as `maple-rocket-tundra-whistle`. Long, easy to type and remember, and hard to guess. Use one for the few passwords you have to remember yourself: your password manager and your device logins.
+
+### Single sign-on ("Sign in with Google")
+
+Logging in to a site with your Google, Apple or Facebook account instead of a separate password. Convenient, but it links that site to the big account, and losing the big account can lock you out of every site that uses it.
+
 ---
 
 ## Scams and attacks
@@ -100,7 +108,7 @@ When a company's data is stolen or exposed, such as customer emails, passwords o
 
 ### Metadata
 
-Data about your data: who you contacted, when, from where and for how long, but not what you said. It can reveal a lot even when the message itself is encrypted.
+Data about your data: who you contacted, when, from where and for how long, but not what you said. It can reveal a lot even when the message itself is encrypted. Photos carry their own metadata (**EXIF**), which can include the GPS location where they were taken.
 
 ### Telemetry
 
@@ -109,6 +117,10 @@ Usage data that apps and operating systems send back to their makers. Sometimes 
 ### Fingerprinting
 
 Identifying your browser by the combination of its settings, screen size, fonts and other details, so sites can track you even without cookies.
+
+### Burner and VoIP numbers
+
+A second phone number from an internet calling app (VoIP, such as Google Voice, MySudo or Hushed) that you give out instead of your real one. A **burner** is a number you can throw away when you're done with it. VoIP numbers are harder to [SIM-swap](#sim-swap), though some sites won't accept them for verification.
 
 ---
 
@@ -128,7 +140,7 @@ A service that encrypts your data on your device before uploading it, so the com
 
 ### VPN
 
-A virtual private network sends your internet traffic through another company's server. Your internet provider can't see which sites you visit, and those sites see the VPN's address instead of yours. It moves trust to the VPN company; it doesn't make you anonymous or stop tracking on its own.
+A virtual private network sends your internet traffic through another company's server. Your internet provider can't see which sites you visit, and those sites see the VPN's address instead of yours. It moves trust to the VPN company; it doesn't make you anonymous or stop tracking on its own. **WireGuard** is the modern VPN protocol most good providers use.
 
 ### IP address
 
@@ -149,6 +161,26 @@ Hardware features that check your computer starts only trusted software (Secure 
 ### 3-2-1 backup
 
 Three copies of your data, on two different kinds of storage, with one copy kept somewhere else (another building or the cloud). One fire, theft or failed drive can't take everything.
+
+### Sandbox
+
+A walled-off space an app runs in, so it can't reach the rest of the device. Phones sandbox every app; stronger sandboxing limits what a malicious app can do.
+
+### Immutable (atomic) operating system
+
+An operating system whose core files are read-only and updated as one whole image, such as Fedora Atomic. Malware has a harder time changing the system, and a bad update can be rolled back.
+
+### Network segmentation
+
+Keeping devices on separate networks. Smart-home (**IoT**) gadgets such as cameras, TVs and speakers go on their own network, often your router's guest network, so a hacked gadget can't reach your computer or phone.
+
+### Tor
+
+A free network that sends your traffic through three volunteer-run servers, so no single one knows both who you are and what you're visiting. You use it through the Tor Browser. Slower than a [VPN](#vpn), and much stronger for anonymity.
+
+### Faraday bag
+
+A pouch lined with metal mesh that blocks wireless signals, so a phone or car key inside can't be tracked or have its signal relayed.
 
 ---
 
@@ -173,6 +205,10 @@ Plans for who can reach your accounts and files if you die or can't manage them,
 ---
 
 ## Security-team words
+
+### Compartmentalization
+
+Keeping parts of your life separate, such as different email addresses, phone numbers or browsers for work, shopping and personal use, so a leak in one doesn't expose the others.
 
 ### Threat model
 

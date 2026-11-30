@@ -8,6 +8,18 @@
 // runs. This file now only builds the section-jump dropdown and wires the scroll-to-top
 // button; it no longer fetches or calls marked.parse() itself.
 (function () {
+  // The runbooks moved to their own page (#53); old playbook/#runbook-… links are
+  // forwarded here, not in an inline script, which the CSP (script-src 'self') blocks.
+  if (
+    /\/playbook\/?$/.test(location.pathname) &&
+    /^#runbook-/.test(location.hash)
+  ) {
+    location.replace(
+      location.pathname.replace(/playbook\/?$/, 'runbooks/') + location.hash,
+    );
+    return;
+  }
+
   function slugify(text) {
     return text
       .toLowerCase()

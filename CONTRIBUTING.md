@@ -29,7 +29,7 @@ that adds a UI framework, a state library or client-side routing will be decline
 fixes, accessibility work, content corrections and extensions of an existing tool are all
 in scope.
 
-`marked` compiles the Playbook and Report from `src/content/*.md` at build time, so no
+`marked` compiles the Playbook, Runbooks, Glossary and Report from `src/content/*.md` at build time, so no
 markdown is parsed in the browser.
 
 ## Local setup
@@ -63,6 +63,10 @@ CI runs the same commands.
 - **Colors come from `public/shared/tokens.css`.** Use `var(--teal)` and friends, also in
   SVG that JavaScript draws, never a literal hex value. Teal means good, amber partial,
   red a gap, blue informational. Each page passes its accent to `<BaseLayout accent="…">`.
+- **Write for newcomers and experts at once.** Say what a term means the first time it
+  matters on a page, keep the precise term rather than replacing it, and add new terms
+  to `src/content/glossary.md`. Recommendations follow the cited sources (Privacy
+  Guides, The New Oil, EFF's Surveillance Self-Defense), not anyone's personal setup.
 - **Comments explain why.** A comment that restates the next line in English can go.
 - **Notable changes go in `CHANGELOG.md`.**
 

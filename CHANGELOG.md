@@ -15,6 +15,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- A page-not-found page with links back to the main pages, instead of GitHub's default.
+- Glossary: passphrase, single sign-on, burner and VoIP numbers, sandbox, immutable OS,
+  network segmentation, Tor, Faraday bag, compartmentalization, EXIF and WireGuard.
+- CONTRIBUTING: the writing style for newcomers and experts, and the Glossary.
 - Plain-language layer for newcomers, keeping the expert detail: a Glossary page
   (also in the nav), a "Start here" list of three first steps on the home page, and an
   "In plain terms" lead with one first step under each Playbook domain. Runbook steps
@@ -68,6 +72,16 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Fonts are self-hosted instead of loaded from Google Fonts, which showed every visitor's
+  IP address and page to Google. The CSP now allows fonts and styles from the site only.
+- Old `playbook/#runbook-…` links didn't redirect to the Runbooks page: the redirect was an
+  inline script, which the site's CSP blocks. It now runs from `doc-page.js`.
+- Accessibility: the Digital Legacy Worksheet's emergency-access choices are announced as
+  one group, and its notes box and the Stack Builder's platform menus have labels.
+- The OPSEC Field Manual and Stack Builder named a file (`personal-security-playbook.md`)
+  where they meant the Playbook page; they now link to it.
+- README and CONTRIBUTING described an older file layout; code comments pointed to
+  scoring files in `src/lib/` that live in `public/shared/`.
 - `package.json`, `SECURITY.md` and the backup script still said six tools; there are seven.
 - At 320px, Breach Check Tracker and Digital Legacy Worksheet scrolled sideways, and
   the Tools menu cut off its labels and blurbs.
