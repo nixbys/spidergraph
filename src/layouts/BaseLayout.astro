@@ -120,7 +120,12 @@ const accentVar: Record<string, string> = {
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Nav current={current} noPrint={noPrint} />
-    <slot />
+    <main id="main">
+      <slot />
+    </main>
   </body>
 </html>

@@ -56,3 +56,59 @@ body {
     font-size: 16px !important;
   }
 }
+
+/* Keyboard users reach this first; it stays off-screen until focused. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* A system "reduce motion" setting turns off smooth scrolling and animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print dark-on-light: the screen palette is light text on a dark ground, which would
+   print as grey on white. Pages with their own print layout (the Incident Response
+   Card) still override this. */
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface2: #fff;
+    --surface3: #fff;
+    --border: #bbb;
+    --border-soft: #ddd;
+    --text: #000;
+    --muted: #333;
+    --muted2: #444;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .topnav,
+  .skip-link,
+  .section-jump,
+  .scroll-top-btn {
+    display: none !important;
+  }
+}
