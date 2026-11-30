@@ -26,10 +26,10 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 
 ### Runbook C: SIM Swap Attempt or Detected
 
-1. **Detect**: Sudden loss of cell service, unexpected "your SIM has been updated" notification, or 2FA codes stop arriving via SMS.
+1. **Detect**: Sudden loss of cell service, a carrier notice of a SIM change or number transfer you didn't ask for (US carriers must send one before processing it), unexpected "your SIM has been updated" notification, or 2FA codes stop arriving via SMS.
 2. **Contain**: Call your carrier immediately using a second phone/line; request an immediate freeze on the account and SIM.
 3. **Eradicate**: Change passwords on any account that had SMS-based 2FA, in order of sensitivity (email/financial first). This is the strongest argument in the entire document for hardware keys/TOTP over SMS 2FA — SMS is the attack vector (the way in), not the defense.
-4. **Recover**: Set a carrier PIN/passcode requirement for any future SIM changes.
+4. **Recover**: Turn on your carrier's free SIM-change and number-transfer (port-out) lock, which US carriers must offer under FCC rules, and set a carrier PIN or passcode. Outside the US, ask your carrier what protection it offers.
 5. **Lessons learned**: Audit every account still using SMS 2FA and migrate it.
 
 ### Runbook D: Doxxing / Personal Info Exposed Publicly
@@ -59,9 +59,9 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 ### Runbook G: Financial Fraud / Unauthorized Transaction (on an account you already have)
 
 1. **Detect**: An unrecognized charge, a bank/card fraud alert, or money missing that you didn't move. A new account or credit inquiry you didn't start is identity theft: go to Runbook J.
-2. **Contain (first 15 minutes)**: Call the fraud line on the back of your card or your bank's official number — not a number from a text or email claiming to be them. Freeze the specific card/account if the institution supports instant in-app freezing; this is faster than waiting on hold and doesn't require explaining anything yet.
+2. **Contain (first 15 minutes)**: Call the fraud line on the back of your card or your bank's official number — not a number from a text or email claiming to be them. Freeze the specific card/account if the institution supports instant in-app freezing; this is faster than waiting on hold and doesn't require explaining anything yet. Report it fast: in the US, your loss on a debit card is capped at $50 if you report within two business days and $500 within 60 days of the statement, with no cap after that; on a credit card it's at most $50 ([FTC](https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards)).
 3. **Eradicate**: Dispute the specific transaction(s) formally, in writing where the institution allows it, not just verbally. If you find a new account or credit line in your name, follow Runbook J as well.
-4. **Recover**: Rotate the password on the affected account and any account that shares a password with it, and check that the replacement card is what's saved with your merchants.
+4. **Recover**: Change the password on the affected account and any account that shares a password with it, and check that the replacement card is what's saved with your merchants.
 5. **Lessons learned**: Trace how the exposure likely happened — card skimmed, merchant breach, phished, or a data-broker-listed detail used for account takeover — and close that specific gap. This is exactly why the incident-contact list from the OPSEC Field Manual's Legal & Documentation domain (bank fraud line, carrier fraud line, non-emergency police line, written down _before_ you need it) is worth having ready rather than searched for mid-incident.
 
 ### Runbook H: Stuck Account (no delete option, deactivate-only, data kept after "deletion", or other services still sign in through it)
@@ -88,7 +88,7 @@ _Steps 2–4 use US services; outside the US, see the note after the steps._
 1. **Detect**: An account you don't recognize on your credit report, a debt collector calling about a debt that isn't yours, an IRS notice about a second tax return, or credit denied for no reason you know of.
 2. **Contain (first day)**: Freeze your credit at all three bureaus (free, and it blocks new accounts) and add a fraud alert, which one bureau passes to the others.
 3. **Eradicate**: Report it at [identitytheft.gov](https://www.identitytheft.gov) for a recovery plan and an Identity Theft Report, then use that report with each company's fraud department to close the accounts and with the bureaus to dispute the entries. For tax fraud, request an IRS Identity Protection PIN.
-4. **Recover**: Follow up in writing until every account is closed and every entry corrected. Check your reports at [AnnualCreditReport.com](https://www.annualcreditreport.com) (free) until they're clean.
+4. **Recover**: Follow up in writing until every account is closed and every entry corrected. Check your reports at [AnnualCreditReport.com](https://www.annualcreditreport.com) (free every week) until they're clean.
 5. **Lessons learned**: Keep the freezes in place and lift them only briefly when you apply for credit. Work out how your details got out: a breach (the [Breach Check Tracker](../breach-check-tracker/)) or a people-search listing (the [Broker Removal Tracker](../broker-removal-tracker/)).
 
 **Outside the US:** report it to the police and to your country's fraud or consumer-protection agency, ask the credit bureaus there about a freeze or fraud alert, and contact each company's fraud department directly.

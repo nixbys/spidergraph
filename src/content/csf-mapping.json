@@ -2,7 +2,7 @@
   "framework": "NIST Cybersecurity Framework 2.0",
   "edition": "CSWP 29, February 2024",
   "source": "https://doi.org/10.6028/NIST.CSWP.29",
-  "reviewed": "2026-11-19",
+  "reviewed": "2026-11-30",
   "domains": {
     "0": ["ID.RA-03", "ID.RA-04", "ID.RA-05", "GV.RM-02"],
     "1": ["PR.AA-01"],

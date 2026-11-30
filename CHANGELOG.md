@@ -63,6 +63,23 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Accuracy check against current sources (2026-11-30):
+  - Passkeys added as the free, phishing-resistant sign-in option, with NIST SP 800-63B
+    Rev. 4's assurance levels.
+  - AnnualCreditReport.com reports are free every week, permanently (FTC), not yearly.
+  - A credit freeze must be lifted within an hour of an online or phone request (FCRA,
+    per the CFPB); credit locks don't carry that guarantee.
+  - Runbook C: the free SIM-change and port-out lock US carriers must offer (FCC 23-95).
+  - Runbook G: US card-loss limits by how fast you report (FTC).
+  - iOS and Android setting names match Privacy Guides.
+  - The data-broker pick gives Consumer Reports' full results and caveats.
+  - Every NIST CSF 2.0 ID checked against the published core (CSWP 29).
+- Location: steps that depend on your country or US state say so: VPNs, Tor and Monero
+  (legal status varies), VoIP apps (availability varies), removal services (US sites
+  only), and California's DROP for state residents.
+- The yearly password check is a review, not a rotation: change only reused, weak or
+  exposed passwords, per NIST SP 800-63B, which advises against routine changes
+  (OPSEC Field Manual, Playbook Domains 1 and 12, Report).
 - Linux picks follow Privacy Guides' full Desktop list: Fedora Linux, openSUSE
   Tumbleweed and Arch Linux; atomic Fedora Atomic Desktops and NixOS; security-focused
   Secureblue, Kicksecure and Qubes OS (Tails and Whonix stay under high-risk browsing).
