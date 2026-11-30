@@ -38,7 +38,7 @@ const DATA = [
     domain: 'Identity & Accounts',
     code: 'IDN-02',
     name: 'Email & Aliasing',
-    verified: '2026-07-25',
+    verified: '2026-11-29',
     options: [
       {
         id: 'none',
@@ -105,7 +105,7 @@ const DATA = [
     code: 'SYS-01',
     name: 'Desktop OS Hardening',
     platformAxis: 'desktop',
-    verified: '2026-08-09',
+    verified: '2026-11-29',
     platforms: {
       windows: {
         options: [
@@ -207,7 +207,7 @@ const DATA = [
     code: 'SYS-02',
     name: 'Mobile OS Hardening',
     platformAxis: 'mobile',
-    verified: '2026-08-09',
+    verified: '2026-11-29',
     platforms: {
       ios: {
         options: [
@@ -276,7 +276,7 @@ const DATA = [
     domain: 'Network',
     code: 'NET-01',
     name: 'VPN',
-    verified: '2026-07-25',
+    verified: '2026-11-29',
     options: [
       { id: 'none', label: 'No VPN', tier: 0, cost: 0 },
       { id: 'free', label: 'Proton VPN (Free tier)', tier: 1, cost: 0 },
@@ -300,7 +300,7 @@ const DATA = [
     domain: 'Network',
     code: 'NET-02',
     name: 'DNS / Router',
-    verified: '2026-08-09',
+    verified: '2026-11-29',
     options: [
       {
         id: 'none',
@@ -363,7 +363,7 @@ const DATA = [
     domain: 'Communications',
     code: 'COM-01',
     name: 'Messaging',
-    verified: '2026-08-09',
+    verified: '2026-11-29',
     options: [
       {
         id: 'none',
@@ -426,7 +426,7 @@ const DATA = [
         cost: 60,
       },
     ],
-    rec: "Google Voice covers most 'give this out instead of my real number' needs for free; pay for Burner/Hushed only when the number itself needs to be disposable, not just separate.",
+    rec: "Google Voice covers most 'give this out instead of my real number' needs for free, but ties the number to your Google account. MySudo or Hushed keep it away from Google; Burner fits when the number itself needs to be disposable, not just separate.",
     legacyNotes: [
       "Hushed was listed at ~$5/mo alongside Burner; corrected to ~$7/mo on 2026-11-16 (Hushed's cheapest recurring plan is now $6.99/mo; Burner's is still $4.99/mo).",
     ],
@@ -436,7 +436,7 @@ const DATA = [
     domain: 'Data',
     code: 'DATA-01',
     name: 'Cloud Storage & Encryption',
-    verified: '2026-08-07',
+    verified: '2026-11-29',
     options: [
       {
         id: 'none',
@@ -540,7 +540,7 @@ const DATA = [
     domain: 'Financial',
     code: 'FIN-02',
     name: 'Credit Monitoring & Freezes',
-    verified: '2026-07-24',
+    verified: '2026-11-29',
     options: [
       { id: 'none', label: 'No monitoring, no freeze', tier: 0, cost: 0 },
       {
@@ -742,7 +742,13 @@ document.querySelectorAll('#tierBtns .tier-btn').forEach((b) => {
 jumpSel.addEventListener('change', () => {
   if (!jumpSel.value) return;
   const target = document.querySelector(jumpSel.value);
-  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (target)
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'start',
+    });
   jumpSel.value = '';
 });
 
@@ -755,7 +761,12 @@ window.addEventListener(
   { passive: true },
 );
 scrollBtn.addEventListener('click', () =>
-  window.scrollTo({ top: 0, behavior: 'smooth' }),
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth',
+  }),
 );
 
 function onPlatformChange(axis, newValue) {

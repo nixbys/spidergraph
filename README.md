@@ -62,7 +62,8 @@ src/lib/           build-time helpers (the CSF 2.0 tables and tags)
 public/pages/      each page's CSS and script
 public/shared/     design tokens, fonts, nav, storage helpers, scoring logic
 public/fonts/      self-hosted fonts (SIL Open Font License)
-test/              Vitest tests for the scoring, the decoy generator and the CSF mapping
+test/              Vitest tests for the scoring, backup restore, the decoy generator and
+                   the CSF mapping
 ```
 
 Built with [Astro](https://astro.build) as a static site; the pages themselves are plain

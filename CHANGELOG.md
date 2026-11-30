@@ -15,6 +15,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Accessibility: a "Skip to content" link and a main landmark on every page, and a
+  system "reduce motion" setting now turns off smooth scrolling and animation.
+- Printing the Playbook, Runbooks, Glossary or Report gives dark text on white without
+  the nav and menus, so a runbook can be printed and kept on paper.
+- Tests for backup restore: what it writes, what it ignores, and its error messages.
 - A page-not-found page with links back to the main pages, instead of GitHub's default.
 - Glossary: passphrase, single sign-on, burner and VoIP numbers, sandbox, immutable OS,
   network segmentation, Tor, Faraday bag, compartmentalization, EXIF and WireGuard.
@@ -53,6 +58,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Re-checked against vendor pages on 2026-11-29, no price changes: password managers
+  (Bitwarden $19.80/yr, 1Password Families $71.88/yr), Yubico Security Key C NFC ($29),
+  Mullvad (€5/mo), Hushed ($6.99/mo), Privacy.com Premium ($300/yr). The Stack
+  Builder's voice slot now notes that Google Voice ties the number to a Google account.
 - The incident-response runbooks moved from the end of the Playbook to their own page,
   with a nav entry beside the Incident Response Card. Old `playbook/#runbook-…` links
   redirect there, and the Playbook keeps a short pointer (#53).

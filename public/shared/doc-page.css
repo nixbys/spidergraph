@@ -1,4 +1,5 @@
-/* Shared shell for the two markdown-rendering pages (playbook/, report/).
+/* Shared shell for the markdown-rendering pages (playbook/, runbooks/, glossary/,
+   report/ and the 404 page).
    Set --accent in the page's own <style> block before this loads to recolor
    the eyebrow/section-jump/scroll-to-top for that page (blue=playbook, teal=report).
    Requires shared/tokens.css + shared/nav.css to be loaded first. */
@@ -267,4 +268,13 @@
   font-size: 13px;
   text-align: center;
   padding: 60px 0;
+}
+
+/* Printed, the card frame goes and the text uses the full page width. */
+@media print {
+  .doc-wrap {
+    border: none;
+    padding: 0;
+    max-width: none;
+  }
 }

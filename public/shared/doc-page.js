@@ -71,7 +71,14 @@
     jumpSel.addEventListener('change', () => {
       if (!jumpSel.value) return;
       const target = document.querySelector(jumpSel.value);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target)
+        target.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+            .matches
+            ? 'auto'
+            : 'smooth',
+          block: 'start',
+        });
       jumpSel.value = '';
     });
     // The ids only exist now, after the browser's own jump to the URL's #fragment
@@ -98,6 +105,11 @@
     { passive: true },
   );
   scrollBtn.addEventListener('click', () =>
-    window.scrollTo({ top: 0, behavior: 'smooth' }),
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    }),
   );
 })();
