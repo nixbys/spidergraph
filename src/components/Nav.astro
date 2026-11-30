@@ -90,7 +90,11 @@ const isTool = TOOLS.some((t) => t.id === current);
 
 <nav class:list={['topnav', { 'no-print': noPrint }]}>
   <div class="topnav-inner">
-    <a href={base} class:list={['brand', { current: current === 'home' }]}>
+    <a
+      href={base}
+      class:list={['brand', { current: current === 'home' }]}
+      aria-label="Spidergraph home"
+    >
       <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
         <polygon
           points="60,28 82.63,37.37 92,60 82.63,82.63 60,92 37.37,82.63 28,60 37.37,37.37"
@@ -162,7 +166,7 @@ const isTool = TOOLS.some((t) => t.id === current);
     </details>
     <span class="sep">/</span>
     <a href={`${base}report/`} class={current === 'report' ? 'current' : ''}>
-      Recommendations Report
+      <span class="nav-long">Recommendations </span>Report
     </a>
   </div>
 </nav>

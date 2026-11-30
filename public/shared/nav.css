@@ -215,6 +215,8 @@
   flex-shrink: 0;
 }
 
+/* white-space/flex-shrink undo the `.topnav a` rule above (meant for the bar's own links):
+   with nowrap, labels and blurbs ran past the panel's right edge on narrow phones. */
 .nav-tools-item {
   display: flex;
   align-items: flex-start;
@@ -223,6 +225,14 @@
   padding: 9px 8px;
   border-radius: 9px;
   transition: background 0.12s ease;
+}
+.topnav a.nav-tools-item {
+  white-space: normal;
+  flex-shrink: 1;
+}
+.nav-tools-item-top {
+  flex-wrap: wrap;
+  row-gap: 0;
 }
 .nav-tools-item:hover {
   background: var(--surface2);
@@ -315,5 +325,57 @@
     top: 100%;
     width: auto;
     max-width: none;
+    /* dvh: on mobile browsers 100vh includes the area behind the URL bar, which would
+       hide the panel's last items. The vh line is the fallback for older browsers. */
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+/* Phones: keep the nav on one line. Wrapped to two or three lines, the sticky bar took
+   a fifth of the screen on every scroll. The separators go, "Recommendations Report" shortens
+   to "Report", and below 420px the brand drops to just the logo (the link keeps its
+   aria-label). overflow-x is a safety net for very narrow screens or large text; it doesn't
+   clip the Tools panel, whose containing block (.topnav, above) is outside the scroller.
+   The margins match tokens.css's smaller phone body padding. */
+@media (max-width: 600px) {
+  .topnav {
+    margin: -20px -16px 20px;
+    padding: 5px 16px;
+  }
+  .topnav-inner {
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding-block: 3px; /* room for focus outlines inside the scroller */
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topnav .sep,
+  .nav-long {
+    display: none;
+  }
+  .brand {
+    margin-right: 6px;
+    padding-right: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .brand-word {
+    display: none;
+  }
+  .topnav-inner > a,
+  .nav-tools > summary {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* Touch screens: at least 40px tall tap targets in the bar (from ~32px). */
+@media (pointer: coarse) {
+  .topnav-inner > a,
+  .nav-tools > summary {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
   }
 }

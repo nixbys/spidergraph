@@ -36,3 +36,23 @@ body {
   min-height: 100vh;
   padding: 32px 20px 100px;
 }
+
+/* Phones: a narrower gutter gives the content ~10% more width. nav.css's .topnav margins
+   mirror these values, so change both together. */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 16px 80px;
+  }
+}
+
+/* iOS Safari zooms the whole page in when you focus a field under 16px and doesn't zoom
+   back out. Each page sizes its fields at 13-13.5px with selectors of differing
+   specificity, so one !important rule here is simpler than an override in every page.
+   Touch screens only; desktop keeps the denser sizes. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

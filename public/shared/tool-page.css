@@ -30,6 +30,28 @@ h1 span {
   border-color: #374252;
 }
 
+/* Single column (each page's own .layout rule drops to 1fr at this width). Moving the whole
+   sidebar above the tool pushed the checklist/form below four or five cards on a phone.
+   Instead, display:contents lets the sidebar's cards sit in the .layout grid directly: the
+   first card (the score/readout) goes above the tool, and the rest (summary, export,
+   history) follow it. This also replaces the old position:sticky override, since a
+   display:contents box has no position of its own. `.layout >` outranks each page's later
+   `.sidebar { display: flex }`. */
+@media (max-width: 900px) {
+  .layout > .sidebar {
+    display: contents;
+  }
+  .layout > .sidebar > .card:first-child {
+    order: -1;
+  }
+  /* Grid items default to min-width:auto, so one unbreakable child widened the whole
+     column past a 320px screen. */
+  .layout > *,
+  .layout > .sidebar > .card {
+    min-width: 0;
+  }
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -125,6 +147,13 @@ h1 span {
   transition: all 0.15s ease;
   appearance: none;
   -webkit-appearance: none;
+}
+
+@media (pointer: coarse) {
+  .history-restore-btn {
+    min-height: 36px;
+    padding: 8px 12px;
+  }
 }
 
 .history-restore-btn:hover {
