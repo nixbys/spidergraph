@@ -186,13 +186,13 @@ const DATA = [
           },
           {
             id: 'atomic',
-            label: 'Fedora Atomic Desktops',
+            label: 'Atomic distro (Fedora Atomic Desktops, NixOS)',
             tier: 2,
             cost: 0,
           },
           {
             id: 'hardened',
-            label: 'Secureblue or Qubes OS',
+            label: 'Secureblue, Kicksecure or Qubes OS',
             tier: 3,
             cost: 0,
           },
