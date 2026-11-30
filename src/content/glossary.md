@@ -120,7 +120,7 @@ Identifying your browser by the combination of its settings, screen size, fonts 
 
 ### Burner and VoIP numbers
 
-A second phone number from an internet calling app (VoIP, such as Google Voice, MySudo or Hushed) that you give out instead of your real one. A **burner** is a number you can throw away when you're done with it. VoIP numbers are harder to [SIM-swap](#sim-swap), though some sites won't accept them for verification.
+A second phone number from an internet calling app (VoIP, such as Google Voice, MySudo or Hushed) that you give out instead of your real one. A **burner** is a number you can throw away when you're done with it. VoIP numbers are harder to [SIM-swap](#sim-swap), though some sites won't accept them for verification. Which apps you can use depends on your country.
 
 ---
 
@@ -140,7 +140,7 @@ A service that encrypts your data on your device before uploading it, so the com
 
 ### VPN
 
-A virtual private network sends your internet traffic through another company's server. Your internet provider can't see which sites you visit, and those sites see the VPN's address instead of yours. It moves trust to the VPN company; it doesn't make you anonymous or stop tracking on its own. **WireGuard** is the modern VPN protocol most good providers use.
+A virtual private network sends your internet traffic through another company's server. Your internet provider can't see which sites you visit, and those sites see the VPN's address instead of yours. It moves trust to the VPN company; it doesn't make you anonymous or stop tracking on its own. **WireGuard** is the modern VPN protocol most good providers use. VPNs are legal in most countries but blocked or restricted in some; check local law.
 
 ### IP address
 
@@ -176,7 +176,7 @@ Keeping devices on separate networks. Smart-home (**IoT**) gadgets such as camer
 
 ### Tor
 
-A free network that sends your traffic through three volunteer-run servers, so no single one knows both who you are and what you're visiting. You use it through the Tor Browser. Slower than a [VPN](#vpn), and much stronger for anonymity.
+A free network that sends your traffic through three volunteer-run servers, so no single one knows both who you are and what you're visiting. You use it through the Tor Browser. Slower than a [VPN](#vpn), and much stronger for anonymity. Legal in most countries, but blocked or restricted in some, such as China, Russia and Iran ([Tor Project](https://blog.torproject.org/2024-defend-internet-freedom-during-elections/)); check local law.
 
 ### Faraday bag
 
@@ -188,7 +188,7 @@ A pouch lined with metal mesh that blocks wireless signals, so a phone or car ke
 
 ### Credit freeze
 
-A free US lock on your credit file at the three bureaus (Equifax, Experian and TransUnion). No one, including you, can open new credit until you lift it, which you can do temporarily in minutes. Outside the US, ask your country's credit bureaus whether they offer a freeze, a lock or a fraud alert.
+A free US lock on your credit file at the three bureaus (Equifax, Experian and TransUnion). No one, including you, can open new credit until you lift it, which you can do temporarily: by law, a bureau must lift it within an hour if you ask online or by phone. A credit **lock** is a different product without those legal guarantees, and it can cost money. Outside the US, ask your country's credit bureaus whether they offer a freeze, a lock or a fraud alert.
 
 ### Fraud alert
 

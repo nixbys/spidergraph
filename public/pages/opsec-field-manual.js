@@ -171,7 +171,7 @@ const DOMAINS = [
         t: "I revisit my threat model — what I'm protecting, from whom — every 6 months",
       },
       {
-        t: 'I do a full credential rotation review annually rather than only after a breach alert',
+        t: 'Once a year I review every saved login for reused, weak or exposed passwords, missing 2FA and accounts I no longer use, and fix those, rather than waiting for a breach alert',
       },
     ],
   },

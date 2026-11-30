@@ -77,7 +77,7 @@ const DATA = [
       { id: 'none', label: 'SMS codes only, or no 2FA', tier: 0, cost: 0 },
       {
         id: 'totp',
-        label: 'TOTP app (Ente Auth / Aegis)',
+        label: 'TOTP app (Ente Auth / Aegis) + passkeys where offered',
         tier: 1,
         cost: 0,
       },
@@ -219,7 +219,8 @@ const DATA = [
           },
           {
             id: 'hardened-stock',
-            label: 'Stock iOS, App Tracking Transparency off, ad ID reset',
+            label:
+              'Stock iOS, "Allow Apps to Request to Track" off, Personalized Ads off',
             tier: 1,
             cost: 0,
           },
@@ -249,7 +250,7 @@ const DATA = [
           {
             id: 'hardened-stock',
             label:
-              'Stock Android, ad ID reset, Play Protect on, hardened settings',
+              'Stock Android, advertising ID deleted, Play Protect on, hardened settings',
             tier: 1,
             cost: 0,
           },
@@ -545,7 +546,8 @@ const DATA = [
       { id: 'none', label: 'No monitoring, no freeze', tier: 0, cost: 0 },
       {
         id: 'freeze',
-        label: 'Free credit freezes at all 3 bureaus + free annual reports',
+        label:
+          'Free credit freezes at all 3 bureaus + free weekly reports (US)',
         tier: 1,
         cost: 0,
       },
@@ -591,7 +593,7 @@ const DATA = [
         cost: 149,
       },
     ],
-    rec: "EasyOptOuts alone out-performs DeleteMe alone on documented removal rate — layer, don't just upgrade. Doing the manual tier yourself? The <a href='../broker-removal-tracker/' style='color:var(--red)'>Broker Removal Tracker</a> walks the top ~16 sites one by one with direct links to each site's own opt-out page.",
+    rec: "In Consumer Reports' 2024 test, EasyOptOuts removed more than DeleteMe (65% vs 27%), Optery slightly more (68%), and opting out yourself the most (70%) — layer, don't just upgrade. These services cover US people-search sites. Doing the manual tier yourself? The <a href='../broker-removal-tracker/' style='color:var(--red)'>Broker Removal Tracker</a> walks the top ~16 sites one by one with direct links to each site's own opt-out page.",
     legacyNotes: [
       'The $149/yr option also offered Optery Ultimate; removed on 2026-11-16 because Ultimate costs $249/yr, not $149/yr.',
     ],
