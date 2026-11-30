@@ -63,6 +63,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Linux picks follow Privacy Guides' full Desktop list: Fedora Linux, openSUSE
+  Tumbleweed and Arch Linux; atomic Fedora Atomic Desktops and NixOS; security-focused
+  Secureblue, Kicksecure and Qubes OS (Tails and Whonix stay under high-risk browsing).
 - Fedora's immutable editions are named as Privacy Guides names them, "Fedora Atomic
   Desktops", instead of listing two of its desktop editions.
 - Re-checked against vendor pages on 2026-11-29, no price changes: password managers
