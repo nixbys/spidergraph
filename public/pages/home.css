@@ -14,6 +14,18 @@
 .hero {
   margin-bottom: 64px;
 }
+/* Phones: desktop-sized gaps pushed the first tool card below the fold. */
+@media (max-width: 600px) {
+  .topnav {
+    margin-bottom: 32px;
+  }
+  .hero {
+    margin-bottom: 40px;
+  }
+  .flow {
+    margin-top: 24px;
+  }
+}
 .eyebrow {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
@@ -189,9 +201,17 @@ h1 span {
   position: relative;
   overflow: hidden;
 }
-.card:hover {
-  border-color: #374252;
-  transform: translateY(-2px);
+/* hover:hover so touch screens, which keep :hover after a tap, don't leave a card lifted. */
+@media (hover: hover) {
+  .card:hover {
+    border-color: #374252;
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 600px) {
+  .card {
+    padding: 20px;
+  }
 }
 .card-top {
   display: flex;

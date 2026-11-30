@@ -44,6 +44,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Phones: on tool pages only the score card sits above the tool; the summary, export
+  and history cards follow it instead of pushing the checklist down. The nav stays on
+  one line (shorter "Report" label, logo-only brand below 420px), touch targets are at
+  least 36–40px, form fields are 16px on touch screens so iOS doesn't zoom in, and
+  page gutters and card padding are tighter.
 - Runbook G covers fraud on accounts you already have and hands new-account fraud to
   Runbook J, instead of repeating its steps.
 - The 22 CSS rules every tool page repeated (about 1,000 duplicate lines) live once in
@@ -55,6 +60,8 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- At 320px, Breach Check Tracker and Digital Legacy Worksheet scrolled sideways, and
+  the Tools menu cut off its labels and blurbs.
 - `actions/checkout`/`actions/setup-node` bumped `v4`→`v7` in both `ci.yml` and
   `deploy.yml` — GitHub flagged `v4` as targeting a deprecated Node 20 runner (forced
   onto Node 24 in the meantime, but not for much longer). Verified `v7` is a real,

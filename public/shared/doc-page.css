@@ -10,6 +10,14 @@
   border-radius: 16px;
   padding: 48px clamp(20px, 5vw, 64px);
 }
+/* Phones: the 48px+ padding inside the card plus the body gutter left under 300px for text. */
+@media (max-width: 600px) {
+  .doc-wrap {
+    padding: 28px 18px;
+    border-radius: 12px;
+  }
+}
+
 .doc-head {
   display: flex;
   justify-content: space-between;
@@ -52,6 +60,16 @@
   background-repeat: no-repeat;
   background-position: right 12px center;
 }
+@media (max-width: 600px) {
+  .section-jump {
+    max-width: 100%;
+  }
+}
+@media (pointer: coarse) {
+  .section-jump {
+    min-height: 40px;
+  }
+}
 .section-jump:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 1px;
@@ -83,6 +101,12 @@
   appearance: none;
   -webkit-appearance: none;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 600px) {
+  .scroll-top-btn {
+    bottom: 16px;
+    right: 16px;
+  }
 }
 .scroll-top-btn.visible {
   opacity: 1;
