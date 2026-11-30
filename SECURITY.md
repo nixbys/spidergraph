@@ -10,7 +10,7 @@ audit of the Actions themselves — all under `.github/workflows/`).
 
 ## What's in scope
 
-- **XSS or data-exfiltration in any interactive tool.** All six tools
+- **XSS or data-exfiltration in any interactive tool.** All seven tools
   (`localStorage`-backed) build DOM from user input and generate exports/print
   output. A bug that lets one user's own input execute as script, or that causes
   `localStorage` data to leave the browser (contradicting the no-backend design), is

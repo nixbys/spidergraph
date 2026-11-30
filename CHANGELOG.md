@@ -15,6 +15,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Plain-language layer for newcomers, keeping the expert detail: a Glossary page
+  (also in the nav), a "Start here" list of three first steps on the home page, and an
+  "In plain terms" lead with one first step under each Playbook domain. Runbook steps
+  are explained up front, and expert terms in the runbooks keep a short gloss.
+- Home page cards for the Incident Response Runbooks and the Glossary.
 - Playbook: a web archives subsection in OSINT & Digital Footprint, covering removal
   from the Wayback Machine and archive.today, what exclusion does and doesn't do, and
   which identity should send the request (#52).
@@ -63,6 +68,7 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- `package.json`, `SECURITY.md` and the backup script still said six tools; there are seven.
 - At 320px, Breach Check Tracker and Digital Legacy Worksheet scrolled sideways, and
   the Tools menu cut off its labels and blurbs.
 - `actions/checkout`/`actions/setup-node` bumped `v4`→`v7` in both `ci.yml` and

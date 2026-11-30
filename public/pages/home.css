@@ -329,6 +329,46 @@ h1 span {
   max-width: 680px;
 }
 
+.start-here {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 40px;
+}
+.start-here h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+.start-here .hint {
+  font-size: 13px;
+  color: var(--muted2);
+  margin: 0 0 14px;
+}
+.start-here ol {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.start-here li {
+  margin-bottom: 8px;
+}
+.start-here li b {
+  color: var(--text);
+}
+.start-here a {
+  color: var(--teal);
+}
+.start-here p {
+  font-size: 13px;
+  color: var(--muted2);
+  margin: 0;
+}
+
 .backup {
   margin-bottom: 40px;
 }

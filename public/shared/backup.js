@@ -1,5 +1,5 @@
 // Spidergraph backup/restore — a single site-wide export/import of every "spidergraph-"
-// prefixed localStorage key: all six tools' live state (persist.js) plus all six tools'
+// prefixed localStorage key: every tool's live state (persist.js) plus every tool's
 // snapshot history (history.js). This is the only way to move your data to a new browser
 // or device, or keep an offline copy, since there's no account/backend by design. Lives on the homepage only (not per-tool) because it's
 // inherently cross-tool, the same reason the "Your Spidergraph" summary widget lives there.

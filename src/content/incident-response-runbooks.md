@@ -2,16 +2,18 @@
 
 What to do when something has already gone wrong: ten runbooks, A–J, one per common incident. Adapted from the Preparation → Detection → Containment → Eradication → Recovery → Lessons-Learned structure used in professional security operations.
 
-Prevention lives in the [Personal Security Playbook](../playbook/), and the domains these runbooks point back to are there. To keep the first steps and your own fraud-line numbers on paper, print the [Incident Response Card](../incident-response-card/).
+Every runbook uses the same steps: **Detect** (how you'd notice), **Contain** (stop it getting worse, right away), **Eradicate** (shut the attacker out), **Recover** (get back to normal) and **Lessons learned** (close the gap so it doesn't happen again). If something is happening now, pick your runbook from the menu above and start at step 2.
+
+Prevention lives in the [Personal Security Playbook](../playbook/), and the domains these runbooks point back to are there. Unfamiliar terms are in the [Glossary](../glossary/). To keep the first steps and your own fraud-line numbers on paper, print the [Incident Response Card](../incident-response-card/).
 
 ---
 
 ### Runbook A: Suspected Credential Compromise (phishing click, password reuse breach, suspicious login alert)
 
 1. **Detect**: Login alert from an unfamiliar location/device, password manager breach-monitor flag, or you clicked something you shouldn't have.
-2. **Contain (first 15 minutes)**: Change the password on the affected account immediately from a known-clean device. If it's your email, do this first, before anything else — email is the recovery path for everything else.
+2. **Contain (first 15 minutes)**: Change the password on the affected account immediately from a known-clean device (one you have no reason to think is infected). If it's your email, do this first, before anything else — email is the recovery path for everything else.
 3. **Eradicate**: Revoke all active sessions/devices on the account. Check and remove any unfamiliar forwarding rules, recovery emails, or connected apps that may have been added.
-4. **Recover**: Re-enable 2FA/hardware key if it was somehow removed. Check every account that uses this one for password recovery — assume lateral compromise until verified otherwise.
+4. **Recover**: Re-enable 2FA/hardware key if it was somehow removed. Check every account that uses this one for password recovery — assume lateral compromise (the attacker using this account to get into those too) until verified otherwise.
 5. **Lessons learned**: Was the password unique? If not, that's the actual root cause — fix the password manager gap, not just this one account.
 
 ### Runbook B: Lost or Stolen Device
@@ -26,7 +28,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 
 1. **Detect**: Sudden loss of cell service, unexpected "your SIM has been updated" notification, or 2FA codes stop arriving via SMS.
 2. **Contain**: Call your carrier immediately using a second phone/line; request an immediate freeze on the account and SIM.
-3. **Eradicate**: Change passwords on any account that had SMS-based 2FA, in order of sensitivity (email/financial first). This is the strongest argument in the entire document for hardware keys/TOTP over SMS 2FA — SMS is the attack vector, not the defense.
+3. **Eradicate**: Change passwords on any account that had SMS-based 2FA, in order of sensitivity (email/financial first). This is the strongest argument in the entire document for hardware keys/TOTP over SMS 2FA — SMS is the attack vector (the way in), not the defense.
 4. **Recover**: Set a carrier PIN/passcode requirement for any future SIM changes.
 5. **Lessons learned**: Audit every account still using SMS 2FA and migrate it.
 
@@ -41,8 +43,8 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 ### Runbook E: Suspected Malware Infection
 
 1. **Detect**: Unusual battery drain, unexpected pop-ups, programs you didn't install, antivirus alert.
-2. **Contain**: Disconnect from the network immediately (kills most exfiltration and C2 communication).
-3. **Eradicate**: Boot from a clean external OS/rescue media to scan, or in the worst case, wipe and reinstall from a known-clean backup. Don't trust the infected OS to clean itself.
+2. **Contain**: Disconnect from the network immediately (kills most exfiltration and C2 communication: malware sending your data out or taking orders from the attacker).
+3. **Eradicate**: Boot from a clean external OS/rescue media (a separate system on a USB drive) to scan, or in the worst case, wipe and reinstall from a known-clean backup (one made before the infection). Don't trust the infected OS to clean itself.
 4. **Recover**: Restore data from backup, change every password that was ever entered on that device, treated as potentially compromised.
 5. **Lessons learned**: How did it get in? Tighten that specific vector (email attachment discipline, browser extension audit, download source hygiene).
 

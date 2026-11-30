@@ -1,7 +1,7 @@
 {
   "name": "spidergraph",
   "version": "1.0.0",
-  "description": "A self-contained, client-side privacy and security program: a tiered reference playbook, six interactive audit tools, and a live coverage radar chart. No backend, no accounts, no tracking.",
+  "description": "A self-contained, client-side privacy and security program: a tiered reference playbook, seven interactive tools, and a live coverage radar chart. No backend, no accounts, no tracking.",
   "private": true,
   "type": "module",
   "license": "MIT",
