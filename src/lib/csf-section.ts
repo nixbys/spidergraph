@@ -53,14 +53,18 @@ export function playbookParts(md: string) {
 export function csfSectionHtml(md: string, map: CsfMapping): string {
   const { domains, runbooks } = playbookParts(md);
   // The headings' text as the browser sees it (markdown rendered, tags stripped), so
-  // the anchor matches the id doc-page.js gives the heading. Entities and any stray
-  // < or > are dropped rather than decoded: slugify removes every character they
-  // could stand for, so the slug is the same.
-  const plain = (s: string) =>
-    (marked.parseInline(s) as string)
-      .replace(/<[^>]*>/g, '')
-      .replace(/&#?\w+;/g, '')
-      .replace(/[<>]/g, '');
+  // the anchor matches the id doc-page.js gives the heading. Tags are stripped until
+  // none are left, and entities dropped rather than decoded: slugify removes every
+  // character they could stand for, so the slug is the same.
+  const plain = (s: string) => {
+    let text = marked.parseInline(s) as string;
+    let prev;
+    do {
+      prev = text;
+      text = text.replace(/<[^>]*>/g, '');
+    } while (text !== prev);
+    return text.replace(/&#?\w+;/g, '');
+  };
   const row = (p: { title: string; heading: string }, ids: string[] = []) =>
     `<tr><td><a href="#${slugify(plain(p.heading))}">${esc(p.title)}</a></td><td><code>${ids.map(esc).join('</code>, <code>')}</code></td></tr>`;
   return `
