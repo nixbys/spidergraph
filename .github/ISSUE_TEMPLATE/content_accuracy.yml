@@ -25,9 +25,9 @@ body:
     id: source
     attributes:
       label: Source for the correction
-      description: A link to the vendor's own current pricing/feature page, ideally — this is what actually gets re-verified against.
+      description: A link to the vendor's own current pricing/feature page, ideally. This is what actually gets re-verified against.
   - type: input
     id: date
     attributes:
       label: Date you checked this
-      description: "e.g. 2026-08-09 — helps confirm this isn't itself already stale by the time it's triaged."
+      description: "e.g. 2026-08-09. Helps confirm this isn't itself already stale by the time it's triaged."
