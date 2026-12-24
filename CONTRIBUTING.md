@@ -22,6 +22,34 @@ A feature that serves neither is probably out of scope. Some limits are firm:
 
 If you're unsure whether an idea fits, open an issue before writing code.
 
+## Write or link?
+
+The site says **what to do and why**; sources say **how**.
+
+**Write it on the site when it is:**
+
+- a decision: which option, at which tier, in what order, and why
+- needed during an incident: runbook steps and the Incident Response Card have to work
+  without clicking away, including on paper
+- slow to change: principles like 3-2-1 backups or "plan for safety before removing a
+  tracker"
+- a point where sources disagree: the site lays out the options and the trade-off
+- short enough for a table row or a runbook step
+
+**Link to a source when it is:**
+
+- step-by-step settings for an app or OS (they change with every release)
+- volatile: prices, feature lists, decryptor or broker lists, country-specific law
+- better maintained elsewhere (Privacy Guides, EFF Surveillance Self-Defense, CISA)
+- a lookup or check: per Scope, the site links to it and the reader checks for themselves
+
+**Tiebreaker:** every fact written on the site has to be re-verified on the quarterly
+check. If it will be wrong in six months, link it. If a reader would be stuck without it
+when a link breaks mid-incident, write it.
+
+For example, Domain 3 says what each tier aims for and links Privacy Guides' per-platform
+guides for the settings.
+
 ## Stack
 
 Astro with static output, no SSR adapter. Astro is there to share the layout and nav
