@@ -351,13 +351,13 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 
 document.getElementById('exportBtn').addEventListener('click', () => {
   const lines = [
-    'STUCK ACCOUNT LEDGER — EXPORT',
+    'STUCK ACCOUNT LEDGER: EXPORT',
     `Generated ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`,
     '='.repeat(60),
     '',
   ];
   accounts.forEach((a) => {
-    lines.push(`${a.service}${a.url ? ' — ' + a.url : ''}`);
+    lines.push(`${a.service}${a.url ? ': ' + a.url : ''}`);
     lines.push(
       `  Status: ${OUTCOMES[a.outcome] || 'Stuck'}; added ${a.addedOn}`,
     );
@@ -414,7 +414,7 @@ function renderHistory() {
     box.appendChild(
       el('div', {
         class: 'history-empty',
-        text: 'No snapshots yet — save one to start tracking progress over time.',
+        text: 'No snapshots yet: save one to start tracking progress over time.',
       }),
     );
     return;

@@ -4,7 +4,7 @@ const BROKERS = [
     name: 'Spokeo',
     method: 'form',
     methodLabel: 'Self-service form',
-    note: "Per-listing opt-out — you'll need to repeat this for each profile URL of yours that turns up.",
+    note: "Per-listing opt-out; you'll need to repeat this for each profile URL of yours that turns up.",
     url: 'https://www.spokeo.com/optout',
     time: '24–48 hrs',
     verified: '2026-08-05',
@@ -31,10 +31,10 @@ const BROKERS = [
   },
   {
     id: 'peopleconnect',
-    name: 'PeopleConnect network — Intelius, TruthFinder, USSearch, Instant Checkmate',
+    name: 'PeopleConnect network: Intelius, TruthFinder, USSearch, Instant Checkmate',
     method: 'multi',
     methodLabel: '1 request → 4 sites',
-    note: 'One suppression request on this shared portal covers all four PeopleConnect-owned sites — no need to repeat it per brand. No confirmation email is sent; recheck manually after 48 hrs.',
+    note: 'One suppression request on this shared portal covers all four PeopleConnect-owned sites; no need to repeat it per brand. No confirmation email is sent; recheck manually after 48 hrs.',
     url: 'https://suppression.peopleconnect.us/login',
     time: '~48 hrs to propagate',
     verified: '2026-08-05',
@@ -44,7 +44,7 @@ const BROKERS = [
     name: 'MyLife',
     method: 'email',
     methodLabel: 'Form or email',
-    note: 'Use the CCPA opt-out form (works for all states, not just CA), or email privacy@mylife.com directly. Widely reported as the slowest and most persistent re-lister on this list — expect to resubmit.',
+    note: 'Use the CCPA opt-out form (works for all states, not just CA), or email privacy@mylife.com directly. Widely reported as the slowest and most persistent re-lister on this list: expect to resubmit.',
     url: 'https://www.mylife.com/ccpa/index.pubview',
     time: '7–15 business days',
     verified: '2026-08-05',
@@ -85,7 +85,7 @@ const BROKERS = [
     name: 'PeopleFinders',
     method: 'form',
     methodLabel: 'Self-service form',
-    note: 'The confirmation link PeopleFinders emails you expires in 24 hours — act on it promptly.',
+    note: 'The confirmation link PeopleFinders emails you expires in 24 hours; act on it promptly.',
     url: 'https://www.peoplefinders.com/opt-out',
     time: '3+ days',
     verified: '2026-08-05',
@@ -105,7 +105,7 @@ const BROKERS = [
     name: 'CheckPeople',
     method: 'email',
     methodLabel: 'Email confirm',
-    note: 'No ID upload required — just email confirmation.',
+    note: 'No ID upload required, just email confirmation.',
     url: 'https://www.checkpeople.com/opt-out',
     time: 'A few days',
     verified: '2026-08-05',
@@ -115,11 +115,11 @@ const BROKERS = [
     name: 'BackgroundChecks.com',
     method: 'email',
     methodLabel: 'Email / footer form',
-    note: 'No single dedicated opt-out URL — check the privacy policy linked in the site footer for the current request form, or email info@backgroundchecks.com with your name plus phone or email to be matched.',
+    note: 'No single dedicated opt-out URL; check the privacy policy linked in the site footer for the current request form, or email info@backgroundchecks.com with your name plus phone or email to be matched.',
     url: 'https://www.backgroundchecks.com/privacy-policy',
     time: 'Varies',
     verified: '2026-08-05',
-    flag: "Confirm you're on backgroundchecks.com — several similarly-named sites exist",
+    flag: "Confirm you're on backgroundchecks.com; several similarly-named sites exist",
   },
   {
     id: 'socialcatfish',
@@ -136,7 +136,7 @@ const BROKERS = [
     name: 'TruePeopleSearch',
     method: 'email',
     methodLabel: 'Email confirm',
-    note: 'Select "the subject of the request" for yourself, then confirm via the emailed link — it expires in 24 hours.',
+    note: 'Select "the subject of the request" for yourself, then confirm via the emailed link; it expires in 24 hours.',
     url: 'https://www.truepeoplesearch.com/removal',
     time: 'A few days',
     verified: '2026-08-06',
@@ -146,7 +146,7 @@ const BROKERS = [
     name: 'USPhoneBook',
     method: 'form',
     methodLabel: 'Self-service form',
-    note: 'Confirmation link expires in 24 hours — check your email promptly after submitting.',
+    note: 'Confirmation link expires in 24 hours; check your email promptly after submitting.',
     url: 'https://www.usphonebook.com/opt-out',
     time: 'Up to 72 hrs',
     verified: '2026-08-06',
@@ -179,7 +179,7 @@ const methodClass = {
 
 BROKERS.forEach((b) => {
   // <label>, not <div>: makes the whole row a tap target on mobile, not just the raw
-  // 20x20px checkbox (which is below WCAG's 24x24px minimum on its own) — matches the
+  // 20x20px checkbox (which is below WCAG's 24x24px minimum on its own): matches the
   // OPSEC Field Manual's checklist rows, which already use this pattern. Native label
   // click-forwarding correctly skips the "Open opt-out page" link inside it, so tapping
   // that still just navigates rather than also toggling the checkbox.
@@ -241,7 +241,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
     day: 'numeric',
   });
   const lines = [];
-  lines.push('BROKER REMOVAL TRACKER — PROGRESS EXPORT');
+  lines.push('BROKER REMOVAL TRACKER: PROGRESS EXPORT');
   lines.push(`Generated ${now}`);
   lines.push('='.repeat(60));
   lines.push('');
@@ -278,8 +278,8 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
 const historyStore = spidergraphHistory('spidergraph-broker-tracker-v1');
 
-// Rebuilds the requested/not-requested map from a saved snapshot and re-renders everything —
-// data is the flat brokerId -> bool map, same shape store.load() saves.
+// Rebuilds the requested/not-requested map from a saved snapshot and re-renders everything.
+// Data is the flat brokerId -> bool map, same shape store.load() saves.
 function restoreSnapshot(data) {
   if (!data) return;
   if (
@@ -305,7 +305,7 @@ function renderHistory() {
   const el = document.getElementById('historyList');
   if (snapshots.length === 0) {
     el.innerHTML =
-      '<div class="history-empty">No snapshots yet — save one to start tracking progress over time.</div>';
+      '<div class="history-empty">No snapshots yet: save one to start tracking progress over time.</div>';
     return;
   }
   el.innerHTML = snapshots

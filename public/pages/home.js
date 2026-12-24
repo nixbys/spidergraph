@@ -31,7 +31,7 @@
       summarize(data) {
         if (!data || !data.state) return 'Not started yet';
         const count = Object.keys(data.state).length;
-        const tier = TIER_NAMES[data.target] || '—';
+        const tier = TIER_NAMES[data.target] || '–';
         return `Target: ${tier} tier · ${count} slots configured`;
       },
     },
@@ -163,7 +163,7 @@
     const count = spidergraphExport();
     if (count === 0) {
       setBackupStatus(
-        'Nothing to back up yet — use a tool first, then come back here.',
+        'Nothing to back up yet: use a tool first, then come back here.',
         false,
       );
     } else {
@@ -192,7 +192,7 @@
     spidergraphImport(file)
       .then((count) => {
         setBackupStatus(
-          `Restored ${count} item${count === 1 ? '' : 's'} — reloading…`,
+          `Restored ${count} item${count === 1 ? '' : 's'}, reloading…`,
           true,
         );
         setTimeout(() => location.reload(), 700);
