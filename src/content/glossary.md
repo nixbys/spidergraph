@@ -232,7 +232,7 @@ A walled-off space an app runs in, so it can't reach the rest of the device. Pho
 
 ### Immutable (atomic) operating system
 
-An operating system whose core files are read-only and updated as one whole image, such as Fedora Atomic. Malware has a harder time changing the system, and a bad update can be rolled back.
+An operating system whose core files are read-only and updated as one whole image, such as Fedora Atomic Desktops or NixOS. Malware has a harder time changing the system, and a bad update can be rolled back.
 
 ### Network segmentation
 
