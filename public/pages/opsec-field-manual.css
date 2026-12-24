@@ -83,7 +83,7 @@ header {
 .domains-key-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 8px 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -100,6 +100,11 @@ header {
 .domains-key-list .domain-code {
   margin: 0;
   flex: none;
+}
+/* Same compact box as the Critical badge beside it. */
+.domains-key-list .domain-code {
+  padding: 2px 7px;
+  line-height: 1.3;
 }
 
 /* The jump menu: first in the sticky sidebar on wide screens. */

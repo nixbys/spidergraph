@@ -102,6 +102,13 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Dropdown lists open in the site's own style, matching the navigation menu,
+  instead of the desktop theme's colours. Long options show in full, and the
+  current choice has a check mark. The keyboard works as before, and phones keep
+  their native picker.
+- The badge keys on the Stack Builder and OPSEC Field Manual sit closer
+  together.
+
 - One style for each kind of control across the site: every dropdown, field
   and button now shares one size, radius and typeface, set once in the shared
   stylesheet instead of per page.
