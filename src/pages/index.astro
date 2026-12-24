@@ -38,6 +38,11 @@ const base = import.meta.env.BASE_URL;
         They're free, take an afternoon, and stop most of what actually happens
         to people. Everything else here builds on them.
       </p>
+      <p id="intakeStep">
+        <b>First, if you have two minutes:</b> answer five questions about what
+        you protect and from whom, and get a suggested starting point.{' '}
+        <a href={`${base}privacy-stack-builder/#intake`}>Answer them →</a>
+      </p>
       <ol>
         <li>
           <b>Use a password manager</b>, so every account has its own strong
@@ -298,5 +303,6 @@ const base = import.meta.env.BASE_URL;
   </div>
   <script src={`${base}shared/persist.js`} is:inline></script>
   <script src={`${base}shared/backup.js`} is:inline></script>
+  <script src={`${base}shared/intake.js`} is:inline></script>
   <script src={`${base}pages/home.js`} is:inline></script>
 </BaseLayout>

@@ -1213,3 +1213,225 @@ document.getElementById('snapshotBtn').addEventListener('click', () => {
 
 render();
 renderHistory();
+
+// ── Threat-profile intake (#87) ────────────────────────────────────────────
+// Optional. Answers stay in this browser under spidergraph-intake-v1 (so the
+// home-page backup includes them) and never go into the URL. The intake only
+// suggests: it reorders the rows and offers a target tier, but never changes a
+// slot the reader already picked. Logic lives in public/shared/intake.js.
+(function intake() {
+  const box = document.getElementById('intake');
+  if (!box || typeof suggestFromIntake !== 'function') return;
+  const istore = spidergraphStore('spidergraph-intake-v1');
+  const form = document.getElementById('intakeForm');
+  const result = document.getElementById('intakeResult');
+  const playbookUrl = new URL('../playbook/', location.href).href;
+  const hadBuild = !!savedRaw; // a saved build means the target is the reader's choice
+
+  function esc(s) {
+    return String(s).replace(
+      /[&<>"]/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+    );
+  }
+
+  // Build the form from INTAKE_QUESTIONS, so Section 0's wording lives in one place.
+  const Q = INTAKE_QUESTIONS;
+  const radios = (key) =>
+    `<fieldset><legend>${esc(Q[key].q)}</legend>${Object.entries(Q[key].options)
+      .map(
+        ([v, l]) =>
+          `<label><input type="radio" name="${key}" value="${v}"> ${esc(l)}</label>`,
+      )
+      .join('')}</fieldset>`;
+  form.innerHTML = `
+    <fieldset><legend>${esc(Q.protect.q)}</legend>
+      <p class="small">For each pick, say ${esc(Q.cost.q.split(',')[0].toLowerCase())}.</p>
+      ${Object.entries(Q.protect.options)
+        .map(
+          ([v, l]) => `<div class="intake-pick">
+        <label><input type="checkbox" name="protect" value="${v}"> ${esc(l)}</label>
+        <select name="cost-${v}" aria-label="Cost of failure for ${esc(l)}" disabled>
+          ${Object.entries(Q.cost.options)
+            .map(([c, cl]) => `<option value="${c}">${esc(cl)}</option>`)
+            .join('')}
+        </select></div>`,
+        )
+        .join('')}
+    </fieldset>
+    ${radios('adversary')}${radios('friction')}${radios('budget')}
+    <button type="submit" class="tier-btn active">Suggest a starting point</button>
+    <span class="small">Skip any question you like.</span>`;
+
+  const boxes = [...form.querySelectorAll('input[name="protect"]')];
+  function syncPicks() {
+    const n = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => {
+      b.disabled = !b.checked && n >= 3;
+      form.querySelector(`select[name="cost-${b.value}"]`).disabled =
+        !b.checked;
+    });
+  }
+  boxes.forEach((b) => b.addEventListener('change', syncPicks));
+
+  function readForm() {
+    const val = (k) =>
+      (form.querySelector(`input[name="${k}"]:checked`) || {}).value;
+    const protect = boxes.filter((b) => b.checked).map((b) => b.value);
+    const cost = {};
+    protect.forEach((p) => {
+      cost[p] = form.querySelector(`select[name="cost-${p}"]`).value;
+    });
+    return {
+      protect,
+      cost,
+      adversary: val('adversary'),
+      friction: val('friction'),
+      budget: val('budget'),
+    };
+  }
+  function fillForm(a) {
+    form.reset();
+    boxes.forEach((b) => {
+      b.checked = (a.protect || []).includes(b.value);
+      if (b.checked && a.cost && Object.hasOwn(Q.cost.options, a.cost[b.value]))
+        form.querySelector(`select[name="cost-${b.value}"]`).value =
+          a.cost[b.value];
+    });
+    // Stored answers can come from a restored backup file: accept known keys only.
+    ['adversary', 'friction', 'budget'].forEach((k) => {
+      if (!Object.hasOwn(Q[k].options, a[k])) return;
+      form.querySelector(`input[name="${k}"][value="${a[k]}"]`).checked = true;
+    });
+    syncPicks();
+  }
+
+  // Move each priority domain's heading and rows to the top, keeping the rest in
+  // order. The radar keeps its fixed axis order so charts stay comparable.
+  const rowsBox = document.getElementById('rows');
+  const originalOrder = [...rowsBox.children];
+  function reorder(domains) {
+    const rows = rowsBox;
+    originalOrder.forEach((el) => rows.appendChild(el));
+    const groups = [];
+    let cur = null;
+    [...rows.children].forEach((el) => {
+      if (el.classList.contains('domain-title')) {
+        cur = {
+          name: el.textContent.replace(/Priority$/, '').trim(),
+          els: [el],
+        };
+        groups.push(cur);
+      } else if (cur) cur.els.push(el);
+    });
+    groups.forEach((g) => {
+      const badge = g.els[0].querySelector('.priority-badge');
+      if (badge) badge.remove();
+      if (domains.includes(g.name))
+        g.els[0].insertAdjacentHTML(
+          'beforeend',
+          ' <span class="priority-badge">Priority</span>',
+        );
+    });
+    const ordered = [
+      ...domains.map((d) => groups.find((g) => g.name === d)).filter(Boolean),
+      ...groups.filter((g) => !domains.includes(g.name)),
+    ];
+    ordered.forEach((g) => g.els.forEach((el) => rows.appendChild(el)));
+  }
+
+  function setTier(t) {
+    target = t;
+    document.querySelectorAll('#tierBtns .tier-btn').forEach((b) => {
+      const on = parseInt(b.dataset.tier, 10) === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    persist();
+    render();
+  }
+
+  function show(saved) {
+    const { answers } = saved;
+    const taken = /^\d{4}-\d{2}-\d{2}/.test(saved.taken || '')
+      ? saved.taken
+      : new Date().toISOString();
+    const r = suggestFromIntake(answers);
+    const links = r.domains
+      .map(
+        (d) =>
+          `<a href="../playbook/#${INTAKE_DOMAINS[d].anchor}">${esc(d)}</a>`,
+      )
+      .join(', ');
+    const who = r.summary.split(':')[0];
+    document.getElementById('intakeSummary').innerHTML =
+      `<b>${esc(who)}:</b> start with ${links}. Suggested target: <b>${r.tierName}</b>.`;
+    const old = intakeIsOld(taken);
+    document.getElementById('intakeTaken').innerHTML =
+      `Taken on ${esc(taken.slice(0, 10))}.` +
+      (old
+        ? ' <b>Over 6 months ago:</b> worth retaking, as the Playbook suggests.'
+        : '');
+    const setBtn = document.getElementById('intakeSetTier');
+    setBtn.hidden = target === r.tier;
+    setBtn.textContent = `Set target to ${r.tierName}`;
+    setBtn.onclick = () => {
+      setTier(r.tier);
+      setBtn.hidden = true;
+    };
+    form.hidden = true;
+    result.hidden = false;
+    reorder(r.domains);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const answers = readForm();
+    const saved = { answers, taken: new Date().toISOString() };
+    istore.save(saved);
+    // Preselect the tier only for a first visit; otherwise offer the button.
+    if (!hadBuild && !istore.load().data.tierSet) {
+      setTier(suggestFromIntake(answers).tier);
+      istore.save({ ...saved, tierSet: true });
+    }
+    show(saved);
+  });
+
+  document.getElementById('intakeRetake').addEventListener('click', () => {
+    const s = istore.load();
+    if (s && s.data) fillForm(s.data.answers);
+    result.hidden = true;
+    form.hidden = false;
+    box.open = true;
+  });
+
+  document.getElementById('intakeClear').addEventListener('click', () => {
+    istore.clear();
+    fillForm({});
+    result.hidden = true;
+    form.hidden = false;
+    reorder([]);
+  });
+
+  document.getElementById('intakeDownload').addEventListener('click', () => {
+    const s = istore.load();
+    if (!s || !s.data) return;
+    const r = suggestFromIntake(s.data.answers);
+    const md = intakeMarkdown(s.data.answers, r, s.data.taken, playbookUrl);
+    const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `threat-model-${s.data.taken.slice(0, 10)}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  const existing = istore.load();
+  if (existing && existing.data && existing.data.answers) {
+    fillForm(existing.data.answers);
+    show(existing.data);
+  }
+  if (location.hash === '#intake') box.open = true;
+})();

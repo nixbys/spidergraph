@@ -25,7 +25,7 @@ A real security program isn't "buy the most expensive thing in every category." 
 
 **In plain terms:** before buying anything, decide what you're protecting and from whom. That list is your _threat model_. Most people face scammers, data brokers and automated attacks, not someone targeting them personally, and that changes what's worth doing.
 
-**Start here:** answer the four questions below and write the answers down.
+**Start here:** answer the four questions below and write the answers down. The <a href="../privacy-stack-builder/#intake">Stack Builder's intake</a> asks the same questions plus your budget, suggests a tier and where to start, and gives you a copy to keep.
 
 Before any tier selection, answer these — write the answers down, revisit every 6 months:
 

@@ -70,6 +70,41 @@ const base = import.meta.env.BASE_URL;
       </div>
     </header>
 
+    <details class="intake" id="intake">
+      <summary>
+        <b>New here? Answer five questions first</b> (optional): get a suggested
+        tier and the domains to start with.
+      </summary>
+      <p class="small">
+        These are the threat-model questions from
+        <a href={`${base}playbook/#0-threat-modeling-governance`}>Section 0</a>
+        of the Playbook. Your answers stay in this browser and are included in
+        the home page's backup file.
+      </p>
+      <form id="intakeForm"></form>
+      <div id="intakeResult" hidden>
+        <p id="intakeSummary"></p>
+        <p id="intakeTaken" class="small"></p>
+        <div class="intake-actions">
+          <button
+            type="button"
+            class="tier-btn active"
+            id="intakeSetTier"
+            hidden
+          ></button>
+          <button type="button" class="reset-btn" id="intakeDownload">
+            Download my threat model (.md)
+          </button>
+          <button type="button" class="reset-btn" id="intakeRetake">
+            Retake
+          </button>
+          <button type="button" class="reset-btn" id="intakeClear">
+            Clear answers
+          </button>
+        </div>
+      </div>
+    </details>
+
     <div class="platform-bar" id="platformBar">
       <div class="platform-field">
         <div class="tier-label">Desktop platform</div>
@@ -269,5 +304,6 @@ const base = import.meta.env.BASE_URL;
   <script src={`${base}shared/persist.js`} is:inline></script>
   <script src={`${base}shared/history.js`} is:inline></script>
   <script src={`${base}shared/stack-builder-scoring.js`} is:inline></script>
+  <script src={`${base}shared/intake.js`} is:inline></script>
   <script src={`${base}pages/privacy-stack-builder.js`} is:inline></script>
 </BaseLayout>
