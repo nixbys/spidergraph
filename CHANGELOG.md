@@ -15,6 +15,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Runbook K: Ransomware. Runbook E now covers signing out of all sessions and revoking
+  tokens after malware, since stolen session cookies survive a password change. Domain 6
+  keeps one backup disconnected at every tier, stops counting Syncthing as a backup on
+  its own, and asks for a quarterly restore test everywhere; the Stack Builder, Report
+  and Field Manual match. Glossary: ransomware and infostealer.
 - CONTRIBUTING: a "Write or link?" section on when content belongs on the site and when
   to link a source.
 - Where you live: the site says it's written for US readers and marks US-only steps
@@ -65,6 +70,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Domain 2: two hardware keys at Mid (the Report already said so), turning off weaker
+  2FA fallbacks, and where to keep second factors. The Stack Builder scores two keys as
+  Mid and a single key as Budget; a saved single-key choice is kept.
 - README and home page: how Spidergraph differs from its sources now names Techlore's
   SPA Quiz, which also scores habits, and lists what the sources still don't cover. The
   Playbook links Techlore's VPN Finder (Domain 4) and Plexus (GrapheneOS row); the

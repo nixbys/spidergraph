@@ -83,13 +83,21 @@ const DATA = [
       },
       {
         id: 'key1',
-        label: '1x Hardware key (YubiKey) on core accounts',
-        tier: 2,
+        label: '1x Hardware key on core accounts, no backup key yet',
+        tier: 1,
         cost: 29,
       },
       {
+        id: 'key2-core',
+        label:
+          '2x Hardware keys on email + password manager, backup kept elsewhere',
+        tier: 2,
+        cost: 58,
+      },
+      {
         id: 'key2',
-        label: '2x Hardware keys, primary + offsite backup',
+        label:
+          '2x Hardware keys on every FIDO2-capable account, backup offsite',
         tier: 3,
         cost: 58,
       },
@@ -97,6 +105,7 @@ const DATA = [
     rec: 'Two hardware keys — one carried, one stored offsite as a lockout backup.',
     legacyNotes: [
       "Tier 2/3 hardware-key cost was listed at $0 (an oversight — the Playbook's own prose already documented a $25–60/key range); corrected on 2026-08-09 to $29 (1x Yubico Security Key C NFC, the budget FIDO2-only option) / $58 (2x), matching current Yubico pricing. This is a one-time hardware cost, not a recurring subscription, unlike every other priced slot in this picker — see NET-02's self-hosted-router tier for the only other one-time-cost precedent.",
+      'One key without a backup scored as Mid (tier 2) until 2026-12-23. Mid now means two keys, matching the Playbook and Privacy Guides; a single key scores as Budget, since losing it leaves only recovery codes.',
     ],
   },
 
@@ -480,23 +489,32 @@ const DATA = [
       {
         id: 'single',
         label: 'Single cloud backup, no local copy',
+        tier: 0,
+        cost: 0,
+      },
+      {
+        id: 'local-cloud',
+        label: 'Local drive (unplugged between backups) + one cloud copy',
         tier: 1,
         cost: 0,
       },
       {
         id: '321',
-        label: 'Full 3-2-1 (local + local sync + offsite)',
+        label: '3-2-1 with versioned backups, one copy kept disconnected',
         tier: 2,
         cost: 0,
       },
       {
         id: 'cold',
-        label: '3-2-1 + offline cold backup, quarterly restore-tested',
+        label: '3-2-1 + offline cold backup in a safe or deposit box',
         tier: 3,
         cost: 0,
       },
     ],
-    rec: '3-2-1 fully implemented is the real target — most people are missing the second local copy.',
+    rec: 'Keep one copy disconnected and test a restore every quarter, at every tier. A sync tool like Syncthing copies deletions and encrypted files, so it is not a backup by itself.',
+    legacyNotes: [
+      "Until 2026-12-23 a single cloud copy scored as Budget, below the Playbook's Budget (local drive + cloud), and Mid counted a sync tool as the second local copy. Budget now matches the Playbook, Mid needs versioned backups, and restore testing is quarterly at every tier.",
+    ],
   },
 
   {

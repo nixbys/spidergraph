@@ -20,7 +20,7 @@ IntelTechniques say which tools are good and why, and some now score habits too:
 Techlore's [SPA Quiz](https://quiz.techlore.tech/) checks them against a threat profile.
 Spidergraph cites these sources and adds what they don't cover:
 
-- **Response, not only prevention:** ten incident runbooks, a printable fraud-line card
+- **Response, not only prevention:** eleven incident runbooks, a printable fraud-line card
   and a ledger for accounts that won't delete.
 - **Progress over time:** trackers and snapshot history for broker opt-outs, breach
   checks, digital legacy and your scores, kept in your browser with no account, plus a
@@ -37,7 +37,7 @@ For in-depth tool reviews, go to the sources; the Recommendations Report links t
 | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | [Playbook](https://nixbys.github.io/spidergraph/playbook/)                                 | Threat modeling, 12 control domains in three budget tiers, and a maintenance calendar. The source for every recommendation on the site. |
 | [Glossary](https://nixbys.github.io/spidergraph/glossary/)                                 | Plain-language meanings of every term on the site, with technical detail for those who want it.                                         |
-| [Incident Response Runbooks](https://nixbys.github.io/spidergraph/runbooks/)               | Ten step-by-step runbooks for when something goes wrong, from a phishing click to identity theft.                                       |
+| [Incident Response Runbooks](https://nixbys.github.io/spidergraph/runbooks/)               | Eleven step-by-step runbooks for when something goes wrong, from a phishing click to identity theft.                                    |
 | [Stack Builder](https://nixbys.github.io/spidergraph/privacy-stack-builder/)               | Pick a target tier and what you use in 15 slots; see the gaps, the cost and the radar chart.                                            |
 | [OPSEC Field Manual](https://nixbys.github.io/spidergraph/opsec-field-manual/)             | 44 habits across 6 domains, from social engineering to maintenance, scored the same way.                                                |
 | [Broker Removal Tracker](https://nixbys.github.io/spidergraph/broker-removal-tracker/)     | A checklist of 16 people-search sites, each linked to its own opt-out page.                                                             |

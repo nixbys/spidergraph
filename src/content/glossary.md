@@ -74,6 +74,14 @@ When someone convinces your mobile carrier to move your phone number to their SI
 
 Software that does something harmful on your device: spying, stealing passwords, encrypting your files for ransom (ransomware) or using your device for an attacker. It usually arrives through an attachment, a fake download or a malicious browser extension.
 
+### Ransomware
+
+[Malware](#malware) that locks your files (encrypts them) and demands payment to unlock them. Most kinds now also copy the files first and threaten to publish them. A backup that was disconnected at the time is the reliable way back; see Runbook K.
+
+### Infostealer
+
+[Malware](#malware) that copies saved passwords, browser data and logged-in sessions off a device. Stolen sessions keep working after a password change, so the fix includes signing out everywhere (Runbook E).
+
 ### Doxxing
 
 Publishing someone's private details, such as a home address, phone number or workplace, to harass or intimidate them. It usually draws on [data brokers](#data-broker) and old accounts.
