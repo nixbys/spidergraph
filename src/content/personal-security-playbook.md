@@ -90,7 +90,7 @@ The root layer. Everything downstream depends on this being solid first.
 
 **In plain terms:** _endpoint_ just means your devices, your computer and phone. The biggest wins are free: install updates promptly and turn on the protections already built in. Switching to a different operating system is an advanced step, not a requirement.
 
-**Start here:** turn on automatic updates on every device, and delete apps you no longer use.
+**Start here:** turn on automatic updates on every device, and delete apps you no longer use. Install software only from the developer or your platform's app store: cracked or "free" copies of paid software, and installers from ads or file-sharing sites, are a common way malware gets in ([FTC](https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it)).
 
 OS hardening rows are split by platform below — pick the row(s) matching what you actually run, desktop and mobile independently.
 
@@ -118,16 +118,33 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 
 **Start here:** use Firefox with the uBlock Origin extension.
 
-|         | **Budget**                                                                                                    | **Mid**                                                | **No-Limit**                                                                                       |
-| ------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| VPN     | Proton VPN free tier (VPNs are legal in most countries but blocked or restricted in some; check local law)    | Mullvad, IVPN, or Proton VPN paid (~$60–120/yr)        | Same, plus a self-hosted WireGuard exit node on a rented VPS for full trust control                |
-| DNS     | Encrypted DNS via Mullvad DNS or Quad9 (free; the ISP default is fine for most threat models, see note below) | Same                                                   | Self-hosted Pi-hole/AdGuard Home + upstream DoH, full control of resolution and logging            |
-| Router  | Stock ISP firmware, admin password changed from default                                                       | OpenWrt or similar open firmware on a supported router | OPNsense/pfSense on dedicated hardware, VLAN-segmented network (IoT isolated from primary devices) |
-| Browser | Firefox + uBlock Origin                                                                                       | Same, disciplined container/profile separation         | Mullvad Browser for fingerprint-resistant sessions, Tor Browser for anonymity-grade needs          |
+|         | **Budget**                                                                                                                                                                                                                                                                                          | **Mid**                                                | **No-Limit**                                                                                       |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| VPN     | Proton VPN free tier (VPNs are legal in most countries but blocked or restricted in some; check local law)                                                                                                                                                                                          | Mullvad, IVPN, or Proton VPN paid (~$60–120/yr)        | Same, plus a self-hosted WireGuard exit node on a rented VPS for full trust control                |
+| DNS     | Encrypted DNS via Mullvad DNS or Quad9 (free; the ISP default is fine for most threat models, see note below)                                                                                                                                                                                       | Same                                                   | Self-hosted Pi-hole/AdGuard Home + upstream DoH, full control of resolution and logging            |
+| Router  | Stock ISP firmware, admin password changed from default; Wi-Fi Protected Setup (WPS, sometimes labeled "router PIN" or "external registrar"), remote management and UPnP turned off ([CISA Project Upskill, Module 5](https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5)) | OpenWrt or similar open firmware on a supported router | OPNsense/pfSense on dedicated hardware, VLAN-segmented network (IoT isolated from primary devices) |
+| Browser | Firefox + uBlock Origin                                                                                                                                                                                                                                                                             | Same, disciplined container/profile separation         | Mullvad Browser for fingerprint-resistant sessions, Tor Browser for anonymity-grade needs          |
 
 **Comparing VPNs:** Techlore's [VPN Finder](https://vpn.techlore.tech/) compares providers on an open dataset and can hide providers that run affiliate programs. Use it to check a provider beyond the ones named here.
 
 **Note on DNS**: changing DNS provider alone is frequently oversold — your ISP can often still see traffic patterns via other means regardless. It's a real but secondary control, not a foundational one; don't let it eat budget that should go to Domain 1 or 2 first.
+
+### When sites break
+
+Hardened settings break some sites. Knowing what breaks, and fixing it for that one site, keeps you from turning protection off everywhere.
+
+**What commonly breaks:**
+
+- **Lockdown Mode (iPhone, iPad, Mac):** some web features are blocked, so sites may load slowly or not work, web fonts may not show and images may be replaced with a placeholder ([Apple](https://support.apple.com/en-us/105120)).
+- **Firefox's Resist Fingerprinting:** times show in the wrong time zone (it reports UTC), canvas images come back as noise (image editors, some CAPTCHAs), and some sites misbehave. Mozilla suggests most people use Fingerprinting Protection in Enhanced Tracking Protection instead ([Mozilla](https://support.mozilla.org/en-US/kb/resist-fingerprinting)).
+- **Tor Browser's Safer and Safest levels:** JavaScript is limited or off, and some fonts and media don't load ([Tor Project](https://tb-manual.torproject.org/security-settings/)).
+- **Strict content blocking and script blockers:** logins, embedded checkout and video players.
+
+**What to do, in this order:**
+
+1. Make a per-site exception: exclude that site from Lockdown Mode in Safari, turn uBlock Origin off for that site only, or change that site's permissions in Firefox.
+2. For the few sites that still need more, use a separate browser profile, and keep your main browser hardened.
+3. A site that refuses visitors because of their privacy settings (ad-blocker walls, blocking Tor) has made a choice. Use another source or the separate profile rather than weakening your main browser.
 
 ---
 
@@ -160,6 +177,24 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 **Keep one copy disconnected.** A drive that stays plugged in, or a sync folder, gets encrypted along with everything else; ransomware also looks for backups to delete ([CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)). Syncthing's own FAQ says it isn't a backup tool, because changes and deletions reach every device ([Syncthing FAQ](https://docs.syncthing.net/users/faq.html)).
 
 **Test a restore every quarter, at every tier** (Domain 12). A backup that has never been restored is a hope, not a backup.
+
+### AI chat assistants
+
+**In plain terms:** anything you type into an online AI chat service can be read and stored by the company running it. Privacy settings change what happens afterwards (training, how long chats are kept), not whether the company sees it.
+
+**Start here:** in every AI service you use, turn off "use my chats to improve the model" (model training) and any memory feature you don't need.
+
+|                       | **Budget**                                                           | **Mid**                                                                                                    | **No-Limit**                                                                |
+| --------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| AI chat               | Training and memory off; no names, account numbers or health details | Same + a lower-exposure service such as Duck.ai for anything personal (the provider still sees the prompt) | Same + a local model (Ollama, Llamafile, Kobold.cpp) for anything sensitive |
+| Your data in training | Opt out of AI training on the social platforms you use               | Same + delete old posts you no longer need (Domain 8)                                                      | Same                                                                        |
+
+- **Cloud services see your prompts.** Opt-outs and retention settings are policy, not technical protection; even "zero data retention" settings have fallen short in testing ([Techlore](https://techlore.tech/researchers-tested-the-best-ai-privacy-setting-it-failed/)). Privacy Guides advises against sharing sensitive information with cloud AI and recommends only local tools ([Privacy Guides: AI Chat](https://www.privacyguides.org/en/ai-chat/)).
+- **Lower-exposure services differ.** Duck.ai strips your IP address and identity before passing prompts on; Proton Lumo encrypts saved history, but Proton still sees each prompt while answering ([Techlore's AI privacy guide](https://techlore.tech/the-ultimate-ai-privacy-guide-how-to-use-ai-without-giving-up-your-data/)). Services that run prompts inside sealed hardware (trusted execution environments) are promising, but Privacy Guides doesn't recommend any cloud option yet.
+- **Local models keep data on the device.** Get models from trusted sources and check their checksums, as Privacy Guides advises. Techlore also lists Jan, PocketPal and LM Studio (the last isn't open source).
+- **Agents and assistants with file, email or screen access** see everything they're given. The risky mix is an agent that reads private data, also reads untrusted content (web pages, email, shared files) and can act or send data out: a hidden instruction in a web page can then leak your data (_prompt injection_). Connect only tools you trust, give the narrowest access, and require approval for actions.
+- **Prompt habits:** share only what the task needs, swap real names for placeholders, and strip metadata from files before uploading.
+- **Chats aren't privileged.** Unlike talking to a lawyer or doctor, AI chats can be requested in court; a US federal judge ruled in 2026 that a person's chats weren't covered by attorney-client privilege ([Techlore](https://techlore.tech/the-ultimate-ai-privacy-guide-how-to-use-ai-without-giving-up-your-data/)).
 
 ---
 
@@ -240,13 +275,19 @@ Unlike broker opt-outs, archive cleanup is mostly one-time per old site, but che
 
 This is the domain with no dollar cost and the highest neglect rate — most breaches start here, not with a technical exploit.
 
-|                                | **Budget / Mid / No-Limit — same controls at every tier, this domain is about discipline, not spend**                                                                                                                                                                                                          |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phishing                       | Verify sender domain character-by-character before clicking; never act on urgency alone; confirm unusual requests (even from known contacts) through a second channel                                                                                                                                          |
-| Vishing (voice phishing)       | Establish a family/close-contact verbal passphrase for any request involving money, credentials, or access — a scripted, calm hang-up-and-call-back-on-a-known-number habit defeats nearly all voice-based social engineering                                                                                  |
-| Pretexting                     | Assume any unsolicited contact claiming to be a bank, government agency, or service provider is false until verified independently (call the number on the actual card/bill, not the number they give you)                                                                                                     |
-| Physical social engineering    | Be skeptical of unsolicited technicians, deliveries, or "can I use your phone" requests; don't discuss travel plans or home-alone windows on public/social channels                                                                                                                                            |
-| Training the people around you | This only works if immediate family/close contacts are onboarded too — a hardened account with a socially-engineerable family member sharing your info is still exposed. If you're moving contacts to a more secure messenger, have the same "why" conversation about security basics, not just the app switch |
+|                                | **Budget / Mid / No-Limit: same controls at every tier; this domain is about discipline, not spend**                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phishing                       | Verify sender domain character-by-character before clicking; never act on urgency alone; confirm unusual requests (even from known contacts) through a second channel                                                                                                                                                                                                                                                       |
+| Vishing (voice phishing)       | Establish a family/close-contact verbal passphrase for any request involving money, credentials, or access. Scammers can clone a voice from a few seconds of audio, so a familiar voice isn't proof; the FBI recommends the same secret word or phrase ([IC3 PSA I-120324](https://www.ic3.gov/PSA/2024/PSA241203)). A calm hang-up-and-call-back-on-a-known-number habit defeats nearly all voice-based social engineering |
+| Pretexting                     | Assume any unsolicited contact claiming to be a bank, government agency, or service provider is false until verified independently (call the number on the actual card/bill, not the number they give you)                                                                                                                                                                                                                  |
+| Physical social engineering    | Be skeptical of unsolicited technicians, deliveries, or "can I use your phone" requests; don't discuss travel plans or home-alone windows on public/social channels                                                                                                                                                                                                                                                         |
+| Training the people around you | This only works if immediate family/close contacts are onboarded too: a hardened account with a socially-engineerable family member sharing your info is still exposed. If you're moving contacts to a more secure messenger, have the same "why" conversation about security basics, not just the app switch                                                                                                               |
+
+**Current tricks worth knowing by name:**
+
+- **Paste-a-command pages (ClickFix).** A fake CAPTCHA or "fix it" page copies a command and tells you to paste it into Run, Terminal or PowerShell, which installs malware, often an infostealer. No real website or support process asks for this ([CISA/FBI AA25-141B](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b); [MITRE ATT&CK T1204.004](https://attack.mitre.org/techniques/T1204/004/)).
+- **Login prompt spam (push bombing).** Someone who has your password sends approval prompts until one gets approved out of annoyance. Approve only a prompt you started yourself; an unexpected one means your password is known (Runbook A). Number matching, or a passkey or security key, stops it ([CISA](https://www.cisa.gov/news-events/alerts/2022/10/31/cisa-releases-guidance-phishing-resistant-and-numbers-matching-multifactor-authentication)).
+- **Link-based IP logging.** Opening any link shows your IP address to the server behind it, which is enough to estimate your rough location and internet provider; a short or disguised link can record it before redirecting ([EFF SSD: IP address](https://ssd.eff.org/glossary/ip-address)). Don't open links from strangers, or open them through a VPN or Tor ([EFF SSD: Choosing a VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you)).
 
 **No-limit add-on**: a professional social engineering penetration test (red-team engagement) against your own household — genuinely available as a service, mostly relevant if your public profile or net worth justifies it.
 
@@ -258,11 +299,12 @@ This is the domain with no dollar cost and the highest neglect rate — most bre
 
 **Start here:** set a passcode on your phone (not just a swipe or pattern) and a short auto-lock time.
 
-|                          | **Budget**                                                                             | **Mid**                                                             | **No-Limit**                                                            |
-| ------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Device physical security | Auto-lock timers set aggressively, Find My/anti-theft enabled                          | Cable locks for stationary equipment, privacy screens in public     | Faraday bags for travel with sensitive devices, tamper-evident seals    |
-| Home                     | Standard door/window security, don't broadcast an empty-house schedule on social media | Smart locks/cameras on a segmented IoT VLAN (ties back to Domain 4) | Professional security assessment, monitored alarm system                |
-| Travel                   | Don't overshare real-time location; use offline maps where possible                    | Burner device or a wiped/minimal-data device for higher-risk travel | Dedicated travel-only hardware with no sensitive data ever synced to it |
+|                          | **Budget**                                                                                                                                                                                                                     | **Mid**                                                                                        | **No-Limit**                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Device physical security | Auto-lock timers set aggressively, Find My/anti-theft enabled                                                                                                                                                                  | Cable locks for stationary equipment, privacy screens in public                                | Faraday bags for travel with sensitive devices, tamper-evident seals    |
+| Home                     | Standard door/window security, don't broadcast an empty-house schedule on social media                                                                                                                                         | Smart locks/cameras on a segmented IoT VLAN (ties back to Domain 4)                            | Professional security assessment, monitored alarm system                |
+| Hidden trackers          | Turn on your phone's built-in unknown-tracker alerts (iOS and Android have them; AirGuard on older Android) and check location sharing on your accounts. If a tracker turns up, plan for safety before removing it (Runbook L) | Same, plus a periodic check of devices, accounts and family-sharing settings you didn't set up | Same                                                                    |
+| Travel                   | Don't overshare real-time location; use offline maps where possible                                                                                                                                                            | Burner device or a wiped/minimal-data device for higher-risk travel                            | Dedicated travel-only hardware with no sensitive data ever synced to it |
 
 ---
 
@@ -298,7 +340,7 @@ This is the domain with no dollar cost and the highest neglect rate — most bre
 
 ## Incident Response Runbooks
 
-The eleven runbooks (A to K) for when prevention fails have their own page: **[Incident Response Runbooks](../runbooks/)**. Each one walks from spotting the incident through containing it to recovery and lessons learned.
+The twelve runbooks (A to L) for when prevention fails have their own page: **[Incident Response Runbooks](../runbooks/)**. Each one walks from spotting the incident through containing it to recovery and lessons learned.
 
 ---
 

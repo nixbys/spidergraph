@@ -15,6 +15,18 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Playbook Domain 6: AI chat assistants, with tiers (training and memory off, lower-
+  exposure services, local models), agents and prompt injection, prompt habits, and why
+  chats aren't privileged. The Report and Stack Builder point to Techlore's SPA Checkup
+  for judging unlisted tools, with caveats. Glossary entries for the new terms.
+- Playbook Domain 4: "When sites break" says what Lockdown Mode, Resist Fingerprinting,
+  Tor Browser's security levels and script blockers commonly break, and to fix one site
+  before lowering any global setting.
+- Runbook L: Stalkerware or Hidden Tracker, with safety planning before removal, and a
+  hidden-trackers row in Domain 10. Domain 9 names voice cloning, paste-a-command pages
+  (ClickFix), push bombing and link-based IP logging. Router row: turn off WPS, remote
+  management and UPnP (CISA). Domain 3 and Runbook E: install only from the developer or
+  the platform's store (FTC). Glossary entries for each.
 - Runbook K: Ransomware. Runbook E now covers signing out of all sessions and revoking
   tokens after malware, since stolen session cookies survive a password change. Domain 6
   keeps one backup disconnected at every tier, stops counting Syncthing as a backup on

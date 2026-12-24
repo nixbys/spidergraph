@@ -82,6 +82,30 @@ Software that does something harmful on your device: spying, stealing passwords,
 
 [Malware](#malware) that copies saved passwords, browser data and logged-in sessions off a device. Stolen sessions keep working after a password change, so the fix includes signing out everywhere (Runbook E).
 
+### Voice cloning
+
+Using a few seconds of someone's recorded voice to fake new speech in that voice, for example a "family emergency" call asking for money. A family passphrase is the defense.
+
+### Push bombing
+
+Sending login approval prompts over and over until the person approves one to make them stop. It only works if the attacker already has the password, so an unexpected prompt is a warning sign.
+
+### ClickFix
+
+A fake CAPTCHA or "fix it" page that tells you to paste a command into Run, Terminal or PowerShell. The command installs [malware](#malware). No real site asks for this.
+
+### Stalkerware
+
+An app secretly installed on someone's phone or computer to track their location, messages or calls, usually by a person they know. Removing it can alert whoever installed it, so plan for safety first (Runbook L).
+
+### Bluetooth tracker
+
+A small tag (such as an AirTag or Tile) that reports its location through nearby phones. Made for finding keys, but also misused to follow people; phones can warn you about an unknown one travelling with you.
+
+### IP logger
+
+A link that records the IP address of whoever opens it, often disguised as a normal or shortened link. An IP address gives away your rough location and internet provider.
+
 ### Doxxing
 
 Publishing someone's private details, such as a home address, phone number or workplace, to harass or intimidate them. It usually draws on [data brokers](#data-broker) and old accounts.
@@ -173,6 +197,34 @@ Three copies of your data, on two different kinds of storage, with one copy kept
 ### De-Googled
 
 A phone or app setup with Google's services removed or replaced, such as GrapheneOS on a Pixel. It cuts what Google collects, but some apps that depend on Google services may not work, so check them first.
+
+### WPS (Wi-Fi Protected Setup)
+
+A router feature for joining Wi-Fi with a button or PIN instead of the password. It makes the network easier to break into; turn it off. Some routers call it "router PIN" or "external registrar".
+
+### Remote management
+
+A router setting that lets you change its settings over the internet. Turned off, anyone who wants to change them has to be on your network first.
+
+### Model training (opt-out)
+
+A setting in an AI service that stops your chats from being used to improve its models. It doesn't stop the company seeing or storing what you type.
+
+### Zero data retention (ZDR)
+
+A business setting where an AI provider promises not to store prompts. It's a policy promise, not a technical guarantee.
+
+### Local model
+
+An AI model that runs on your own computer or phone, so prompts never leave the device.
+
+### Trusted execution environment (TEE)
+
+Sealed hardware that runs code so even the server's owner isn't supposed to see the data inside. It publishes a signed proof (_attestation_) of which code it runs, which only means something if someone checks it.
+
+### Prompt injection
+
+Hidden instructions in a web page, email or file that an AI assistant reads and follows as if you'd typed them, for example to send your data somewhere.
 
 ### Sandbox
 
