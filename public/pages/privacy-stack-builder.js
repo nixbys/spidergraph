@@ -13,7 +13,12 @@ const DATA = [
         tier: 0,
         cost: 0,
       },
-      { id: 'bw-free', label: 'Bitwarden (Free)', tier: 1, cost: 0 },
+      {
+        id: 'bw-free',
+        label: 'Bitwarden (Free) or KeePassXC (local)',
+        tier: 1,
+        cost: 0,
+      },
       {
         id: 'bw-prem',
         label: 'Bitwarden Premium / Proton Pass',
@@ -48,13 +53,14 @@ const DATA = [
       },
       {
         id: 'proton-free',
-        label: 'Proton Mail (Free) + free aliasing tier',
+        label: 'Proton Mail or Tuta (Free) + free aliasing tier',
         tier: 1,
         cost: 0,
       },
       {
         id: 'proton-plus',
-        label: 'Proton Unlimited (Mail + aliasing bundled)',
+        label:
+          'Paid encrypted email (Proton Unlimited, Tuta or Mailbox) + aliasing',
         tier: 2,
         cost: 120,
       },
@@ -352,7 +358,12 @@ const DATA = [
         tier: 0,
         cost: 0,
       },
-      { id: 'ff-ubo', label: 'Firefox + uBlock Origin', tier: 1, cost: 0 },
+      {
+        id: 'ff-ubo',
+        label: 'Firefox + uBlock Origin, or Brave',
+        tier: 1,
+        cost: 0,
+      },
       {
         id: 'containers',
         label: 'Same + container/profile separation, disciplined',

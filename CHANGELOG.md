@@ -82,6 +82,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Platform and vendor neutrality: top picks name every option two or more sources list
+  (Brave, Tuta, Mailbox Mail, KeePassXC, 1Password, Nitrokey), and Linux picks credit
+  the sources that name them. Domain 3 gets a "Going further" table with the same three
+  steps for Windows, macOS and Linux, and says why the sources favor Linux instead of
+  stating it as the site's view. The Stack Builder labels match.
 - Domain 2: two hardware keys at Mid (the Report already said so), turning off weaker
   2FA fallbacks, and where to keep second factors. The Stack Builder scores two keys as
   Mid and a single key as Budget; a saved single-key choice is kept.
