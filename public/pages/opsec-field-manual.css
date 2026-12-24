@@ -1,5 +1,5 @@
 /* OPSEC Field Manual-only overrides + layout. Shared tokens/nav/brand live in shared/.
- is:global — this page creates domain blocks/items/history entries via JS at runtime. */
+ is:global: this page creates domain blocks/items/history entries via JS at runtime. */
 
 header {
   display: flex;

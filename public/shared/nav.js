@@ -1,4 +1,4 @@
-// Spidergraph top nav — shared across every page.
+// Spidergraph top nav: shared across every page.
 // The "Tools" dropdown (.nav-tools, a native <details>/<summary>) gets its open/close
 // toggle and keyboard support for free from the browser. This just adds the two things
 // <details> doesn't do on its own: close when you click outside it, and close on Escape.

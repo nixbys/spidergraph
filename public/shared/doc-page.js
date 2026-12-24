@@ -4,7 +4,7 @@
 // src/pages/playbook/index.astro / report/index.astro, which import `marked` as an npm
 // dependency and render server-side) instead of being fetched and parsed client-side.
 // That means the "must be served over HTTP, not opened as a file://" caveat this file used
-// to guard against no longer applies — #content already has its final HTML when this script
+// to guard against no longer applies: #content already has its final HTML when this script
 // runs. This file now only builds the section-jump dropdown and wires the scroll-to-top
 // button; it no longer fetches or calls marked.parse() itself.
 (function () {

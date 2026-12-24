@@ -1,14 +1,14 @@
-// Spidergraph backup/restore — a single site-wide export/import of every "spidergraph-"
+// Spidergraph backup/restore: a single site-wide export/import of every "spidergraph-"
 // prefixed localStorage key: every tool's live state (persist.js) plus every tool's
 // snapshot history (history.js). This is the only way to move your data to a new browser
 // or device, or keep an offline copy, since there's no account/backend by design. Lives on the homepage only (not per-tool) because it's
 // inherently cross-tool, the same reason the "Your Spidergraph" summary widget lives there.
 //
 // Deliberately discovers keys by prefix rather than a hardcoded list, so a 7th tool's
-// storage is picked up automatically — no edit needed here when the tool count changes.
+// storage is picked up automatically: no edit needed here when the tool count changes.
 //
 // spidergraphExport/spidergraphImport are called from index.astro's inline script, a
-// separate <script> tag on the same page — not from within this file, so a linter
+// separate <script> tag on the same page: not from within this file, so a linter
 // running file-by-file can't see the call site. /* exported */ tells eslint's
 // no-unused-vars these are this classic script's intentional public surface, same as
 // every other shared/*.js file in this project.
@@ -23,7 +23,7 @@ function spidergraphBackupKeys() {
 }
 
 // Triggers a browser download of every spidergraph-* key as one JSON file. Runs entirely
-// client-side — nothing is uploaded, matching every other export button on this site.
+// client-side: nothing is uploaded, matching every other export button on this site.
 // Returns the number of keys written, or 0 if there was nothing to back up.
 function spidergraphExport() {
   const keys = spidergraphBackupKeys();
@@ -57,7 +57,7 @@ function spidergraphExport() {
 
 // Reads a File (from an <input type=file>), validates it's a Spidergraph backup, and
 // writes every key back into localStorage. Only ever writes keys already prefixed
-// "spidergraph-" found inside the file's own data object — a tampered or unrelated JSON
+// "spidergraph-" found inside the file's own data object: a tampered or unrelated JSON
 // file can't be used to inject arbitrary localStorage keys onto this origin. Returns a
 // Promise resolving to the number of keys restored; rejects with a human-readable Error
 // on anything malformed.

@@ -6,7 +6,7 @@ zero: see [THREAT_MODEL.md](THREAT_MODEL.md) for the full breakdown of what actu
 remains (supply-chain risk in the build tooling, XSS in the interactive tools, and
 the GitHub Pages deploy pipeline's own integrity) and what's automated against it
 (CodeQL, gitleaks, Dependabot, `dependency-review-action`, and a workflow-security
-audit of the Actions themselves — all under `.github/workflows/`).
+audit of the Actions themselves: all under `.github/workflows/`).
 
 ## What's in scope
 
@@ -19,33 +19,33 @@ audit of the Actions themselves — all under `.github/workflows/`).
   place this site parses a file a user chooses and writes to `localStorage` from it.
   It validates the file is JSON with a `data` object and only writes
   `spidergraph-`-prefixed keys, precisely to prevent a malicious/malformed backup
-  file from injecting arbitrary keys into this origin's storage — if you find a way
+  file from injecting arbitrary keys into this origin's storage: if you find a way
   around that, report it.
 - **CSP or other header misconfiguration** that weakens the site's own defenses (see
-  the CSP `<meta>` tag in `src/layouts/BaseLayout.astro` — GitHub Pages serves static
+  the CSP `<meta>` tag in `src/layouts/BaseLayout.astro`: GitHub Pages serves static
   files only, so a `<meta>` tag is the ceiling of what's enforceable here; that's a
   hosting constraint, not something a report needs to relitigate).
 - **Dependency vulnerabilities** in `astro` or `marked` (see `package.json`) that are
   actually reachable given how this project uses them (build-time markdown
-  compilation, static output — no server-side execution of untrusted input).
+  compilation, static output: no server-side execution of untrusted input).
 - **GitHub Actions supply-chain issues** in `.github/workflows/` (e.g. an unpinned
   action version that could be a vector).
 
 ## What's explicitly out of scope
 
-- Reports about the lack of a backend, accounts, or server-side rate limiting —
+- Reports about the lack of a backend, accounts, or server-side rate limiting:
   that's the design, not a gap.
 - The Broker Removal Tracker linking out to real third-party opt-out pages, or the
-  Breach Check Tracker linking to Have I Been Pwned — this project never performs
+  Breach Check Tracker linking to Have I Been Pwned: this project never performs
   lookups on a user's behalf by design; see the Scope section of `CONTRIBUTING.md`
   before reporting this as a gap.
-- Content/pricing accuracy issues (a tool recommendation being stale) — that's a
+- Content/pricing accuracy issues (a tool recommendation being stale): that's a
   maintenance issue, not a security one. Open a normal issue instead, following
   "Changing a recommendation" in `CONTRIBUTING.md`.
 
 ## Reporting a vulnerability
 
-This is a solo-maintained project with no dedicated security team or bug bounty —
+This is a solo-maintained project with no dedicated security team or bug bounty,
 please calibrate expectations accordingly, but reports are genuinely welcome.
 
 Use **[GitHub's private vulnerability reporting](https://github.com/nixbys/spidergraph/security/advisories/new)**
