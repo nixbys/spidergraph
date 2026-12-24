@@ -15,6 +15,8 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- CONTRIBUTING: a "Write or link?" section on when content belongs on the site and when
+  to link a source.
 - Where you live: the site says it's written for US readers and marks US-only steps
   (credit freezes, Privacy.com, Google Voice, IdentityTheft.gov, the broker list) with
   a pointer for everyone else, including GDPR's right to erasure in the EU and UK.
