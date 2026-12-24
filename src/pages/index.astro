@@ -121,7 +121,7 @@ const base = import.meta.env.BASE_URL;
         </span>
       </div>
       <div class="grid">
-        <a class="card doc" href={`${base}playbook/`}>
+        <a class="card" href={`${base}playbook/`}>
           <div class="card-top">
             <span class="card-code">DOC-01</span>
             <span class="card-type">Reference</span>
@@ -134,7 +134,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Read the playbook →</div>
         </a>
-        <a class="card gen" href={`${base}report/`}>
+        <a class="card" href={`${base}report/`}>
           <div class="card-top">
             <span class="card-code">DOC-02</span>
             <span class="card-type">Generated</span>
@@ -147,7 +147,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">View the report →</div>
         </a>
-        <a class="card doc" href={`${base}glossary/`}>
+        <a class="card" href={`${base}glossary/`}>
           <div class="card-top">
             <span class="card-code">DOC-04</span>
             <span class="card-type">Reference</span>
@@ -170,7 +170,7 @@ const base = import.meta.env.BASE_URL;
         </span>
       </div>
       <div class="grid">
-        <a class="card tool" href={`${base}privacy-stack-builder/`}>
+        <a class="card" href={`${base}privacy-stack-builder/`}>
           <div class="card-top">
             <span class="card-code">TOOL-01</span>
             <span class="card-type">Interactive</span>
@@ -183,7 +183,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Open the builder →</div>
         </a>
-        <a class="card tool2" href={`${base}opsec-field-manual/`}>
+        <a class="card" href={`${base}opsec-field-manual/`}>
           <div class="card-top">
             <span class="card-code">TOOL-02</span>
             <span class="card-type">Interactive</span>
@@ -196,7 +196,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Start the audit →</div>
         </a>
-        <a class="card tool3" href={`${base}broker-removal-tracker/`}>
+        <a class="card" href={`${base}broker-removal-tracker/`}>
           <div class="card-top">
             <span class="card-code">TOOL-03</span>
             <span class="card-type">Interactive</span>
@@ -210,7 +210,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Start tracking →</div>
         </a>
-        <a class="card tool4" href={`${base}breach-check-tracker/`}>
+        <a class="card" href={`${base}breach-check-tracker/`}>
           <div class="card-top">
             <span class="card-code">TOOL-04</span>
             <span class="card-type">Interactive</span>
@@ -224,7 +224,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Start tracking →</div>
         </a>
-        <a class="card tool5" href={`${base}digital-legacy-worksheet/`}>
+        <a class="card" href={`${base}digital-legacy-worksheet/`}>
           <div class="card-top">
             <span class="card-code">TOOL-05</span>
             <span class="card-type">Interactive</span>
@@ -237,7 +237,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Start the worksheet →</div>
         </a>
-        <a class="card tool7" href={`${base}stuck-account-ledger/`}>
+        <a class="card" href={`${base}stuck-account-ledger/`}>
           <div class="card-top">
             <span class="card-code">TOOL-07</span>
             <span class="card-type">Interactive</span>
@@ -261,7 +261,7 @@ const base = import.meta.env.BASE_URL;
         </span>
       </div>
       <div class="grid">
-        <a class="card doc" href={`${base}runbooks/`}>
+        <a class="card" href={`${base}runbooks/`}>
           <div class="card-top">
             <span class="card-code">DOC-03</span>
             <span class="card-type">Reference</span>
@@ -275,7 +275,7 @@ const base = import.meta.env.BASE_URL;
           </p>
           <div class="go">Open the runbooks →</div>
         </a>
-        <a class="card tool6" href={`${base}incident-response-card/`}>
+        <a class="card" href={`${base}incident-response-card/`}>
           <div class="card-top">
             <span class="card-code">TOOL-06</span>
             <span class="card-type">Interactive</span>
@@ -292,38 +292,40 @@ const base = import.meta.env.BASE_URL;
     </section>
 
     <div class="about">
-      <h3>How the pieces connect</h3>
-      <p>
-        The Playbook is the source for every recommendation. The Stack Builder
-        and OPSEC Field Manual check your actual setup against it, and their
-        "Generate report" button makes a personal version of the Recommendations
-        Report from your own answers. The Broker Removal Tracker, Breach Check
-        Tracker, Digital Legacy Worksheet, Incident Response Card and Stuck
-        Account Ledger are simpler checklists and worksheets: they track your
-        own progress and export plain text or a printout, without scoring you
-        against the Playbook. The site is written for US readers; most of it
-        applies anywhere, and US-only steps are marked. Nothing you enter in any
-        tool leaves your browser; there's no backend, no account, and no
-        tracking: which also means this browser's storage is the <i>only</i>{' '}
-        copy of your data. Use "Back up your data" above before clearing site
-        data or switching browsers.
-      </p>
-
-      <h3 class="about-next">
-        How this relates to Privacy Guides, The New Oil and others
-      </h3>
-      <p>
-        Spidergraph builds on Privacy Guides, The New Oil, Techlore, EFF's
-        Surveillance Self-Defense and IntelTechniques, and cites them for its
-        recommendations. Those sites tell you which tools are good and why, and
-        Techlore's SPA Quiz also scores your habits against a threat profile.
-        Spidergraph turns their advice into one plan you can work through: a
-        free starting point and upgrades in each area, tools that check where
-        you stand and remember your progress, runbooks for when something has
-        already gone wrong, and NIST CSF 2.0 tags for readers who work in
-        security. For an in-depth review of a tool, go to the sources; the{' '}
-        <a href={`${base}report/`}>Recommendations Report</a> links them all.
-      </p>
+      <section>
+        <h3>How the pieces connect</h3>
+        <p>
+          The Playbook is the source for every recommendation. The Stack Builder
+          and OPSEC Field Manual check your actual setup against it, and their
+          "Generate report" button makes a personal version of the
+          Recommendations Report from your own answers. The Broker Removal
+          Tracker, Breach Check Tracker, Digital Legacy Worksheet, Incident
+          Response Card and Stuck Account Ledger are simpler checklists and
+          worksheets: they track your own progress and export plain text or a
+          printout, without scoring you against the Playbook. The site is
+          written for US readers; most of it applies anywhere, and US-only steps
+          are marked. Nothing you enter in any tool leaves your browser; there's
+          no backend, no account, and no tracking: which also means this
+          browser's storage is the <i>only</i> copy of your data. Use "Back up
+          your data" above before clearing site data or switching browsers.
+        </p>
+      </section>
+      <section>
+        <h3>How this relates to Privacy Guides, The New Oil and others</h3>
+        <p>
+          Spidergraph builds on Privacy Guides, The New Oil, Techlore, EFF's
+          Surveillance Self-Defense and IntelTechniques, and cites them for its
+          recommendations. Those sites tell you which tools are good and why,
+          and Techlore's SPA Quiz also scores your habits against a threat
+          profile. Spidergraph turns their advice into one plan you can work
+          through: a free starting point and upgrades in each area, tools that
+          check where you stand and remember your progress, runbooks for when
+          something has already gone wrong, and NIST CSF 2.0 tags for readers
+          who work in security. For an in-depth review of a tool, go to the
+          sources; the <a href={`${base}report/`}>Recommendations Report</a>{' '}
+          links them all.
+        </p>
+      </section>
     </div>
   </div>
   <script src={`${base}shared/persist.js`} is:inline></script>

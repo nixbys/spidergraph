@@ -102,6 +102,17 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- One style for each kind of control across the site: every dropdown, field
+  and button now shares one size, radius and typeface, set once in the shared
+  stylesheet instead of per page.
+- Neutral colours: links share one style (body-text colour with an underline),
+  and the home page cards and the label above each page title no longer use a
+  different accent per page, so colour is kept for status.
+- The Stack Builder and OPSEC Field Manual put "Jump to domain" at the top of
+  the sticky sidebar, and their badge keys became a boxed list of each badge
+  and its meaning.
+- The home page's closing notes run the full width of the page.
+
 - Stack Builder: each slot's code (IDN-01) sits beside its name, freeing the
   left column, and a key above the list explains GAP, BELOW, OPTIMAL, ABOVE,
   Priority and the codes. The OPSEC Field Manual gets the same kind of key for
@@ -194,6 +205,9 @@ that makes the change, not as a separate retroactive pass.
 - The CSP's `script-src` drops `'unsafe-inline'`: no page has inline script any more.
 
 ### Fixed
+
+- The Stack Builder radar no longer cuts off long slot codes at its edges, and
+  "Tool not listed?" regains the space before its link.
 
 - Six tools cleared all their saved data the moment reset was pressed; they
   now ask first, as the Stuck Account Ledger already did.

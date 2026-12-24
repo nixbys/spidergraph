@@ -12,23 +12,7 @@ header {
   margin-bottom: 28px;
 }
 .eyebrow {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--amber);
   margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--amber);
-  border-radius: 1px;
-  display: inline-block;
 }
 .sub {
   color: var(--muted);
@@ -40,7 +24,7 @@ header {
 
 .reset-btn {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -80,44 +64,55 @@ header {
   scroll-margin-top: 80px;
 }
 
-.domains-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-bottom: 10px;
-}
-/* Key to the badges in the checklist. */
 .domains-key {
-  flex: 1 1 420px;
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.domains-key-title {
+  margin-bottom: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+/* One badge and its meaning per item; items wrap as whole pairs. */
+.domains-key-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
   margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: 12.5px;
-  line-height: 1.7;
+  line-height: 1.4;
   color: var(--muted);
 }
-.domains-key .item-crit {
-  margin: 0 4px 0 0;
+.domains-key-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
+.domains-key-list .item-crit,
+.domains-key-list .domain-code {
+  margin: 0;
+  flex: none;
+}
+
+/* The jump menu: first in the sticky sidebar on wide screens. */
+.sidebar > .jump-box {
+  order: -1;
+}
+.jump-box .section-jump {
+  width: 100%;
+  max-width: none;
+}
+
 .section-jump {
-  background: var(--surface2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 7px 30px 7px 12px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
   max-width: 220px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238695a7'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-}
-.section-jump:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 1px;
 }
 .domain-head {
   display: flex;

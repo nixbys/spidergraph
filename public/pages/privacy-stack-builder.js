@@ -1023,7 +1023,11 @@ function drawRadar() {
 
   // axis labels (codes only, kept short)
   DATA.forEach((d, i) => {
-    const [x, y] = pt(i, maxR + 16);
+    const [px, y] = pt(i, maxR + 16);
+    // Keep the whole label inside the 280px box: an 11px mono glyph is about
+    // 6.6px wide, so long codes on the left and right edges would clip.
+    const half = d.code.length * 3.3 + 2;
+    const x = Math.min(Math.max(px, half), 280 - half);
     const t = document.createElementNS(ns, 'text');
     t.setAttribute('x', x);
     t.setAttribute('y', y);

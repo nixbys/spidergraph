@@ -57,15 +57,18 @@ const base = import.meta.env.BASE_URL;
       </button>
     </header>
 
-    <div class="domains-toolbar">
-      <p class="domains-key">
-        <span class="item-crit">Critical</span> marks the habits that matter
-        most: one left unchecked counts as a critical gap in the summary. Short
-        codes such as SE label each area here and on the radar chart.
-      </p>
-      <select id="sectionJump" class="section-jump" aria-label="Jump to domain">
-        <option value="">Jump to domain…</option>
-      </select>
+    <div class="domains-key">
+      <div class="domains-key-title">Reading the checklist</div>
+      <ul class="domains-key-list">
+        <li>
+          <span class="item-crit">Critical</span> a habit that matters most;
+          left unchecked, it counts as a critical gap
+        </li>
+        <li>
+          <span class="domain-code">SE</span> the area's short code, also used
+          on the radar chart
+        </li>
+      </ul>
     </div>
 
     <div class="layout">
@@ -89,6 +92,19 @@ const base = import.meta.env.BASE_URL;
               <div class="score-label">overall readiness</div>
             </div>
           </div>
+        </div>
+
+        <!-- After the readout in the source, so on phones it sits between the
+             readout and the checklist; on wider screens it moves to the top of
+             the sticky sidebar, where it stays in reach while scrolling. -->
+        <div class="jump-box">
+          <select
+            id="sectionJump"
+            class="section-jump"
+            aria-label="Jump to domain"
+          >
+            <option value="">Jump to domain…</option>
+          </select>
         </div>
 
         <div class="card">
