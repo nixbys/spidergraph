@@ -35,6 +35,15 @@
       "RS.CO-02",
       "RC.RP-01",
       "ID.IM-03"
+    ],
+    "K": [
+      "RS.MA-01",
+      "RS.MI-01",
+      "RS.MI-02",
+      "RS.CO-02",
+      "RC.RP-01",
+      "RC.RP-03",
+      "ID.IM-03"
     ]
   },
   "report": {

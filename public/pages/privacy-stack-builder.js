@@ -489,23 +489,32 @@ const DATA = [
       {
         id: 'single',
         label: 'Single cloud backup, no local copy',
+        tier: 0,
+        cost: 0,
+      },
+      {
+        id: 'local-cloud',
+        label: 'Local drive (unplugged between backups) + one cloud copy',
         tier: 1,
         cost: 0,
       },
       {
         id: '321',
-        label: 'Full 3-2-1 (local + local sync + offsite)',
+        label: '3-2-1 with versioned backups, one copy kept disconnected',
         tier: 2,
         cost: 0,
       },
       {
         id: 'cold',
-        label: '3-2-1 + offline cold backup, quarterly restore-tested',
+        label: '3-2-1 + offline cold backup in a safe or deposit box',
         tier: 3,
         cost: 0,
       },
     ],
-    rec: '3-2-1 fully implemented is the real target — most people are missing the second local copy.',
+    rec: 'Keep one copy disconnected and test a restore every quarter, at every tier. A sync tool like Syncthing copies deletions and encrypted files, so it is not a backup by itself.',
+    legacyNotes: [
+      "Until 2026-12-23 a single cloud copy scored as Budget, below the Playbook's Budget (local drive + cloud), and Mid counted a sync tool as the second local copy. Budget now matches the Playbook, Mid needs versioned backups, and restore testing is quarterly at every tier.",
+    ],
   },
 
   {

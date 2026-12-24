@@ -1,6 +1,6 @@
 # Incident Response Runbooks
 
-What to do when something has already gone wrong: ten runbooks, A–J, one per common incident. Adapted from the Preparation → Detection → Containment → Eradication → Recovery → Lessons-Learned structure used in professional security operations.
+What to do when something has already gone wrong: eleven runbooks, A to K, one per common incident. Adapted from the Preparation → Detection → Containment → Eradication → Recovery → Lessons-Learned structure used in professional security operations.
 
 Every runbook uses the same steps: **Detect** (how you'd notice), **Contain** (stop it getting worse, right away), **Eradicate** (shut the attacker out), **Recover** (get back to normal) and **Lessons learned** (close the gap so it doesn't happen again). If something is happening now, pick your runbook from the menu above and start at step 2.
 
@@ -45,7 +45,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 1. **Detect**: Unusual battery drain, unexpected pop-ups, programs you didn't install, antivirus alert.
 2. **Contain**: Disconnect from the network immediately (kills most exfiltration and C2 communication: malware sending your data out or taking orders from the attacker).
 3. **Eradicate**: Boot from a clean external OS/rescue media (a separate system on a USB drive) to scan, or in the worst case, wipe and reinstall from a known-clean backup (one made before the infection). Don't trust the infected OS to clean itself.
-4. **Recover**: Restore data from backup, change every password that was ever entered on that device, treated as potentially compromised.
+4. **Recover**: Restore data from backup, change every password that was ever entered on that device, treated as potentially compromised. Then sign out of all sessions on every account used on that device, and revoke app passwords, API tokens and SSH keys stored there. Malware that steals browser data takes logged-in session cookies, which keep working after a password change and get past 2FA ([CISA: Web Session Cookie, T1506](https://www.cisa.gov/eviction-strategies-tool/info-attack/T1506)). If files were encrypted or a ransom note appeared, go to Runbook K.
 5. **Lessons learned**: How did it get in? Tighten that specific vector (email attachment discipline, browser extension audit, download source hygiene).
 
 ### Runbook F: Social Engineering Attempt (impersonation call, pretexting, vishing)
@@ -92,3 +92,11 @@ _Steps 2–4 use US services; outside the US, see the note after the steps._
 5. **Lessons learned**: Keep the freezes in place and lift them only briefly when you apply for credit. Work out how your details got out: a breach (the [Breach Check Tracker](../breach-check-tracker/)) or a people-search listing (the [Broker Removal Tracker](../broker-removal-tracker/)).
 
 **Outside the US:** report it to the police and to your country's fraud or consumer-protection agency, ask the credit bureaus there about a freeze or fraud alert, and contact each company's fraud department directly.
+
+### Runbook K: Ransomware (files encrypted, a ransom note on screen or in folders)
+
+1. **Detect**: Files are renamed or won't open, and a ransom note appears on screen or as a file in your folders.
+2. **Contain (first 15 minutes)**: Disconnect the device from the network. **Unplug any backup drive before anything else**, so it isn't encrypted too. Don't sign in to anything else from that device. Photograph the ransom note. Don't pay: the FBI advises against it, because paying doesn't guarantee your files come back and it funds more attacks ([IC3: Ransomware](https://www.ic3.gov/CrimeInfo/Ransomware)).
+3. **Eradicate**: Check [No More Ransom](https://www.nomoreransom.org) for a free decryptor for that strain. Report it (US: [IC3](https://www.ic3.gov); outside the US, your national police or cybercrime reporting service). Then wipe and reinstall. A system restore point isn't enough on its own, because your files and settings stay as they are.
+4. **Recover**: Restore files (not programs or scripts) from a backup made before the infection, and restore overwritten cloud files from version history. Most ransomware now copies files before encrypting them, so treat it as a data leak too: Runbook A for accounts that were signed in on the device (including the session steps in Runbook E), Runbook D if personal information is published.
+5. **Lessons learned**: How did it get in? Close that gap, and keep one backup disconnected except while a backup runs ([Domain 6](../playbook/#6-data-storage-backup)).
