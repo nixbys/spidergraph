@@ -1,0 +1,420 @@
+{
+  "about": "Every URL cited in src/content/*.md, what it supports, and when a person last checked it (`verified`; defaults to the date the citation was added). Add `changed` when you know the source's own last update. scripts/check-sources.mjs fingerprints each page; see CONTRIBUTING.md.",
+  "sources": [
+    {
+      "id": "privacyguides-basics-multi-factor-authen",
+      "url": "https://www.privacyguides.org/en/basics/multi-factor-authentication/",
+      "claim": "Playbook: 2. Authentication & Hardware Security (Multifactor Authentication)",
+      "verified": "2026-12-23",
+      "fingerprint": "f05a3520a326717c83bbeb4c28acdf33b9e29dc96bee51ef9dc198034d91851a"
+    },
+    {
+      "id": "pages-800-63-4-sp800-63b-html",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "claim": "Playbook: 2. Authentication & Hardware Security (NIST SP 800-63B); Report: Maintenance & Audit Cadence",
+      "verified": "2026-11-30",
+      "fingerprint": "9ade57e5d118760328bb8e451a06d5644e36c14dde87d3a4945ae642dbbae892"
+    },
+    {
+      "id": "consumer-articles-malware-how-protect-ag",
+      "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (FTC)",
+      "verified": "2026-12-23"
+    },
+    {
+      "id": "privacyguides-os-windows",
+      "url": "https://www.privacyguides.org/en/os/windows/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Windows)",
+      "verified": "2026-08-07",
+      "fingerprint": "718a3bf2d8ca8bd0d3a13ca9414ea8b656c34f99bdb380bee9eee18a8b1549df"
+    },
+    {
+      "id": "privacyguides-os-macos-overview",
+      "url": "https://www.privacyguides.org/en/os/macos-overview/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (macOS)",
+      "verified": "2026-11-29",
+      "fingerprint": "07d8305112f944bd15a7f166b18b0096e51efe99cece3d18ee1e94d2fbc10dc2"
+    },
+    {
+      "id": "privacyguides-os-linux-overview",
+      "url": "https://www.privacyguides.org/en/os/linux-overview/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Linux)",
+      "verified": "2026-08-07",
+      "fingerprint": "3c26e16e286f1b8b46713dca87ba32c7e3a9119104b82ee29f1906d2ca339927"
+    },
+    {
+      "id": "privacyguides-os-ios-overview",
+      "url": "https://www.privacyguides.org/en/os/ios-overview/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (iOS)",
+      "verified": "2026-11-29",
+      "fingerprint": "413bfdb555edec50c31e3e8f4ae84e23e55a20235d5e8028700087855c77bfee"
+    },
+    {
+      "id": "privacyguides-os-android-overview",
+      "url": "https://www.privacyguides.org/en/os/android-overview/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Android)",
+      "verified": "2026-11-29",
+      "fingerprint": "b0b94539be41422bc0eb0c2aa2786431d9de73580fd87cd2e6e2471bdbdcff7b"
+    },
+    {
+      "id": "privacyguides-desktop",
+      "url": "https://www.privacyguides.org/en/desktop/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Desktop)",
+      "verified": "2026-11-29",
+      "fingerprint": "e6e869867fc45b53a9aafb33cbeae912de4dbd16f94df72e84a075679d4eb4ac"
+    },
+    {
+      "id": "techlore-the-real-privacy-enemy-is-ourse",
+      "url": "https://techlore.tech/the-real-privacy-enemy-is-ourselves/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (\"The Real Privacy Enemy is Ourselves\")",
+      "verified": "2026-08-07",
+      "fingerprint": "e2424329f725379292ac68c97107c67fe42b24dbd3643570cbf644153c2a8820"
+    },
+    {
+      "id": "plexus",
+      "url": "https://plexus.techlore.tech/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Plexus)",
+      "verified": "2026-12-23",
+      "fingerprint": "1d11c2581708d17960a8608ed05bf9f12323e8ac85703f1ca103b7f5cb394ce1"
+    },
+    {
+      "id": "privacy",
+      "url": "https://privacy.sexy/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (privacy.sexy)",
+      "verified": "2026-12-23",
+      "fingerprint": "2ef11740c1e5dad88868cc3c68f99b230d5162a4b241b3b15888a8736b5b7d2f"
+    },
+    {
+      "id": "learn-windows-security-configuration-fra",
+      "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Microsoft Security Baselines)",
+      "verified": "2026-12-23",
+      "fingerprint": "cda94f50c5b8657c51c091275d46abea02acbeb24eaf16c3aaf940e4ba590c02"
+    },
+    {
+      "id": "safing",
+      "url": "https://safing.io/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Portmaster)",
+      "verified": "2026-12-23",
+      "fingerprint": "2571cc97db977641d8b9266be3bf51cd0fdcbd3a287e368bb9aed06257546c43"
+    },
+    {
+      "id": "github-henrypp-simplewall",
+      "url": "https://github.com/henrypp/simplewall",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Simplewall)",
+      "verified": "2026-12-23",
+      "fingerprint": "c79571aef7ca7488506c9abb43bb25a84f14351d9f2383cd4db9f49eb5f8412c"
+    },
+    {
+      "id": "github-usnistgov-macos-security",
+      "url": "https://github.com/usnistgov/macos_security",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (NIST macOS Security Compliance Project)",
+      "verified": "2026-12-23",
+      "fingerprint": "94fa8185ad3f7c7e24747bcd9824aaffae35df33959540f0260ce8a3d6129cd5"
+    },
+    {
+      "id": "objective-see-products-lulu-html",
+      "url": "https://objective-see.org/products/lulu.html",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (LuLu)",
+      "verified": "2026-12-23",
+      "fingerprint": "074a154ccc0a8fada89dfc6c0f12686e14c2bf246497efb01074d5553c017565"
+    },
+    {
+      "id": "obdev-littlesnitch-index-html",
+      "url": "https://www.obdev.at/products/littlesnitch/index.html",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Little Snitch)",
+      "verified": "2026-12-23",
+      "fingerprint": false
+    },
+    {
+      "id": "github-nixbys-linux-hardening",
+      "url": "https://github.com/nixbys/linux-hardening",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (linux-hardening)",
+      "verified": "2026-12-23",
+      "fingerprint": "f312ea493354569f24245af589ede54e7706898a08e32b109b3540354b20429b"
+    },
+    {
+      "id": "github-evilsocket-opensnitch",
+      "url": "https://github.com/evilsocket/opensnitch",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (OpenSnitch)",
+      "verified": "2026-12-23",
+      "fingerprint": "188ec6522624b9aba869121e4193802fa82bfc6b8c7393cedcd24c8001c7bb98"
+    },
+    {
+      "id": "cisa-projectupskill-module5",
+      "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5",
+      "claim": "Playbook: 4. Network & Infrastructure (CISA Project Upskill, Module 5)",
+      "verified": "2026-12-23",
+      "fingerprint": "7f2414ba45f869875c69c5f9954dc5dec965f0973f93278a5c7fb57dd1a76ee6"
+    },
+    {
+      "id": "vpn",
+      "url": "https://vpn.techlore.tech/",
+      "claim": "Playbook: 4. Network & Infrastructure (VPN Finder)",
+      "verified": "2026-12-23",
+      "fingerprint": "8b80e068cc7e40136d6365e605982eba56bec35a5191a44641a2dded8c85b286"
+    },
+    {
+      "id": "support-105120",
+      "url": "https://support.apple.com/en-us/105120",
+      "claim": "Playbook: When sites break (Apple)",
+      "verified": "2026-12-23",
+      "fingerprint": "98196bd7c8160ea00b49797ceb3575bfd817b28de2e7c2496f02d6a79d425c34"
+    },
+    {
+      "id": "support-kb-resist-fingerprinting",
+      "url": "https://support.mozilla.org/en-US/kb/resist-fingerprinting",
+      "claim": "Playbook: When sites break (Mozilla)",
+      "verified": "2026-12-23",
+      "fingerprint": "3f50f2b96cdee05203884bd88b8fb2d61c6d1afeed710555d41f0de1ee4643d1"
+    },
+    {
+      "id": "tb-manual-security-settings",
+      "url": "https://tb-manual.torproject.org/security-settings/",
+      "claim": "Playbook: When sites break (Tor Project)",
+      "verified": "2026-12-23",
+      "fingerprint": "add0c2ab7bb6c94944d14d35bab1a98c734ce61c073c02f3c718a346bae24352"
+    },
+    {
+      "id": "cisa-stopransomware-ransomware-guide",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+      "claim": "Playbook: 6. Data Storage & Backup (CISA #StopRansomware Guide)",
+      "verified": "2026-12-23",
+      "fingerprint": "3326f473f9fbdc50770c7e6cb941ef63de21e8ff24d230ac0bf34393bae8fbbb"
+    },
+    {
+      "id": "docs-users-faq-html",
+      "url": "https://docs.syncthing.net/users/faq.html",
+      "claim": "Playbook: 6. Data Storage & Backup (Syncthing FAQ)",
+      "verified": "2026-12-23",
+      "fingerprint": "45258e447f721679324955e73b9e312cd3afdadd85e00a988fe837abb6476bbd"
+    },
+    {
+      "id": "techlore-researchers-tested-the-best-ai",
+      "url": "https://techlore.tech/researchers-tested-the-best-ai-privacy-setting-it-failed/",
+      "claim": "Playbook: AI chat assistants (Techlore)",
+      "verified": "2026-12-23",
+      "fingerprint": "422db26f3a7a69f464f21b4ba42b275f8913fbbf373770f07c1c6dd404d5b9a2"
+    },
+    {
+      "id": "privacyguides-ai-chat",
+      "url": "https://www.privacyguides.org/en/ai-chat/",
+      "claim": "Playbook: AI chat assistants (Privacy Guides: AI Chat)",
+      "verified": "2026-12-23",
+      "fingerprint": "ce42668e284d120c4c29fde2f5e6f106fa12b7a79358468c39d0472fde614b0a"
+    },
+    {
+      "id": "techlore-the-ultimate-ai-privacy-guide-h",
+      "url": "https://techlore.tech/the-ultimate-ai-privacy-guide-how-to-use-ai-without-giving-up-your-data/",
+      "claim": "Playbook: AI chat assistants (Techlore's AI privacy guide)",
+      "verified": "2026-12-23",
+      "fingerprint": "ae661a3cad3ad801e4385a79b2df2ab13ef79a35a364ba593adfceb2261321cc"
+    },
+    {
+      "id": "ico-for-the-public-your-right-to-get-you",
+      "url": "https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/",
+      "claim": "Playbook: How people-search sites actually work (ICO guidance); Glossary: Opt-out",
+      "verified": "2026-11-29"
+    },
+    {
+      "id": "privacy-drop-about-drop-and-the-delete-a",
+      "url": "https://privacy.ca.gov/drop/about-drop-and-the-delete-act/",
+      "claim": "Playbook: How people-search sites actually work (DROP)",
+      "verified": "2026-11-30",
+      "fingerprint": "f436b5318fa3afa7445c70c0c56aa3f4c799c9b0edbcd9c1822253e599e57897"
+    },
+    {
+      "id": "inteltechniques-archive",
+      "url": "https://inteltechniques.com/archive",
+      "claim": "Playbook: Web archives: the copy that outlives the deletion (Archive Site Removal guide)",
+      "verified": "2026-11-29",
+      "fingerprint": "0bd3680e6c28760abdd7f2ffc187d4d0ef8b0a4bbf03576c0d1ccea4bd5a978c"
+    },
+    {
+      "id": "help-help-how-do-i-request-to-remove-som",
+      "url": "https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/",
+      "claim": "Playbook: Web archives: the copy that outlives the deletion (Internet Archive help)",
+      "verified": "2026-11-29",
+      "fingerprint": "c874b82aaafc7cf0d5a1445aad8853239d59809c81ba390f8785c5bf23dba225"
+    },
+    {
+      "id": "ic3-2024-psa241203",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (IC3 PSA I-120324)",
+      "verified": "2026-12-23",
+      "fingerprint": "fb4c794a33ee00681f67d8ea21816594a6a2e1ab778a4ac34bef470c5cb0ee25"
+    },
+    {
+      "id": "cisa-cybersecurity-advisories-aa25-141b",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b",
+      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (CISA/FBI AA25-141B)",
+      "verified": "2026-12-23",
+      "fingerprint": "53133122b750a4ed35886570d6ca296a9920678985a9ad8526f6d12cda2a1cae"
+    },
+    {
+      "id": "attack-t1204-004",
+      "url": "https://attack.mitre.org/techniques/T1204/004/",
+      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (MITRE ATT&CK T1204.004)",
+      "verified": "2026-12-23",
+      "fingerprint": "91a3212d37ebd97d3a96a7bc1a12781845e3f34488f5da1fad2017465b9ffceb"
+    },
+    {
+      "id": "cisa-31-cisa-releases-guidance-phishing",
+      "url": "https://www.cisa.gov/news-events/alerts/2022/10/31/cisa-releases-guidance-phishing-resistant-and-numbers-matching-multifactor-authentication",
+      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (CISA)",
+      "verified": "2026-12-23",
+      "fingerprint": "0204e186da6a61295b8c7f973f6899323e8953b1646e0204409fe93ac70012fc"
+    },
+    {
+      "id": "ssd-glossary-ip-address",
+      "url": "https://ssd.eff.org/glossary/ip-address",
+      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (EFF SSD: IP address)",
+      "verified": "2026-12-23",
+      "fingerprint": "043567b3635fc541731907b9d479bb468c071fb4ea5bb11be9471603b8331549"
+    },
+    {
+      "id": "ssd-module-choosing-vpn-thats-right-you",
+      "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
+      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (EFF SSD: Choosing a VPN)",
+      "verified": "2026-12-23",
+      "fingerprint": "fb03864fded7875a65e49a995f744c8f4f284b7d37f5c42e908f257b121acf05"
+    },
+    {
+      "id": "cisa-info-attack-t1506",
+      "url": "https://www.cisa.gov/eviction-strategies-tool/info-attack/T1506",
+      "claim": "Runbooks: Runbook E: Suspected Malware Infection (CISA: Web Session Cookie, T1506)",
+      "verified": "2026-12-23",
+      "fingerprint": "abfc9e41f357299e56d6ea66aa020c08870b71c76936d9e457c12d2ee3d2d9b2"
+    },
+    {
+      "id": "consumer-articles-lost-or-stolen-credit",
+      "url": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards",
+      "claim": "Runbooks: Runbook G: Financial Fraud / Unauthorized Transaction (on an account you already have) (FTC)",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "identitytheft",
+      "url": "https://www.identitytheft.gov",
+      "claim": "Runbooks: Runbook J: Identity Theft (accounts, loans or tax returns in your name that you didn't open) (identitytheft.gov)",
+      "verified": "2026-08-07",
+      "fingerprint": "f3747f2cb3bd407181760dad024c707ef9667330e00bae7e0f2247849b33e907"
+    },
+    {
+      "id": "annualcreditreport",
+      "url": "https://www.annualcreditreport.com",
+      "claim": "Runbooks: Runbook J: Identity Theft (accounts, loans or tax returns in your name that you didn't open) (AnnualCreditReport.com)",
+      "verified": "2026-11-19"
+    },
+    {
+      "id": "ic3-crimeinfo-ransomware",
+      "url": "https://www.ic3.gov/CrimeInfo/Ransomware",
+      "claim": "Runbooks: Runbook K: Ransomware (files encrypted, a ransom note on screen or in folders) (IC3: Ransomware)",
+      "verified": "2026-12-23",
+      "fingerprint": "48e478627ab4b09731c539d93ffbab54185fa05fe714522e1d42bb6899850791"
+    },
+    {
+      "id": "nomoreransom",
+      "url": "https://www.nomoreransom.org",
+      "claim": "Runbooks: Runbook K: Ransomware (files encrypted, a ransom note on screen or in folders) (No More Ransom)",
+      "verified": "2026-12-23",
+      "fingerprint": "41261489ac0fadd2dada4a4b6be6dfe28d1f7d4d572d21b0783dd67456cc1430"
+    },
+    {
+      "id": "ic3",
+      "url": "https://www.ic3.gov",
+      "claim": "Runbooks: Runbook K: Ransomware (files encrypted, a ransom note on screen or in folders) (IC3)",
+      "verified": "2026-12-23",
+      "fingerprint": "68a6d56002f5eee61e25f541faead3d05dcf4ced7493faa5c1cef099d87b35ac"
+    },
+    {
+      "id": "ssd-module-how-to-detect-bluetooth-track",
+      "url": "https://ssd.eff.org/module/how-to-detect-bluetooth-trackers",
+      "claim": "Runbooks: Runbook L: Stalkerware or Hidden Tracker (someone seems to know where you are or what you said) (EFF SSD: Detect Bluetooth Trackers)",
+      "verified": "2026-12-23",
+      "fingerprint": "ca22edbf8c6da05c7fe6f4cb6c15a6dcc37f3668d1db289bc4c12a2a1ba805cd"
+    },
+    {
+      "id": "stopstalkerware",
+      "url": "https://stopstalkerware.org/",
+      "claim": "Runbooks: Runbook L: Stalkerware or Hidden Tracker (someone seems to know where you are or what you said) (Coalition Against Stalkerware)",
+      "verified": "2026-12-23",
+      "fingerprint": "274b1e7e2993be9f8d14c282519dfb3500e8681984f2b2094f4b543e16172928"
+    },
+    {
+      "id": "github-seemoo-lab-airguard",
+      "url": "https://github.com/seemoo-lab/AirGuard",
+      "claim": "Runbooks: Runbook L: Stalkerware or Hidden Tracker (someone seems to know where you are or what you said) (AirGuard)",
+      "verified": "2026-12-23",
+      "fingerprint": "79851b2cb14ca7ea510580f816c1460fb4dff199bb4e8204ea3f30a489228dde"
+    },
+    {
+      "id": "ssd-module-mobile-phones-malware",
+      "url": "https://ssd.eff.org/module/mobile-phones-malware",
+      "claim": "Runbooks: Runbook L: Stalkerware or Hidden Tracker (someone seems to know where you are or what you said) (EFF's guidance)",
+      "verified": "2026-12-23",
+      "fingerprint": "50fc0d87738b0d7d038a087675142cec7ad3f0112eb8ee3e62a1f2261a48cf45"
+    },
+    {
+      "id": "privacyguides",
+      "url": "https://www.privacyguides.org",
+      "claim": "Report: Primary methodology sources (the five sources this project synthesizes) (privacyguides.org)",
+      "verified": "2026-08-07",
+      "fingerprint": "9fbd79710cad2040960d61df1a9bb12c66c9a45ee8ad15690fa70ea325a0f4e8"
+    },
+    {
+      "id": "thenewoil",
+      "url": "https://thenewoil.org",
+      "claim": "Report: Primary methodology sources (the five sources this project synthesizes) (thenewoil.org)",
+      "verified": "2026-08-07"
+    },
+    {
+      "id": "inteltechniques",
+      "url": "https://inteltechniques.com",
+      "claim": "Report: Primary methodology sources (the five sources this project synthesizes) (inteltechniques.com)",
+      "verified": "2026-08-07",
+      "fingerprint": "c6c4fe7867067ff7e4d1fe5cc8f10f30be6f7a2e804053b2341c71a01a272f36"
+    },
+    {
+      "id": "ssd",
+      "url": "https://ssd.eff.org",
+      "claim": "Report: Primary methodology sources (the five sources this project synthesizes) (ssd.eff.org)",
+      "verified": "2026-08-07",
+      "fingerprint": "1859c4153a7e26c6e16d8689d7b775756ab3a43739fdfb1742ae538b65ffee89"
+    },
+    {
+      "id": "tools",
+      "url": "https://tools.techlore.tech/",
+      "claim": "Report: Part 4: Recommended Sources to Keep Building From (tools.techlore.tech)",
+      "verified": "2026-12-23",
+      "fingerprint": "4e88861dba3c43257342383a341f36416d5c896901934410dc4951a7323da52f"
+    },
+    {
+      "id": "tools-checkup",
+      "url": "https://tools.techlore.tech/checkup/",
+      "claim": "Report: Part 4: Recommended Sources to Keep Building From (tools.techlore.tech/checkup)",
+      "verified": "2026-12-23",
+      "fingerprint": "996c7c5832da67baebcb85bef03ad8303dd7b24aaafb3eda45f68c76c6990d14"
+    },
+    {
+      "id": "haveibeenpwned",
+      "url": "https://haveibeenpwned.com",
+      "claim": "Report: Part 4: Recommended Sources to Keep Building From (haveibeenpwned.com); Glossary: Breach",
+      "verified": "2026-08-07",
+      "fingerprint": "3e3b41a16800a5469269df7edbbdfca6e19afdde3bc36df1c533323abd5db5a7"
+    },
+    {
+      "id": "tosdr",
+      "url": "https://tosdr.org",
+      "claim": "Report: Part 4: Recommended Sources to Keep Building From (tosdr.org)",
+      "verified": "2026-08-07",
+      "fingerprint": "56e533aca5cdb02939b4ab3f5f3ab97b41653abdfd44f4e287a1e6cd27337ff1"
+    },
+    {
+      "id": "blog-2024-defend-internet-freedom-during",
+      "url": "https://blog.torproject.org/2024-defend-internet-freedom-during-elections/",
+      "claim": "Glossary: Tor (Tor Project)",
+      "verified": "2026-11-30",
+      "fingerprint": "224907fbba5e5d6ca9a1ad7dd79ab1db20d68e8b70762d1724d6a8f841f62a8f"
+    }
+  ]
+}

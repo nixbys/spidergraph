@@ -15,6 +15,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Citation checks: `src/content/sources.json` lists every cited URL, what it supports
+  and when it was last verified. A monthly workflow checks link health (lychee) and
+  flags pages whose text changed, in one issue per run; CI warns when a citation hasn't
+  been checked in 120 days. CONTRIBUTING explains how to add or renew an entry.
 - Playbook Domain 6: AI chat assistants, with tiers (training and memory off, lower-
   exposure services, local models), agents and prompt injection, prompt habits, and why
   chats aren't privileged. The Report and Stack Builder point to Techlore's SPA Checkup

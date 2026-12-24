@@ -33,3 +33,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      # Warns (doesn't fail) when a citation hasn't been checked in 120 days.
+      - run: node scripts/check-sources.mjs --stale
