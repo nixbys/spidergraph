@@ -1,5 +1,5 @@
 name: Bug report
-description: "Something on the site is broken: a tool, the export/print flow, layout, etc."
+description: 'Something on the site is broken: a tool, the export/print flow, layout, etc.'
 labels: ['bug']
 body:
   - type: markdown

@@ -63,6 +63,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Consistency: each Recommendations Report pick links to its Playbook row, and Part 2
+  links the Incident Response Card instead of restating it. Encrypted DNS moves to the
+  Playbook's Budget tier to match the Stack Builder. The Report, README, home page and
+  CONTRIBUTING name the same five sources. Runbook references no longer say "in the
+  Playbook", and the Field Manual description lists all six domains.
 - Accuracy check against current sources (2026-11-30):
   - Passkeys added as the free, phishing-resistant sign-in option, with NIST SP 800-63B
     Rev. 4's assurance levels.

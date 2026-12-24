@@ -6,7 +6,8 @@ welcome; reading this first saves a round trip.
 ## Scope
 
 Spidergraph helps a person audit and reduce their own exposure. It does two things the
-guides it draws on (Privacy Guides, EFF's Surveillance Self-Defense, The New Oil) don't:
+guides it draws on (Privacy Guides, The New Oil, Techlore, EFF's Surveillance Self-Defense and
+IntelTechniques) don't:
 
 1. It combines them into one tiered, domain-by-domain program.
 2. It turns "have I done this?" into a scored, visualized audit instead of a checklist.

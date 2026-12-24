@@ -72,7 +72,7 @@ describe('CSF 2.0 mapping', () => {
   it('tags every report category and practice, and nothing else', () => {
     const part1 = report.split('## Part 2')[0];
     const categories = [...part1.matchAll(/^\| ([^|]+?) +\|/gm)]
-      .map((m) => m[1])
+      .map((m) => m[1].replace(/^\[(.+)\]\(.+\)$/, '$1'))
       .filter((c) => c !== 'Category' && !/^-+$/.test(c));
     const part2 = report.split('## Part 2')[1].split('## Part 3')[0];
     const practices = [...part2.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
