@@ -68,6 +68,11 @@ store its fingerprint. The monthly "Source check" workflow runs lychee and the
 fingerprint check, and opens one issue listing what changed. After reviewing it, update
 the site if the advice changed, renew `verified`, and run `--update` again.
 
+**Quarterly review:** compare the top picks with what changed at Privacy Guides since the
+last review ([releases](https://github.com/privacyguides/privacyguides.org/releases)), work
+through any open "Source check" issue, and renew `verified` for every citation you
+re-checked.
+
 ## Stack
 
 Astro with static output, no SSR adapter. Astro is there to share the layout and nav

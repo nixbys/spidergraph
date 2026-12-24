@@ -415,6 +415,97 @@
       "claim": "Glossary: Tor (Tor Project)",
       "verified": "2026-11-30",
       "fingerprint": "224907fbba5e5d6ca9a1ad7dd79ab1db20d68e8b70762d1724d6a8f841f62a8f"
+    },
+    {
+      "id": "passkeys",
+      "url": "https://passkeys.2fa.directory/",
+      "claim": "Playbook: 2. Authentication & Hardware Security (Passkeys Directory)",
+      "verified": "2026-12-23",
+      "fingerprint": "2cf154e36d598abd2873becf456b441bb343ace1f7e8874583d7641a80472cf3"
+    },
+    {
+      "id": "cisa-mfa",
+      "url": "https://www.cisa.gov/MFA",
+      "claim": "Playbook: 2. Authentication & Hardware Security (CISA: More than a Password)",
+      "verified": "2026-12-23",
+      "fingerprint": "efea29039ffafa4d3f1215616d438a85c4da755abd1e4c548f26709202870bad"
+    },
+    {
+      "id": "accessnow-help",
+      "url": "https://www.accessnow.org/help/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Digital Security Helpline)",
+      "verified": "2026-12-23",
+      "fingerprint": false
+    },
+    {
+      "id": "citizenlab",
+      "url": "https://citizenlab.ca/",
+      "claim": "Playbook: 3. Operating Systems & Endpoint (Citizen Lab)",
+      "verified": "2026-12-23",
+      "fingerprint": false
+    },
+    {
+      "id": "iapp-article-us-state-privacy-legislatio",
+      "url": "https://iapp.org/resources/article/us-state-privacy-legislation-tracker/",
+      "claim": "Playbook: How people-search sites actually work (IAPP's state privacy law tracker)",
+      "verified": "2026-12-23",
+      "fingerprint": "5f7e0e11a0e3275a95652215b0c94dd383d31f2e0ae2e2a919af7169a9d54f89"
+    },
+    {
+      "id": "privacyrights-data-brokers",
+      "url": "https://privacyrights.org/data-brokers",
+      "claim": "Playbook: How people-search sites actually work (database of registered data brokers)",
+      "verified": "2026-12-23",
+      "fingerprint": "1e6bbbdcb154af84a7e084338f16ab7d01d570001a071e5194bdc4f9efabf8b1"
+    },
+    {
+      "id": "consumerfinance-ask-cfpb-what-is-a-credi",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-freeze-or-security-freeze-on-my-credit-report-en-1341/",
+      "claim": "Playbook: 11. Legal & Documentation (CFPB)",
+      "verified": "2026-12-23",
+      "fingerprint": "9f3fcb61e09e6bbd84655200a5ca64ec6aa70aea4cba7fe1e9c729cb016ebf98"
+    },
+    {
+      "id": "cisa-known-exploited-vulnerabilities-cat",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "claim": "Playbook: 12. Maintenance Cadence (Known Exploited Vulnerabilities catalog)",
+      "verified": "2026-12-23",
+      "fingerprint": false
+    },
+    {
+      "id": "bitwarden-help-is-bitwarden-audited",
+      "url": "https://bitwarden.com/help/is-bitwarden-audited/",
+      "claim": "Report: Part 1: Highly Recommended Stack, Top Pick Per Category (Bitwarden's audits)",
+      "verified": "2026-12-23",
+      "fingerprint": "347715e8ed5ec9b98628433b0208fd7c300a6d7b4726694f716011142dd0d62f"
+    },
+    {
+      "id": "proton-community-open-source",
+      "url": "https://proton.me/community/open-source",
+      "claim": "Report: Part 1: Highly Recommended Stack, Top Pick Per Category (Proton's)",
+      "verified": "2026-12-23",
+      "fingerprint": "96197cf607fcdd2ae009cf6890dee26ca1ff97252da5340b4881efc0f11381e1"
+    },
+    {
+      "id": "mullvad-tag-audits",
+      "url": "https://mullvad.net/en/blog/tag/audits",
+      "claim": "Report: Part 1: Highly Recommended Stack, Top Pick Per Category (Mullvad)",
+      "verified": "2026-12-23",
+      "fingerprint": false
+    },
+    {
+      "id": "securityplanner",
+      "url": "https://securityplanner.consumerreports.org/",
+      "claim": "Report: Part 4: Recommended Sources to Keep Building From (Security Planner)",
+      "verified": "2026-12-23",
+      "fingerprint": "bf78e1dd6131f3f2539088c8a2b4b5e264e7016639659eeeffc010dcfd948d66"
+    },
+    {
+      "id": "cisa-secure-our-world",
+      "url": "https://www.cisa.gov/secure-our-world",
+      "claim": "Report: Part 4: Recommended Sources to Keep Building From (Secure Our World)",
+      "verified": "2026-12-23",
+      "fingerprint": "bd16431873f970e1b99d5ea76c9b7be04dbdb2e98106daaaa41ddc3e44c26142"
     }
   ]
 }
