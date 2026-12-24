@@ -15,6 +15,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Playbook Domain 4: "When sites break" says what Lockdown Mode, Resist Fingerprinting,
+  Tor Browser's security levels and script blockers commonly break, and to fix one site
+  before lowering any global setting.
 - Runbook L: Stalkerware or Hidden Tracker, with safety planning before removal, and a
   hidden-trackers row in Domain 10. Domain 9 names voice cloning, paste-a-command pages
   (ClickFix), push bombing and link-based IP logging. Router row: turn off WPS, remote

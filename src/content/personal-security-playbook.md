@@ -129,6 +129,23 @@ _Sources: Privacy Guides, [Linux Overview](https://www.privacyguides.org/en/os/l
 
 **Note on DNS**: changing DNS provider alone is frequently oversold — your ISP can often still see traffic patterns via other means regardless. It's a real but secondary control, not a foundational one; don't let it eat budget that should go to Domain 1 or 2 first.
 
+### When sites break
+
+Hardened settings break some sites. Knowing what breaks, and fixing it for that one site, keeps you from turning protection off everywhere.
+
+**What commonly breaks:**
+
+- **Lockdown Mode (iPhone, iPad, Mac):** some web features are blocked, so sites may load slowly or not work, web fonts may not show and images may be replaced with a placeholder ([Apple](https://support.apple.com/en-us/105120)).
+- **Firefox's Resist Fingerprinting:** times show in the wrong time zone (it reports UTC), canvas images come back as noise (image editors, some CAPTCHAs), and some sites misbehave. Mozilla suggests most people use Fingerprinting Protection in Enhanced Tracking Protection instead ([Mozilla](https://support.mozilla.org/en-US/kb/resist-fingerprinting)).
+- **Tor Browser's Safer and Safest levels:** JavaScript is limited or off, and some fonts and media don't load ([Tor Project](https://tb-manual.torproject.org/security-settings/)).
+- **Strict content blocking and script blockers:** logins, embedded checkout and video players.
+
+**What to do, in this order:**
+
+1. Make a per-site exception: exclude that site from Lockdown Mode in Safari, turn uBlock Origin off for that site only, or change that site's permissions in Firefox.
+2. For the few sites that still need more, use a separate browser profile, and keep your main browser hardened.
+3. A site that refuses visitors because of their privacy settings (ad-blocker walls, blocking Tor) has made a choice. Use another source or the separate profile rather than weakening your main browser.
+
 ---
 
 ## 5. Communications
