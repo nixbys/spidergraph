@@ -454,44 +454,398 @@ footer a:hover {
 
 /* Threat-profile intake */
 .intake {
-  margin: 0 0 18px;
-  padding: 12px 16px;
+  margin: 0 0 24px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
 }
-.intake summary {
-  cursor: pointer;
+.intake[open] {
+  border-color: color-mix(in srgb, var(--teal) 30%, var(--border));
 }
-.intake fieldset {
-  margin: 12px 0;
-  border: 0;
-  padding: 0;
-}
-.intake legend {
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.intake label {
-  display: inline-flex;
-  gap: 6px;
+.intake > summary {
+  display: flex;
   align-items: center;
-  margin: 2px 14px 2px 0;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
 }
-.intake-pick {
+.intake > summary::-webkit-details-marker {
+  display: none;
+}
+.intake > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.intake-summary-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.intake-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.intake-summary-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.intake-summary-sub:empty,
+.intake[open] .intake-summary-sub {
+  display: none;
+}
+/* Component rules set display, which would otherwise beat the hidden attribute. */
+.intake [hidden] {
+  display: none !important;
+}
+/* Once there is a result, it explains itself; the intro is for the form. */
+.intake:has(#intakeResult:not([hidden])) .intake-lede {
+  display: none;
+}
+.intake-open-label {
+  flex-shrink: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--teal);
+  border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.intake-open-label::after {
+  content: 'Start →';
+}
+.intake:not([open]):has(.intake-summary-sub:not(:empty))
+  .intake-open-label::after {
+  content: 'Show';
+}
+.intake[open] .intake-open-label::after {
+  content: 'Hide';
+}
+.intake-body {
+  padding: 0 18px 18px;
+}
+.intake a {
+  color: var(--teal);
+}
+.intake a:hover {
+  color: var(--text);
+}
+.intake-lede {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 720px;
+}
+.intake-how {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.intake-how summary {
+  cursor: pointer;
+  color: var(--muted2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+}
+.intake-how ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.55;
+  max-width: 720px;
+}
+.intake-how li + li {
+  margin-top: 6px;
+}
+
+.intake-step {
+  margin: 0 0 18px;
+  padding: 0 0 18px;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  min-width: 0;
+}
+.intake-step legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.step-hint {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--muted2);
+  line-height: 1.5;
+}
+
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+.chip input,
+.seg input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.chip-text {
+  display: block;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  font-size: 13.5px;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.chip-text small,
+.seg small {
+  font-size: 11.5px;
+  color: var(--muted2);
+}
+.chip-text small {
+  display: block;
+  margin-top: 2px;
+}
+.chip:hover .chip-text {
+  border-color: #3a4656;
+}
+.chip input:checked + .chip-text {
+  border-color: var(--teal);
+  background: var(--teal-dim);
+}
+.chip input[type='checkbox']:checked + .chip-text::before {
+  content: '✓ ';
+  color: var(--teal);
+}
+.chip input:focus-visible + .chip-text,
+.seg input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.chip.is-disabled {
+  cursor: not-allowed;
+}
+.chip.is-disabled .chip-text {
+  opacity: 0.45;
+}
+
+.cost-list {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+}
+.cost-row {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px 0;
+}
+.cost-row + .cost-row {
+  border-top: 1px solid var(--border-soft);
+}
+.cost-asset {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.seg label {
+  position: relative;
+  cursor: pointer;
+}
+.seg span {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.seg input:checked + span {
+  background: var(--surface3);
+  color: var(--text);
+}
+.seg input[value='high']:checked + span {
+  color: var(--amber);
+}
+
+.intake-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.intake-submit .step-hint {
+  margin: 0;
+}
+.primary-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--teal);
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  appearance: none;
+}
+.primary-btn:hover {
+  filter: brightness(1.08);
+}
+.primary-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.intake-result {
+  outline: none;
+}
+.intake-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 12px;
+  font-size: 15px;
+}
+.tier-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.tier-badge[data-tier='1'] {
+  color: var(--amber);
+}
+.tier-badge[data-tier='2'] {
+  color: var(--blue);
+}
+.tier-badge[data-tier='3'] {
+  color: var(--teal);
+}
+.domain-chips {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.domain-chips li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.domain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--border));
+  background: var(--teal-dim);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.domain-chip:hover {
+  border-color: var(--teal);
+}
+.domain-chip:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.small-link {
+  font-size: 11.5px;
+  padding-left: 8px;
+}
+.intake-tier-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--muted);
 }
 .intake-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 10px;
+}
+.domain-title.is-priority {
+  color: var(--teal);
 }
 .priority-badge {
-  font-size: 0.75em;
+  font-size: 0.95em;
   padding: 1px 8px;
   margin-left: 8px;
   border-radius: 999px;
   border: 1px solid currentColor;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .intake > summary {
+    padding: 12px 14px;
+  }
+  .intake-body {
+    padding: 0 14px 14px;
+  }
+  .cost-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

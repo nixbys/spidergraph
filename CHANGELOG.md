@@ -98,6 +98,14 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Stack Builder threat profile: redesigned so it is clear what it does and what each
+  answer changes. Questions are numbered tap targets instead of plain checkboxes, and the
+  cost-of-failure choice appears only for the assets you pick (six greyed-out dropdowns
+  read as broken). The result shows the suggested tier, says when it set your target,
+  and links each priority domain to its rows and its Playbook section. "How the
+  suggestion works" explains the rules. The jump menu now follows the reordered list,
+  links on the panel are readable on the dark theme, and stored answers keep the same
+  format, so existing backups restore unchanged.
 - Platform and vendor neutrality: top picks name every option two or more sources list
   (Brave, Tuta, Mailbox Mail, KeePassXC, 1Password, Nitrokey), and Linux picks credit
   the sources that name them. Domain 3 gets a "Going further" table with the same three

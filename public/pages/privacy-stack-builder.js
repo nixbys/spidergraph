@@ -1218,15 +1218,21 @@ renderHistory();
 // Optional. Answers stay in this browser under spidergraph-intake-v1 (so the
 // home-page backup includes them) and never go into the URL. The intake only
 // suggests: it reorders the rows and offers a target tier, but never changes a
-// slot the reader already picked. Logic lives in public/shared/intake.js.
+// slot the reader already picked. Logic lives in public/shared/intake.js. The
+// stored shape ({ answers: { protect, cost, adversary, friction, budget },
+// taken, tierSet }) is part of the backup file, so keep it stable.
 (function intake() {
   const box = document.getElementById('intake');
   if (!box || typeof suggestFromIntake !== 'function') return;
   const istore = spidergraphStore('spidergraph-intake-v1');
   const form = document.getElementById('intakeForm');
   const result = document.getElementById('intakeResult');
+  const status = document.getElementById('intakeStatus');
+  const summaryLine = document.getElementById('intakeSummaryLine');
   const playbookUrl = new URL('../playbook/', location.href).href;
   const hadBuild = !!savedRaw; // a saved build means the target is the reader's choice
+  const Q = INTAKE_QUESTIONS;
+  const MAX_PICKS = 3;
 
   function esc(s) {
     return String(s).replace(
@@ -1234,71 +1240,118 @@ renderHistory();
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
     );
   }
+  // "Opportunistic (data brokers, bots, scammers)" -> ['Opportunistic', 'data brokers, bots, scammers']
+  function split(label) {
+    const m = /^(.*?) \((.*)\)$/.exec(label);
+    return m ? [m[1], m[2]] : [label, ''];
+  }
+  // Question text without the Playbook term in brackets.
+  const plain = (q) => q.replace(/ \(.*\)$/, '');
 
-  // Build the form from INTAKE_QUESTIONS, so Section 0's wording lives in one place.
-  const Q = INTAKE_QUESTIONS;
-  const radios = (key) =>
-    `<fieldset><legend>${esc(Q[key].q)}</legend>${Object.entries(Q[key].options)
-      .map(
-        ([v, l]) =>
-          `<label><input type="radio" name="${key}" value="${v}"> ${esc(l)}</label>`,
-      )
-      .join('')}</fieldset>`;
+  const chip = (type, name, value, label, hint) =>
+    `<label class="chip"><input type="${type}" name="${name}" value="${value}"><span class="chip-text">${esc(label)}${
+      hint ? `<small>${esc(hint)}</small>` : ''
+    }</span></label>`;
+
+  const step = (n, key, hint, body) => `
+    <fieldset class="intake-step">
+      <legend><span class="step-num">${n}</span>${esc(plain(Q[key].q))}</legend>
+      <p class="step-hint">${hint}</p>
+      ${body}
+    </fieldset>`;
+
+  const radioStep = (n, key, hint) =>
+    step(
+      n,
+      key,
+      hint,
+      `<div class="chips">${Object.entries(Q[key].options)
+        .map(([v, l]) => chip('radio', key, v, ...split(l)))
+        .join('')}</div>`,
+    );
+
+  const [lowLabel, lowHint] = split(Q.cost.options.low);
+  const [highLabel, highHint] = split(Q.cost.options.high);
   form.innerHTML = `
-    <fieldset><legend>${esc(Q.protect.q)}</legend>
-      <p class="small">For each pick, say ${esc(Q.cost.q.split(',')[0].toLowerCase())}.</p>
-      ${Object.entries(Q.protect.options)
-        .map(
-          ([v, l]) => `<div class="intake-pick">
-        <label><input type="checkbox" name="protect" value="${v}"> ${esc(l)}</label>
-        <select name="cost-${v}" aria-label="Cost of failure for ${esc(l)}" disabled>
-          ${Object.entries(Q.cost.options)
-            .map(([c, cl]) => `<option value="${c}">${esc(cl)}</option>`)
-            .join('')}
-        </select></div>`,
-        )
-        .join('')}
-    </fieldset>
-    ${radios('adversary')}${radios('friction')}${radios('budget')}
-    <button type="submit" class="tier-btn active">Suggest a starting point</button>
-    <span class="small">Skip any question you like.</span>`;
+    ${step(
+      1,
+      'protect',
+      `Pick up to ${MAX_PICKS}. <span id="pickCount">0 of ${MAX_PICKS} picked.</span>`,
+      `<div class="chips">${Object.entries(Q.protect.options)
+        .map(([v, l]) => chip('checkbox', 'protect', v, l))
+        .join('')}</div>
+      <div class="cost-list" id="costList" hidden>
+        <p class="step-hint">How bad would it be if each one failed?</p>
+        ${Object.entries(Q.protect.options)
+          .map(
+            ([v, l]) => `<div class="cost-row" data-asset="${v}" hidden>
+          <span class="cost-asset">${esc(l)}</span>
+          <div class="seg" role="radiogroup" aria-label="Cost of failure for ${esc(l)}">
+            <label><input type="radio" name="cost-${v}" value="low" checked><span>${esc(lowLabel)} <small>${esc(lowHint)}</small></span></label>
+            <label><input type="radio" name="cost-${v}" value="high"><span>${esc(highLabel)} <small>${esc(highHint)}</small></span></label>
+          </div>
+        </div>`,
+          )
+          .join('')}
+      </div>`,
+    )}
+    ${radioStep(2, 'adversary', 'Most people only face opportunistic threats. Pick the most serious one you expect.')}
+    ${radioStep(3, 'friction', 'A setup that is too much work gets abandoned, so be honest.')}
+    ${radioStep(4, 'budget', 'Sets the starting tier: Budget, Mid or No-Limit.')}
+    <div class="intake-submit">
+      <button type="submit" class="primary-btn">Show my starting point</button>
+      <span class="step-hint">Every question is optional: skip any you are unsure of.</span>
+    </div>`;
 
   const boxes = [...form.querySelectorAll('input[name="protect"]')];
+  const costList = document.getElementById('costList');
+  const pickCount = document.getElementById('pickCount');
   function syncPicks() {
     const n = boxes.filter((b) => b.checked).length;
     boxes.forEach((b) => {
-      b.disabled = !b.checked && n >= 3;
-      form.querySelector(`select[name="cost-${b.value}"]`).disabled =
+      b.disabled = !b.checked && n >= MAX_PICKS;
+      b.closest('.chip').classList.toggle('is-disabled', b.disabled);
+      form.querySelector(`.cost-row[data-asset="${b.value}"]`).hidden =
         !b.checked;
     });
+    costList.hidden = n === 0;
+    pickCount.textContent =
+      n >= MAX_PICKS
+        ? `${n} of ${MAX_PICKS} picked: untick one to choose another.`
+        : `${n} of ${MAX_PICKS} picked.`;
   }
   boxes.forEach((b) => b.addEventListener('change', syncPicks));
 
+  const checkedVal = (name) =>
+    (form.querySelector(`input[name="${name}"]:checked`) || {}).value;
   function readForm() {
-    const val = (k) =>
-      (form.querySelector(`input[name="${k}"]:checked`) || {}).value;
     const protect = boxes.filter((b) => b.checked).map((b) => b.value);
     const cost = {};
     protect.forEach((p) => {
-      cost[p] = form.querySelector(`select[name="cost-${p}"]`).value;
+      cost[p] = checkedVal(`cost-${p}`) || 'low';
     });
     return {
       protect,
       cost,
-      adversary: val('adversary'),
-      friction: val('friction'),
-      budget: val('budget'),
+      adversary: checkedVal('adversary'),
+      friction: checkedVal('friction'),
+      budget: checkedVal('budget'),
     };
   }
   function fillForm(a) {
     form.reset();
-    boxes.forEach((b) => {
-      b.checked = (a.protect || []).includes(b.value);
-      if (b.checked && a.cost && Object.hasOwn(Q.cost.options, a.cost[b.value]))
-        form.querySelector(`select[name="cost-${b.value}"]`).value =
-          a.cost[b.value];
-    });
     // Stored answers can come from a restored backup file: accept known keys only.
+    const picks = (a.protect || [])
+      .filter((p) => Object.hasOwn(Q.protect.options, p))
+      .slice(0, MAX_PICKS);
+    boxes.forEach((b) => {
+      b.checked = picks.includes(b.value);
+      const c = a.cost && a.cost[b.value];
+      if (b.checked && Object.hasOwn(Q.cost.options, c))
+        form.querySelector(
+          `input[name="cost-${b.value}"][value="${c}"]`,
+        ).checked = true;
+    });
     ['adversary', 'friction', 'budget'].forEach((k) => {
       if (!Object.hasOwn(Q[k].options, a[k])) return;
       form.querySelector(`input[name="${k}"][value="${a[k]}"]`).checked = true;
@@ -1307,28 +1360,23 @@ renderHistory();
   }
 
   // Move each priority domain's heading and rows to the top, keeping the rest in
-  // order. The radar keeps its fixed axis order so charts stay comparable.
+  // order, and rebuild the jump menu to match. The radar keeps its fixed axis
+  // order so charts stay comparable.
   const rowsBox = document.getElementById('rows');
   const originalOrder = [...rowsBox.children];
+  const groups = [];
+  originalOrder.forEach((el) => {
+    if (el.classList.contains('domain-title'))
+      groups.push({ el, name: el.textContent.trim(), els: [el] });
+    else if (groups.length) groups[groups.length - 1].els.push(el);
+  });
   function reorder(domains) {
-    const rows = rowsBox;
-    originalOrder.forEach((el) => rows.appendChild(el));
-    const groups = [];
-    let cur = null;
-    [...rows.children].forEach((el) => {
-      if (el.classList.contains('domain-title')) {
-        cur = {
-          name: el.textContent.replace(/Priority$/, '').trim(),
-          els: [el],
-        };
-        groups.push(cur);
-      } else if (cur) cur.els.push(el);
-    });
     groups.forEach((g) => {
-      const badge = g.els[0].querySelector('.priority-badge');
-      if (badge) badge.remove();
-      if (domains.includes(g.name))
-        g.els[0].insertAdjacentHTML(
+      const on = domains.includes(g.name);
+      g.el.textContent = g.name;
+      g.el.classList.toggle('is-priority', on);
+      if (on)
+        g.el.insertAdjacentHTML(
           'beforeend',
           ' <span class="priority-badge">Priority</span>',
         );
@@ -1337,7 +1385,16 @@ renderHistory();
       ...domains.map((d) => groups.find((g) => g.name === d)).filter(Boolean),
       ...groups.filter((g) => !domains.includes(g.name)),
     ];
-    ordered.forEach((g) => g.els.forEach((el) => rows.appendChild(el)));
+    ordered.forEach((g) => g.els.forEach((el) => rowsBox.appendChild(el)));
+    [...jumpSel.options].slice(1).forEach((o) => o.remove());
+    ordered.forEach((g) => {
+      const opt = document.createElement('option');
+      opt.value = '#' + g.el.id;
+      opt.textContent = domains.includes(g.name)
+        ? `${g.name} (priority)`
+        : g.name;
+      jumpSel.appendChild(opt);
+    });
   }
 
   function setTier(t) {
@@ -1351,66 +1408,125 @@ renderHistory();
     render();
   }
 
-  function show(saved) {
-    const { answers } = saved;
+  function scrollToDomain(name) {
+    const el = document.getElementById('domain-' + slugify(name));
+    if (!el) return;
+    el.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'start',
+    });
+  }
+
+  // tierNote: what happened to the target on this submit, if anything.
+  function show(saved, tierNote) {
+    const answers = saved.answers || {};
     const taken = /^\d{4}-\d{2}-\d{2}/.test(saved.taken || '')
       ? saved.taken
       : new Date().toISOString();
     const r = suggestFromIntake(answers);
-    const links = r.domains
+    const who = r.summary.split(',')[0];
+    const protect = (answers.protect || [])
+      .filter((p) => Object.hasOwn(Q.protect.options, p))
       .map(
-        (d) =>
-          `<a href="../playbook/#${INTAKE_DOMAINS[d].anchor}">${esc(d)}</a>`,
+        (p) =>
+          esc(Q.protect.options[p]) +
+          (answers.cost && answers.cost[p] === 'high' ? ' (high cost)' : ''),
+      );
+    document.getElementById('intakeWho').innerHTML =
+      `${esc(who)}${protect.length ? ` · protecting ${protect.join(', ')}` : ''}`;
+    const tierBadge = document.getElementById('intakeTier');
+    tierBadge.textContent = r.tierName;
+    tierBadge.dataset.tier = String(r.tier);
+
+    document.getElementById('intakeDomains').innerHTML = r.domains
+      .map(
+        (d, i) => `<li>
+        <button type="button" class="domain-chip" data-domain="${esc(d)}"><span class="step-num">${i + 1}</span>${esc(d)}</button>
+        <a class="small-link" href="../playbook/#${INTAKE_DOMAINS[d].anchor}">Playbook section ${INTAKE_DOMAINS[d].n}</a>
+      </li>`,
       )
-      .join(', ');
-    const who = r.summary.split(':')[0];
-    document.getElementById('intakeSummary').innerHTML =
-      `<b>${esc(who)}:</b> start with ${links}. Suggested target: <b>${r.tierName}</b>.`;
+      .join('');
+    document
+      .querySelectorAll('#intakeDomains .domain-chip')
+      .forEach((b) =>
+        b.addEventListener('click', () => scrollToDomain(b.dataset.domain)),
+      );
+
+    const setBtn = document.getElementById('intakeSetTier');
+    const tierMsg = document.getElementById('intakeTierMsg');
+    if (target === r.tier) {
+      setBtn.hidden = true;
+      tierMsg.textContent =
+        tierNote ||
+        `Your target tier is ${r.tierName}. Change it any time at the top of the page.`;
+    } else {
+      setBtn.hidden = false;
+      setBtn.textContent = `Use ${r.tierName} as my target`;
+      tierMsg.textContent = `Your target is ${TIERS[target]}; your answers suggest ${r.tierName}.`;
+      setBtn.onclick = () => {
+        setTier(r.tier);
+        show(saved, `Target set to ${r.tierName}.`);
+        status.textContent = `Target set to ${r.tierName}.`;
+      };
+    }
+
     const old = intakeIsOld(taken);
     document.getElementById('intakeTaken').innerHTML =
-      `Taken on ${esc(taken.slice(0, 10))}.` +
+      `Answered on ${esc(taken.slice(0, 10))}.` +
       (old
-        ? ' <b>Over 6 months ago:</b> worth retaking, as the Playbook suggests.'
+        ? ' <b>Over 6 months ago:</b> worth updating, as the Playbook suggests.'
         : '');
-    const setBtn = document.getElementById('intakeSetTier');
-    setBtn.hidden = target === r.tier;
-    setBtn.textContent = `Set target to ${r.tierName}`;
-    setBtn.onclick = () => {
-      setTier(r.tier);
-      setBtn.hidden = true;
-    };
     form.hidden = true;
     result.hidden = false;
+    summaryLine.textContent = `Your starting point: ${r.tierName} tier, start with ${r.domains.join(', ')}`;
     reorder(r.domains);
+  }
+
+  function showForm() {
+    result.hidden = true;
+    form.hidden = false;
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const answers = readForm();
     const saved = { answers, taken: new Date().toISOString() };
-    istore.save(saved);
-    // Preselect the tier only for a first visit; otherwise offer the button.
-    if (!hadBuild && !istore.load().data.tierSet) {
-      setTier(suggestFromIntake(answers).tier);
-      istore.save({ ...saved, tierSet: true });
+    const prev = istore.load();
+    const prevSet = !!(prev && prev.data && prev.data.tierSet);
+    // Preselect the tier only on a first visit; otherwise offer the button.
+    let note = '';
+    if (!hadBuild && !prevSet) {
+      const t = suggestFromIntake(answers).tier;
+      setTier(t);
+      note = `Target set to ${TIERS[t]}. Change it any time at the top of the page.`;
     }
-    show(saved);
+    if (note || prevSet) saved.tierSet = true;
+    istore.save(saved);
+    show(saved, note);
+    status.textContent =
+      'Starting point ready. The priority domains are now at the top of the list below.';
+    result.focus();
   });
 
   document.getElementById('intakeRetake').addEventListener('click', () => {
     const s = istore.load();
-    if (s && s.data) fillForm(s.data.answers);
-    result.hidden = true;
-    form.hidden = false;
+    if (s && s.data) fillForm(s.data.answers || {});
+    showForm();
     box.open = true;
+    form.querySelector('input').focus();
   });
 
   document.getElementById('intakeClear').addEventListener('click', () => {
     istore.clear();
     fillForm({});
-    result.hidden = true;
-    form.hidden = false;
+    showForm();
+    summaryLine.textContent = '';
     reorder([]);
+    status.textContent =
+      'Answers cleared. The list is back in its usual order.';
+    form.querySelector('input').focus();
   });
 
   document.getElementById('intakeDownload').addEventListener('click', () => {
@@ -1428,6 +1544,7 @@ renderHistory();
     URL.revokeObjectURL(url);
   });
 
+  syncPicks();
   const existing = istore.load();
   if (existing && existing.data && existing.data.answers) {
     fillForm(existing.data.answers);
