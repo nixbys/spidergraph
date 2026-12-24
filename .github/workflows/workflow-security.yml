@@ -1,6 +1,6 @@
 # Workflow security (CI that audits the CI)
 #
-# Purpose: the GitHub Actions workflows themselves are an attack surface — a
+# Purpose: the GitHub Actions workflows themselves are an attack surface: a
 # poorly written workflow can leak the repository token, run attacker-supplied
 # code from a pull request, or pull in a tampered third-party action. That risk
 # is not lessened by this being a static site: the deploy.yml pipeline that

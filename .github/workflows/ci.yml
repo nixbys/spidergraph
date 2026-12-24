@@ -2,7 +2,7 @@ name: CI
 
 # Runs on every PR against main, and on pushes to main as a sanity check between
 # deploys. This is deliberately a *check* workflow, separate from deploy.yml (which
-# publishes to Pages) — a red X here blocks a PR from looking mergeable without
+# publishes to Pages): a red X here blocks a PR from looking mergeable without
 # gating the actual deploy on anything beyond its own `npm run build`.
 on:
   pull_request:

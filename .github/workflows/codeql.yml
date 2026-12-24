@@ -1,7 +1,7 @@
 # CodeQL static analysis (SAST)
 #
 # Purpose: Spidergraph is 100% client-side JS/TS run in every visitor's browser (see
-# THREAT_MODEL.md) — a bug that lets one user's own input execute as script (DOM-based
+# THREAT_MODEL.md). A bug that lets one user's own input execute as script (DOM-based
 # XSS) or that causes localStorage data to leave the browser is a real vulnerability
 # here even without a server. CodeQL's javascript-typescript queries catch that class
 # of bug (unsanitized innerHTML/insertAdjacentHTML from user-controlled input, taint
