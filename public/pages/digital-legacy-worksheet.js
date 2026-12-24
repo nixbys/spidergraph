@@ -128,6 +128,12 @@ function renderScore() {
 }
 
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (
+    !confirm(
+      'Clear the whole worksheet? Export it first if you may need what you wrote.',
+    )
+  )
+    return;
   state = {
     contactName: '',
     contactMethod: '',

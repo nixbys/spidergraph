@@ -111,6 +111,12 @@ addrInput.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (
+    !confirm(
+      'Clear every address and check date? Export your progress first if you may need it.',
+    )
+  )
+    return;
   items = [];
   store.clear();
   renderList();

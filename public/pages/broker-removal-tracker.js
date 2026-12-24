@@ -223,6 +223,12 @@ function render() {
 }
 
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (
+    !confirm(
+      "Clear every site you've marked as requested? Export your progress first if you may need it.",
+    )
+  )
+    return;
   state = {};
   store.clear();
   document

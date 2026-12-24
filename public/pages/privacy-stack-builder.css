@@ -40,15 +40,20 @@ header {
   line-height: 1.5;
 }
 
+/* Label on top; tier buttons with the reset icon to their right. */
 .tier-select {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
   gap: 8px;
-  min-width: 280px;
+  min-width: 340px;
+}
+.tier-select .tier-label {
+  grid-column: 1 / -1;
 }
 .tier-label {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -100,6 +105,7 @@ header {
 .tier-btn {
   flex: 1;
   text-align: center;
+  white-space: nowrap;
   padding: 9px 10px;
   border-radius: 7px;
   cursor: pointer;
@@ -160,7 +166,7 @@ header {
 }
 .domain-title {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -174,8 +180,34 @@ header {
 
 .rows-toolbar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
   margin-bottom: 10px;
+}
+/* Key to the badges on each row and area heading. */
+.rows-key {
+  flex: 1 1 420px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.rows-key .status {
+  display: inline-flex;
+  min-height: 0;
+  padding: 1px 6px 1px calc(6px + 0.03em);
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+.rows-key .priority-badge {
+  margin: 0 4px 0 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
 }
 .section-jump {
   max-width: 220px;
@@ -190,7 +222,8 @@ header {
   padding: 16px 18px;
   margin-bottom: 10px;
   display: grid;
-  grid-template-columns: 44px 1fr 240px 96px;
+  /* The menu column gives way first when space is short, down to 180px. */
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 272px) 96px;
   gap: 16px;
   align-items: center;
   transition: border-color 0.15s ease;
@@ -198,24 +231,38 @@ header {
 .row:hover {
   border-color: #374252;
 }
+/* Mid widths (the sidebar still beside the list, or a tablet): the name and
+   notes take the full row, with the menu and badge on a line beneath, instead
+   of squeezing the text into a narrow column. */
+@media (min-width: 721px) and (max-width: 1140px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+  .row .row-main {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 720px) {
   .row {
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  .code-chip {
-    display: none;
-  }
 }
+/* The slot's code (IDN-01), beside its name: the reports and exports use it. */
 .code-chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  vertical-align: 2px;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   color: var(--muted2);
   background: var(--surface2);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 5px 0;
-  text-align: center;
+  border-radius: 5px;
+  white-space: nowrap;
 }
 .row-main .name {
   font-weight: 600;
@@ -234,9 +281,10 @@ header {
 }
 .verified-tag {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--teal);
   margin-left: 6px;
+  white-space: nowrap;
 }
 .legacy-note {
   display: block;
@@ -257,7 +305,9 @@ select {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 10px 12px;
+  /* Right padding clears the arrow drawn 12px from the edge. */
+  padding: 10px 32px 10px 12px;
+  text-overflow: ellipsis;
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 13.5px;
   cursor: pointer;
@@ -297,7 +347,14 @@ select:focus {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.03em;
-  padding: 7px 4px;
+  /* As tall as the select beside it, and the word centred: the extra left
+     padding balances the letter-spacing after the last letter. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 4px 4px 4px calc(4px + 0.03em);
   border-radius: 7px;
   text-align: center;
   white-space: nowrap;
@@ -487,7 +544,7 @@ footer a:hover {
 }
 .intake-kicker {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--teal);
@@ -550,6 +607,8 @@ footer a:hover {
 }
 .intake-how summary {
   cursor: pointer;
+  /* 24px tall at least, so it is easy to tap (WCAG 2.5.8). */
+  padding: 4px 0;
   color: var(--muted2);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11.5px;
@@ -849,4 +908,11 @@ footer a:hover {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* The reset icon matches the tier group's height. */
+.tier-select .icon-btn {
+  align-self: stretch;
+  height: auto;
+  width: 44px;
 }

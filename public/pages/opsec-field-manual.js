@@ -280,6 +280,12 @@ scrollBtn.addEventListener('click', () =>
 );
 
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (
+    !confirm(
+      'Uncheck every habit and start the audit over? Save a snapshot first if you want to compare later.',
+    )
+  )
+    return;
   Object.keys(state).forEach((k) => (state[k] = false));
   store.clear();
   document.querySelectorAll('input[type=checkbox]').forEach((cb) => {
@@ -397,7 +403,7 @@ function drawRadar(domainPct) {
     t.setAttribute('x', x);
     t.setAttribute('y', y);
     t.setAttribute('fill', '#5e6b7c');
-    t.setAttribute('font-size', '9.5');
+    t.setAttribute('font-size', '11');
     t.setAttribute('font-family', 'IBM Plex Mono, monospace');
     t.setAttribute('text-anchor', 'middle');
     t.setAttribute('dominant-baseline', 'middle');

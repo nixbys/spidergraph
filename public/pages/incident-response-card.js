@@ -104,6 +104,12 @@ document
   .addEventListener('click', () => window.print());
 
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (
+    !confirm(
+      'Clear every number on the card? Export it first if you may need them.',
+    )
+  )
+    return;
   state = {
     bankLine: '',
     cardLine: '',

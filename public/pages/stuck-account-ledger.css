@@ -118,7 +118,7 @@ header {
 }
 .list-head-title {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -293,7 +293,7 @@ footer {
 }
 .acct-tag {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--amber);
@@ -315,7 +315,7 @@ footer {
 }
 .acct-section {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -452,4 +452,9 @@ footer {
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--muted2);
+}
+
+/* The service name is the field people type most in, so it gets the most room. */
+#svcInput {
+  flex: 2 1 160px;
 }

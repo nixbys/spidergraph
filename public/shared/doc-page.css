@@ -224,7 +224,7 @@
 }
 #content .csf-tag {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted);
   text-decoration: none;
   border: 1px solid var(--border);
@@ -250,7 +250,7 @@
 }
 #content th {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -265,18 +265,58 @@
   color: var(--text);
   vertical-align: top;
 }
-/* Narrow screens: keep columns readable and let the table scroll sideways
-   instead of squeezing every cell into a one-word-wide column. */
-@media (max-width: 600px) {
-  #content td {
-    min-width: 11rem;
-  }
-  #content td:first-child {
-    min-width: 6.5rem;
-  }
-}
 #content tr:hover td {
   background: var(--surface2);
+}
+/* Phones: each row becomes a card, its first cell the title and every other
+   cell labelled with its column name (data-label, added at build time by
+   src/lib/table-labels.ts), instead of squeezed columns or sideways scrolling. */
+@media (max-width: 600px) {
+  #content table,
+  #content tbody,
+  #content tr,
+  #content td {
+    display: block;
+    width: auto;
+  }
+  #content table {
+    overflow: visible;
+  }
+  /* Each cell repeats its header as a visible label, so the header row
+     itself is redundant here. */
+  #content thead {
+    display: none;
+  }
+  #content tr {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  #content td {
+    border: 0;
+    padding: 0;
+  }
+  #content td + td {
+    margin-top: 10px;
+  }
+  #content td:first-child {
+    font-weight: 600;
+  }
+  #content td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted2);
+  }
+  #content tr:hover td {
+    background: none;
+  }
 }
 
 .loading {

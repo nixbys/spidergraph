@@ -15,6 +15,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Playbook section 11 covers keyless car theft (a car keys row, and what
+  ADAC's tests of more than 850 cars found), how to check that a Faraday bag
+  actually blocks signals, and why public USB charging is oversold. The
+  glossary adds "Relay attack".
 - Authoritative sources: CISA (phishing-resistant MFA, Known Exploited Vulnerabilities,
   Secure Our World), the Passkeys Directory, the CFPB on credit freezes, Privacy Rights
   Clearinghouse's broker database and the IAPP state-law tracker, Access Now's helpline
@@ -98,6 +102,17 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Stack Builder: each slot's code (IDN-01) sits beside its name, freeing the
+  left column, and a key above the list explains GAP, BELOW, OPTIMAL, ABOVE,
+  Priority and the codes. The OPSEC Field Manual gets the same kind of key for
+  its Critical tag.
+- Every tool's reset is now an icon button (↺) with its name shown on hover
+  and keyboard focus; on the Stack Builder it sits beside the tier buttons.
+- On phones, Playbook, report and runbook tables show each row as a card, with
+  every value labelled by its column, instead of narrow columns that scroll
+  sideways.
+- Text is never smaller than 11px (some labels and tags were 9 to 10.5px), and
+  pages without their own line height use 1.5 instead of the browser's 1.2.
 - Playbook sections are numbered from 1, so the count matches what people say
   aloud: Threat Modeling is section 1 and the twelve control domains run from 2
   to 13. Every "Domain N" mention, link, framework mapping and source note moved
@@ -180,6 +195,12 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Six tools cleared all their saved data the moment reset was pressed; they
+  now ask first, as the Stuck Account Ledger already did.
+- Stack Builder: menu text no longer runs under its arrow, the status badge is
+  as tall as the menu beside it with its word centred, a long choice shows in
+  full on hover, and "How the suggestion works" is tall enough to tap.
+- Placeholders that were cut off on phones are shorter.
 - Full-length visual pass on every page: four sentences lost the space before a
   bold word or code ("steps ofRunbook H") on the Stuck Account Ledger, Digital
   Legacy Worksheet and Broker Removal Tracker; on phones, Playbook and report

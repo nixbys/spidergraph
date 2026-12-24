@@ -743,9 +743,8 @@ DATA.forEach((d) => {
   const row = document.createElement('div');
   row.className = 'row';
   row.innerHTML = `
-  <div class="code-chip">${d.code}</div>
   <div class="row-main">
-    <div class="name">${d.name}</div>
+    <div class="name">${d.name} <span class="code-chip">${d.code}</span></div>
     <div class="note" id="note-${d.code}"></div>
   </div>
   <select id="sel-${d.code}" aria-label="${d.name}: what you use now"></select>
@@ -844,6 +843,12 @@ document.querySelectorAll('#tierBtns .tier-btn').forEach((btn) => {
 });
 
 document.getElementById('resetBtn').addEventListener('click', () => {
+  if (
+    !confirm(
+      'Reset every slot and the target tier? Save a snapshot first if you want to compare later.',
+    )
+  )
+    return;
   target = 2;
   DATA.forEach((d) => {
     state[d.code] = currentOptions(d)[0].id;
@@ -883,6 +888,9 @@ function render() {
     if (statusKey === 'gap') gap++;
     statusEl.textContent = statusKey.toUpperCase();
     statusEl.className = `status ${statusKey}`;
+    // Long option labels end in "…" at desktop width: hovering shows them whole.
+    const sel = document.getElementById(`sel-${d.code}`);
+    sel.title = sel.options[sel.selectedIndex]?.text || '';
     if (statusKey === 'gap') {
       gapItems.push({
         name: d.name,
@@ -1020,7 +1028,7 @@ function drawRadar() {
     t.setAttribute('x', x);
     t.setAttribute('y', y);
     t.setAttribute('fill', '#5e6b7c');
-    t.setAttribute('font-size', '8.5');
+    t.setAttribute('font-size', '11');
     t.setAttribute('font-family', 'IBM Plex Mono, monospace');
     t.setAttribute('text-anchor', 'middle');
     t.setAttribute('dominant-baseline', 'middle');

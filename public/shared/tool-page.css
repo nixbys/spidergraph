@@ -40,6 +40,61 @@ h1 span {
   border-color: #374252;
 }
 
+/* Icon-only button (each page's reset). Its name is in aria-label, and
+   data-tip shows the same words on hover and keyboard focus, so the meaning
+   is never hidden. The click still asks before clearing anything. */
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: #374252;
+}
+.icon-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+.icon-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  padding: 4px 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.icon-btn[data-tip]:hover::after,
+.icon-btn[data-tip]:focus-visible::after {
+  opacity: 1;
+}
+
 /* Single column (each page's own .layout rule drops to 1fr at this width). Moving the whole
    sidebar above the tool pushed the checklist/form below four or five cards on a phone.
    Instead, display:contents lets the sidebar's cards sit in the .layout grid directly: the
@@ -71,7 +126,7 @@ h1 span {
 
 .card-title {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -134,7 +189,7 @@ h1 span {
 .history-item .h-date {
   font-family: 'IBM Plex Mono', monospace;
   color: var(--muted2);
-  font-size: 10.5px;
+  font-size: 11px;
   margin-bottom: 3px;
 }
 
@@ -146,7 +201,7 @@ h1 span {
 .history-restore-btn {
   flex-shrink: 0;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted2);
   background: var(--surface);
   border: 1px solid var(--border);

@@ -82,8 +82,22 @@ header {
 
 .domains-toolbar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
   margin-bottom: 10px;
+}
+/* Key to the badges in the checklist. */
+.domains-key {
+  flex: 1 1 420px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.domains-key .item-crit {
+  margin: 0 4px 0 0;
 }
 .section-jump {
   background: var(--surface2);
@@ -119,7 +133,7 @@ header {
 }
 .domain-code {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted2);
   background: var(--surface2);
   border: 1px solid var(--border);
@@ -194,7 +208,7 @@ header {
 }
 .item-crit {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--red);
