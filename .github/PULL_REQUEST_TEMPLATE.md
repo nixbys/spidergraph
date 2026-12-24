@@ -4,7 +4,7 @@
 
 ## Type of change
 
-- [ ] Content fix (stale price/link/recommendation — see below)
+- [ ] Content fix (stale price/link/recommendation; see below)
 - [ ] Bug fix
 - [ ] New feature / tool enhancement
 - [ ] Docs only
