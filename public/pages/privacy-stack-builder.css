@@ -451,3 +451,47 @@ footer a {
 footer a:hover {
   border-bottom-color: var(--teal);
 }
+
+/* Threat-profile intake */
+.intake {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.intake summary {
+  cursor: pointer;
+}
+.intake fieldset {
+  margin: 12px 0;
+  border: 0;
+  padding: 0;
+}
+.intake legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.intake label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin: 2px 14px 2px 0;
+}
+.intake-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.intake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.priority-badge {
+  font-size: 0.75em;
+  padding: 1px 8px;
+  margin-left: 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}

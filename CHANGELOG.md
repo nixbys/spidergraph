@@ -15,6 +15,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Threat-profile intake in the Stack Builder: five optional questions from Playbook
+  Section 0 suggest a target tier and the domains to start with (listed first and marked
+  Priority), with a one-line summary, a Markdown copy to keep, a 6-month retake reminder
+  and Clear answers. Answers stay in the browser and are included in backups; existing
+  choices are never changed. The home page's start section opens with it.
 - Citation checks: `src/content/sources.json` lists every cited URL, what it supports
   and when it was last verified. A monthly workflow checks link health (lychee) and
   flags pages whose text changed, in one issue per run; CI warns when a citation hasn't

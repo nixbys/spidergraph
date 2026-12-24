@@ -201,4 +201,23 @@
         setBackupStatus(err.message || "Couldn't restore that file.", false);
       });
   });
+
+  // Threat-profile intake: once taken, the start step shows its summary instead.
+  const intakeStep = document.getElementById('intakeStep');
+  const intakeSaved = spidergraphStore('spidergraph-intake-v1').load();
+  if (
+    intakeStep &&
+    intakeSaved &&
+    intakeSaved.data &&
+    intakeSaved.data.answers
+  ) {
+    const r = suggestFromIntake(intakeSaved.data.answers);
+    intakeStep.textContent = '';
+    const b = document.createElement('b');
+    b.textContent = 'Your starting point: ';
+    const a = document.createElement('a');
+    a.href = base + 'privacy-stack-builder/#intake';
+    a.textContent = 'Review or retake →';
+    intakeStep.append(b, r.summary + '. ', a);
+  }
 })();
