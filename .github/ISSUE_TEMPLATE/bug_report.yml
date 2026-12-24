@@ -1,12 +1,12 @@
 name: Bug report
-description: Something on the site is broken — a tool, the export/print flow, layout, etc.
+description: 'Something on the site is broken: a tool, the export/print flow, layout, etc.'
 labels: ['bug']
 body:
   - type: markdown
     attributes:
       value: |
         For a stale price/recommendation or a dead opt-out link, use the "Content
-        accuracy" template instead — it's a different (much more common) kind of
+        accuracy" template instead; it's a different (much more common) kind of
         report and the fix path is different.
         For anything security-sensitive, use [SECURITY.md](../../SECURITY.md)'s
         private reporting flow instead of a public issue.
@@ -33,4 +33,4 @@ body:
     id: browser
     attributes:
       label: Browser / OS
-      description: e.g. "Firefox 152, Fedora" — most of this site's bugs so far have been layout issues at specific viewport widths, so this matters.
+      description: e.g. "Firefox 152, Fedora". Most of this site's bugs so far have been layout issues at specific viewport widths, so this matters.

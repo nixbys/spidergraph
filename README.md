@@ -16,17 +16,17 @@ across every security domain as one shape.
 ## How it differs from the guides it draws on
 
 Privacy Guides, The New Oil, Techlore, EFF's Surveillance Self-Defense and
-IntelTechniques say which tools are good and why. Spidergraph cites them and adds what a
-reading list can't:
+IntelTechniques say which tools are good and why, and some now score habits too:
+Techlore's [SPA Quiz](https://quiz.techlore.tech/) checks them against a threat profile.
+Spidergraph cites these sources and adds what they don't cover:
 
-- **One program:** their advice combined into twelve domains, each with Budget, Mid and
-  No-Limit options and rough yearly costs.
-- **An audit, not a checklist:** the Stack Builder and OPSEC Field Manual score what you
-  actually use and do, and the radar chart shows every gap at once.
 - **Response, not only prevention:** ten incident runbooks, a printable fraud-line card
   and a ledger for accounts that won't delete.
-- **Progress that persists:** trackers for broker opt-outs, breach checks and digital
-  legacy, kept in your browser with no account.
+- **Progress over time:** trackers and snapshot history for broker opt-outs, breach
+  checks, digital legacy and your scores, kept in your browser with no account, plus a
+  site-wide backup file.
+- **Cost planning:** twelve domains, each with Budget, Mid and No-Limit options and rough
+  yearly costs.
 - **A professional frame:** every domain and runbook is tagged with NIST CSF 2.0.
 
 For in-depth tool reviews, go to the sources; the Recommendations Report links them all.
