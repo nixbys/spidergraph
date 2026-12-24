@@ -206,6 +206,26 @@ A router feature for joining Wi-Fi with a button or PIN instead of the password.
 
 A router setting that lets you change its settings over the internet. Turned off, anyone who wants to change them has to be on your network first.
 
+### Model training (opt-out)
+
+A setting in an AI service that stops your chats from being used to improve its models. It doesn't stop the company seeing or storing what you type.
+
+### Zero data retention (ZDR)
+
+A business setting where an AI provider promises not to store prompts. It's a policy promise, not a technical guarantee.
+
+### Local model
+
+An AI model that runs on your own computer or phone, so prompts never leave the device.
+
+### Trusted execution environment (TEE)
+
+Sealed hardware that runs code so even the server's owner isn't supposed to see the data inside. It publishes a signed proof (_attestation_) of which code it runs, which only means something if someone checks it.
+
+### Prompt injection
+
+Hidden instructions in a web page, email or file that an AI assistant reads and follows as if you'd typed them, for example to send your data somewhere.
+
 ### Sandbox
 
 A walled-off space an app runs in, so it can't reach the rest of the device. Phones sandbox every app; stronger sandboxing limits what a malicious app can do.

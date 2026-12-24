@@ -178,6 +178,24 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 
 **Test a restore every quarter, at every tier** (Domain 12). A backup that has never been restored is a hope, not a backup.
 
+### AI chat assistants
+
+**In plain terms:** anything you type into an online AI chat service can be read and stored by the company running it. Privacy settings change what happens afterwards (training, how long chats are kept), not whether the company sees it.
+
+**Start here:** in every AI service you use, turn off "use my chats to improve the model" (model training) and any memory feature you don't need.
+
+|                       | **Budget**                                                           | **Mid**                                                                                                    | **No-Limit**                                                                |
+| --------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| AI chat               | Training and memory off; no names, account numbers or health details | Same + a lower-exposure service such as Duck.ai for anything personal (the provider still sees the prompt) | Same + a local model (Ollama, Llamafile, Kobold.cpp) for anything sensitive |
+| Your data in training | Opt out of AI training on the social platforms you use               | Same + delete old posts you no longer need (Domain 8)                                                      | Same                                                                        |
+
+- **Cloud services see your prompts.** Opt-outs and retention settings are policy, not technical protection; even "zero data retention" settings have fallen short in testing ([Techlore](https://techlore.tech/researchers-tested-the-best-ai-privacy-setting-it-failed/)). Privacy Guides advises against sharing sensitive information with cloud AI and recommends only local tools ([Privacy Guides: AI Chat](https://www.privacyguides.org/en/ai-chat/)).
+- **Lower-exposure services differ.** Duck.ai strips your IP address and identity before passing prompts on; Proton Lumo encrypts saved history, but Proton still sees each prompt while answering ([Techlore's AI privacy guide](https://techlore.tech/the-ultimate-ai-privacy-guide-how-to-use-ai-without-giving-up-your-data/)). Services that run prompts inside sealed hardware (trusted execution environments) are promising, but Privacy Guides doesn't recommend any cloud option yet.
+- **Local models keep data on the device.** Get models from trusted sources and check their checksums, as Privacy Guides advises. Techlore also lists Jan, PocketPal and LM Studio (the last isn't open source).
+- **Agents and assistants with file, email or screen access** see everything they're given. The risky mix is an agent that reads private data, also reads untrusted content (web pages, email, shared files) and can act or send data out: a hidden instruction in a web page can then leak your data (_prompt injection_). Connect only tools you trust, give the narrowest access, and require approval for actions.
+- **Prompt habits:** share only what the task needs, swap real names for placeholders, and strip metadata from files before uploading.
+- **Chats aren't privileged.** Unlike talking to a lawyer or doctor, AI chats can be requested in court; a US federal judge ruled in 2026 that a person's chats weren't covered by attorney-client privilege ([Techlore](https://techlore.tech/the-ultimate-ai-privacy-guide-how-to-use-ai-without-giving-up-your-data/)).
+
 ---
 
 ## 7. Financial & Transactional

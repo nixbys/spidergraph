@@ -15,6 +15,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Playbook Domain 6: AI chat assistants, with tiers (training and memory off, lower-
+  exposure services, local models), agents and prompt injection, prompt habits, and why
+  chats aren't privileged. The Report and Stack Builder point to Techlore's SPA Checkup
+  for judging unlisted tools, with caveats. Glossary entries for the new terms.
 - Playbook Domain 4: "When sites break" says what Lockdown Mode, Resist Fingerprinting,
   Tor Browser's security levels and script blockers commonly break, and to fix one site
   before lowering any global setting.
