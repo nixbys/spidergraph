@@ -1,6 +1,6 @@
 # Incident Response Runbooks
 
-What to do when something has already gone wrong: eleven runbooks, A to K, one per common incident. Adapted from the Preparation → Detection → Containment → Eradication → Recovery → Lessons-Learned structure used in professional security operations.
+What to do when something has already gone wrong: twelve runbooks, A to L, one per common incident. Adapted from the Preparation → Detection → Containment → Eradication → Recovery → Lessons-Learned structure used in professional security operations.
 
 Every runbook uses the same steps: **Detect** (how you'd notice), **Contain** (stop it getting worse, right away), **Eradicate** (shut the attacker out), **Recover** (get back to normal) and **Lessons learned** (close the gap so it doesn't happen again). If something is happening now, pick your runbook from the menu above and start at step 2.
 
@@ -46,11 +46,11 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 2. **Contain**: Disconnect from the network immediately (kills most exfiltration and C2 communication: malware sending your data out or taking orders from the attacker).
 3. **Eradicate**: Boot from a clean external OS/rescue media (a separate system on a USB drive) to scan, or in the worst case, wipe and reinstall from a known-clean backup (one made before the infection). Don't trust the infected OS to clean itself.
 4. **Recover**: Restore data from backup, change every password that was ever entered on that device, treated as potentially compromised. Then sign out of all sessions on every account used on that device, and revoke app passwords, API tokens and SSH keys stored there. Malware that steals browser data takes logged-in session cookies, which keep working after a password change and get past 2FA ([CISA: Web Session Cookie, T1506](https://www.cisa.gov/eviction-strategies-tool/info-attack/T1506)). If files were encrypted or a ransom note appeared, go to Runbook K.
-5. **Lessons learned**: How did it get in? Tighten that specific vector (email attachment discipline, browser extension audit, download source hygiene).
+5. **Lessons learned**: How did it get in? Common causes: an email attachment, a browser extension, a pasted command from a fake CAPTCHA page, or an unofficial installer (a cracked app, or one from an ad or file-sharing site). Tighten that specific vector, and install only from the developer or the platform's store.
 
 ### Runbook F: Social Engineering Attempt (impersonation call, pretexting, vishing)
 
-1. **Detect**: A call/message creating urgency around money, credentials, or access, especially claiming to be someone you know or a trusted institution.
+1. **Detect**: A call/message creating urgency around money, credentials, or access, especially claiming to be someone you know or a trusted institution. A voice that sounds exactly like a family member can be cloned from a few seconds of audio.
 2. **Contain**: Do not act during the call. Hang up. Do not use any callback number they provided.
 3. **Verify**: Call back using a number you already had on file, or the family passphrase system from [Domain 9](../playbook/#9-social-engineering-human-layer-defense).
 4. **Recover**: If any information was given before you caught it, treat it like Runbook A/D depending on what was disclosed.
@@ -100,3 +100,11 @@ _Steps 2–4 use US services; outside the US, see the note after the steps._
 3. **Eradicate**: Check [No More Ransom](https://www.nomoreransom.org) for a free decryptor for that strain. Report it (US: [IC3](https://www.ic3.gov); outside the US, your national police or cybercrime reporting service). Then wipe and reinstall. A system restore point isn't enough on its own, because your files and settings stay as they are.
 4. **Recover**: Restore files (not programs or scripts) from a backup made before the infection, and restore overwritten cloud files from version history. Most ransomware now copies files before encrypting them, so treat it as a data leak too: Runbook A for accounts that were signed in on the device (including the session steps in Runbook E), Runbook D if personal information is published.
 5. **Lessons learned**: How did it get in? Close that gap, and keep one backup disconnected except while a backup runs ([Domain 6](../playbook/#6-data-storage-backup)).
+
+### Runbook L: Stalkerware or Hidden Tracker (someone seems to know where you are or what you said)
+
+1. **Detect**: Someone knows where you've been or what you've said in private; an "unknown tracker travelling with you" alert; unfamiliar apps, or apps with device admin or accessibility permissions; location sharing, Find My or a family account you didn't set up.
+2. **Contain: plan for safety first.** If the person may be a partner or ex, removing the tracker or app can tip them off and make things worse. EFF puts a safety plan before anything else ([EFF SSD: Detect Bluetooth Trackers](https://ssd.eff.org/module/how-to-detect-bluetooth-trackers)). The [Coalition Against Stalkerware](https://stopstalkerware.org/) lists support services that can help you plan.
+3. **Eradicate**: Check the built-in unknown-tracker alerts on iOS and Android (or [AirGuard](https://github.com/seemoo-lab/AirGuard) on older Android). Review location sharing and linked devices on your Apple, Google and carrier accounts. Change passwords from a device the other person never had access to (Runbook A). For phone spyware, follow [EFF's guidance](https://ssd.eff.org/module/mobile-phones-malware).
+4. **Recover**: Document what you found (screenshots, dates, where the device was) before removing anything, as in Runbook D, in case it's needed for a report or a protective order.
+5. **Lessons learned**: Shared accounts, shared devices and old passcodes are the usual way in. Change passcodes the other person knew, and leave family-sharing groups you no longer want.
