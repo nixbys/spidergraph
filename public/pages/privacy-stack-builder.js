@@ -748,7 +748,7 @@ DATA.forEach((d) => {
     <div class="name">${d.name}</div>
     <div class="note" id="note-${d.code}"></div>
   </div>
-  <select id="sel-${d.code}"></select>
+  <select id="sel-${d.code}" aria-label="${d.name}: what you use now"></select>
   <div class="status" id="status-${d.code}"></div>
 `;
   rowsEl.appendChild(row);

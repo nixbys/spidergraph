@@ -148,7 +148,9 @@ const isTool = TOOLS.some((t) => t.id === current);
     >
       Playbook
     </a>
-    <span class="sep">/</span>
+    <span class="sep" aria-hidden="true">
+      /
+    </span>
     <details class="nav-tools">
       <summary class={isTool ? 'current' : ''}>Tools</summary>
       <div class="nav-tools-panel">
@@ -182,7 +184,9 @@ const isTool = TOOLS.some((t) => t.id === current);
         ))}
       </div>
     </details>
-    <span class="sep">/</span>
+    <span class="sep" aria-hidden="true">
+      /
+    </span>
     <a href={`${base}report/`} class={current === 'report' ? 'current' : ''}>
       <span class="nav-long">Recommendations </span>Report
     </a>

@@ -168,6 +168,14 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Design consistency pass, from a browser audit of every page at desktop and phone
+  widths: checkboxes, radios, scrollbars, date pickers and dropdown menus follow the dark
+  theme instead of rendering light; links in running text on tool pages use the teal
+  accent (two still had the browser's default blue); the Stack Builder's slot dropdowns
+  have names for screen readers; the active Mid tier label and the home page's flow
+  arrows meet contrast minimums; nav separators are hidden from screen readers; the
+  Playbook and Report subtitles are no longer headings that skip a level; and each
+  broker's opt-out link has a larger tap target.
 - Fonts are self-hosted instead of loaded from Google Fonts, which showed every visitor's
   IP address and page to Google. The CSP now allows fonts and styles from the site only.
 - Old `playbook/#runbook-…` links didn't redirect to the Runbooks page: the redirect was an
