@@ -99,10 +99,12 @@ export default [
     // test/**/*.js runs under Node (via Vitest), not a browser — real ES modules
     // (import/export, the flat-config default sourceType already handles that), but
     // needing Node's globals rather than browserGlobals above.
-    files: ['test/**/*.js'],
+    files: ['test/**/*.js', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: {
         process: 'readonly',
+        fetch: 'readonly',
+        AbortSignal: 'readonly',
         URL: 'readonly',
         console: 'readonly',
         globalThis: 'readonly',

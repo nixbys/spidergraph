@@ -50,6 +50,24 @@ when a link breaks mid-incident, write it.
 For example, Domain 3 says what each tier aims for and links Privacy Guides' per-platform
 guides for the settings.
 
+## Citations and sources.json
+
+Every URL cited in `src/content/*.md` has an entry in `src/content/sources.json` (a test
+checks this):
+
+- `claim`: where it's cited and what it supports.
+- `verified`: the date a person last checked that the page still says what the site
+  claims. CI warns when it's over 120 days old.
+- `changed` (optional): when the source itself last changed, if you know. If that's over
+  a year ago, confirm the source is still maintained or replace it.
+- `fingerprint`: set by the script. Use `false` for a page whose text changes on every
+  load; it then gets a link check only.
+
+To add a citation, add the entry, then run `node scripts/check-sources.mjs --update` to
+store its fingerprint. The monthly "Source check" workflow runs lychee and the
+fingerprint check, and opens one issue listing what changed. After reviewing it, update
+the site if the advice changed, renew `verified`, and run `--update` again.
+
 ## Stack
 
 Astro with static output, no SSR adapter. Astro is there to share the layout and nav
