@@ -13,15 +13,15 @@ What to do to protect your accounts, devices, money and personal information, on
 ## How this document is organized
 
 1. **Threat Modeling & Governance**: the meta-layer that decides how hard you should be working at all of this
-2. **Twelve control domains**, each with Budget / Mid / No-Limit tiers (the "spidergraph": coverage across every axis, not depth on one)
+2. **Twelve control domains** (sections 2 to 13), each with Budget / Mid / No-Limit tiers (the "spidergraph": coverage across every axis, not depth on one)
 3. **Incident Response Runbooks**: what a security team actually does when something goes wrong, adapted to personal scale (on [their own page](../runbooks/))
 4. **Maintenance Cadence**: the audit calendar that keeps this from decaying into a one-time project
 
-A real security program isn't "buy the most expensive thing in every category." It's balanced coverage across domains, sized to an honest threat model. Skipping Phase 0 and jumping straight to hardware keys and a $130/month VPN is a classic mistake: professionals call it security theater when spend doesn't map to actual risk.
+A real security program isn't "buy the most expensive thing in every category." It's balanced coverage across domains, sized to an honest threat model. Skipping the threat model and jumping straight to hardware keys and a $130/month VPN is a classic mistake: professionals call it security theater when spend doesn't map to actual risk.
 
 ---
 
-## 0. Threat Modeling & Governance
+## 1. Threat Modeling & Governance
 
 **In plain terms:** before buying anything, decide what you're protecting and from whom. That list is your _threat model_. Most people face scammers, data brokers and automated attacks, not someone targeting them personally, and that changes what's worth doing.
 
@@ -40,11 +40,13 @@ Before any tier selection, answer these: write the answers down, revisit every 6
 
 ---
 
-## 1. Identity & Account Foundation
+## 2. Identity & Account Foundation
 
 **In plain terms:** your email account and passwords are the keys to everything else. A _password manager_ is an app that creates and remembers a different strong password for every account. An _email alias_ is a forwarding address you give out instead of your real one.
 
 **Start here:** install a free password manager such as Bitwarden, and give your email account a new, unique password first.
+
+**Tools for this area:** [Stack Builder: identity slots](../privacy-stack-builder/#domain-identity-accounts) · [Breach Check Tracker](../breach-check-tracker/) · [Stuck Account Ledger](../stuck-account-ledger/)
 
 The root layer. Everything downstream depends on this being solid first.
 
@@ -59,11 +61,13 @@ The root layer. Everything downstream depends on this being solid first.
 
 ---
 
-## 2. Authentication & Hardware Security
+## 3. Authentication & Hardware Security
 
 **In plain terms:** a password alone isn't enough. _Two-factor authentication (2FA)_ adds a second step when you log in: a six-digit code from an app (_TOTP_) or a small _hardware security key_ you plug in or tap (such as a YubiKey; _FIDO2_ is the standard it uses). Either one stops someone who only has your password, and a key also stops fake login pages.
 
 **Start here:** turn on 2FA with a free code app for your email and your password manager, and write the recovery codes on paper.
+
+**Tools for this area:** [Stack Builder: 2FA slot](../privacy-stack-builder/#domain-authentication)
 
 |              | **Budget**                                                                                                  | **Mid**                                                                                                                              | **No-Limit**                                                                                                                                                                             |
 | ------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -86,11 +90,13 @@ The root layer. Everything downstream depends on this being solid first.
 
 ---
 
-## 3. Operating Systems & Endpoint
+## 4. Operating Systems & Endpoint
 
 **In plain terms:** _endpoint_ just means your devices, your computer and phone. The biggest wins are free: install updates promptly and turn on the protections already built in. Switching to a different operating system is an advanced step, not a requirement.
 
 **Start here:** turn on automatic updates on every device, and delete apps you no longer use. Install software only from the developer or your platform's app store: cracked or "free" copies of paid software, and installers from ads or file-sharing sites, are a common way malware gets in ([FTC](https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it)).
+
+**Tools for this area:** [Stack Builder: OS slots](../privacy-stack-builder/#domain-endpoint)
 
 OS hardening rows are split by platform below: pick the row(s) matching what you actually run, desktop and mobile independently.
 
@@ -124,11 +130,13 @@ The baselines are written for organizations, so expect more settings than a home
 
 ---
 
-## 4. Network & Infrastructure
+## 5. Network & Infrastructure
 
 **In plain terms:** this is about how your internet traffic travels. A _VPN_ hides the sites you visit from your internet provider and hides your location (your _IP address_) from those sites, but it doesn't make you anonymous or stop tracking on its own. _DNS_ is the internet's phone book, and changing it is a small gain. Your browser and its ad blocker matter more than either.
 
 **Start here:** use Firefox with the uBlock Origin extension, or Brave.
+
+**Tools for this area:** [Stack Builder: network slots](../privacy-stack-builder/#domain-network)
 
 |         | **Budget**                                                                                                                                                                                                                                                                                          | **Mid**                                                | **No-Limit**                                                                                       |
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
@@ -139,7 +147,7 @@ The baselines are written for organizations, so expect more settings than a home
 
 **Comparing VPNs:** Techlore's [VPN Finder](https://vpn.techlore.tech/) compares providers on an open dataset and can hide providers that run affiliate programs. Use it to check a provider beyond the ones named here.
 
-**Note on DNS**: changing DNS provider alone is frequently oversold: your ISP can often still see traffic patterns via other means regardless. It's a real but secondary control, not a foundational one; don't let it eat budget that should go to Domain 1 or 2 first.
+**Note on DNS**: changing DNS provider alone is frequently oversold: your ISP can often still see traffic patterns via other means regardless. It's a real but secondary control, not a foundational one; don't let it eat budget that should go to Domain 2 or 3 first.
 
 ### When sites break
 
@@ -160,11 +168,13 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 
 ---
 
-## 5. Communications
+## 6. Communications
 
 **In plain terms:** use messaging apps with _end-to-end encryption_, meaning only you and the people you're talking to can read the messages, not the company running the app.
 
 **Start here:** install Signal and move your closest contacts to it.
+
+**Tools for this area:** [Stack Builder: messaging slots](../privacy-stack-builder/#domain-communications)
 
 |                                | **Budget**    | **Mid**                                                                                                                       | **No-Limit**                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -174,11 +184,13 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 
 ---
 
-## 6. Data Storage & Backup
+## 7. Data Storage & Backup
 
 **In plain terms:** keep copies of what you can't afford to lose, and keep private files where the storage company can't read them. The _3-2-1 rule_ means three copies, on two kinds of storage, with one kept somewhere else. _Client-side encryption_ means files are locked on your own device before they're uploaded.
 
 **Start here:** copy your photos and important documents to an external drive, and keep one copy in the cloud.
+
+**Tools for this area:** [Stack Builder: storage and backup slots](../privacy-stack-builder/#domain-data)
 
 |                        | **Budget**                                                                       | **Mid**                                                                                                                                                                                                                                                                                                   | **No-Limit**                                                                                                  |
 | ---------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -188,7 +200,7 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 
 **Keep one copy disconnected.** A drive that stays plugged in, or a sync folder, gets encrypted along with everything else; ransomware also looks for backups to delete ([CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)). Syncthing's own FAQ says it isn't a backup tool, because changes and deletions reach every device ([Syncthing FAQ](https://docs.syncthing.net/users/faq.html)).
 
-**Test a restore every quarter, at every tier** (Domain 12). A backup that has never been restored is a hope, not a backup.
+**Test a restore every quarter, at every tier** (Domain 13). A backup that has never been restored is a hope, not a backup.
 
 ### AI chat assistants
 
@@ -199,7 +211,7 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 |                       | **Budget**                                                           | **Mid**                                                                                                    | **No-Limit**                                                                |
 | --------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | AI chat               | Training and memory off; no names, account numbers or health details | Same + a lower-exposure service such as Duck.ai for anything personal (the provider still sees the prompt) | Same + a local model (Ollama, Llamafile, Kobold.cpp) for anything sensitive |
-| Your data in training | Opt out of AI training on the social platforms you use               | Same + delete old posts you no longer need (Domain 8)                                                      | Same                                                                        |
+| Your data in training | Opt out of AI training on the social platforms you use               | Same + delete old posts you no longer need (Domain 9)                                                      | Same                                                                        |
 
 - **Cloud services see your prompts.** Opt-outs and retention settings are policy, not technical protection; even "zero data retention" settings have fallen short in testing ([Techlore](https://techlore.tech/researchers-tested-the-best-ai-privacy-setting-it-failed/)). Privacy Guides advises against sharing sensitive information with cloud AI and recommends only local tools ([Privacy Guides: AI Chat](https://www.privacyguides.org/en/ai-chat/)).
 - **Lower-exposure services differ.** Duck.ai strips your IP address and identity before passing prompts on; Proton Lumo encrypts saved history, but Proton still sees each prompt while answering ([Techlore's AI privacy guide](https://techlore.tech/the-ultimate-ai-privacy-guide-how-to-use-ai-without-giving-up-your-data/)). Services that run prompts inside sealed hardware (trusted execution environments) are promising, but Privacy Guides doesn't recommend any cloud option yet.
@@ -210,11 +222,13 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 
 ---
 
-## 7. Financial & Transactional
+## 8. Financial & Transactional
 
 **In plain terms:** limit what a thief can do with your cards and your credit. _Card masking_ gives each shop its own virtual card number, so a leak at one store doesn't expose your real card.
 
-**Start here:** turn on transaction alerts in your bank app, and freeze your credit (Domain 11).
+**Start here:** turn on transaction alerts in your bank app, and freeze your credit (Domain 12).
+
+**Tools for this area:** [Stack Builder: card and credit slots](../privacy-stack-builder/#domain-financial) · [Incident Response Card](../incident-response-card/)
 
 |                            | **Budget**                                                                              | **Mid**                                                                                                                                                         | **No-Limit**                                                                                                           |
 | -------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -224,11 +238,13 @@ Hardened settings break some sites. Knowing what breaks, and fixing it for that 
 
 ---
 
-## 8. OSINT & Digital Footprint
+## 9. OSINT & Digital Footprint
 
 **In plain terms:** _OSINT_ (open-source intelligence) is whatever anyone can find out about you from public sources: search engines, old accounts, people-search sites. _Data brokers_ collect that information and sell it. This domain is about finding it and shrinking it.
 
 **Start here:** search your own name, email addresses, phone number and usernames, and note what comes up.
+
+**Tools for this area:** [Broker Removal Tracker](../broker-removal-tracker/) · [Breach Check Tracker](../breach-check-tracker/) · [Stack Builder: removal slot](../privacy-stack-builder/#domain-digital-footprint)
 
 |                     | **Budget**                                                                                                              | **Mid**                                                   | **No-Limit**                                                                                                                 |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -279,11 +295,13 @@ Unlike broker opt-outs, archive cleanup is mostly one-time per old site, but che
 
 ---
 
-## 9. Social Engineering & Human-Layer Defense
+## 10. Social Engineering & Human-Layer Defense
 
 **In plain terms:** _social engineering_ means tricking people instead of breaking into computers: fake emails (_phishing_), scam calls (_vishing_), scam texts (_smishing_), or a made-up story to get information out of you (_pretexting_).
 
 **Start here:** if a message or call pushes you to act fast, stop. Contact the company through a number, website or app you already have, not the one in the message.
+
+**Tools for this area:** [OPSEC Field Manual: social engineering](../opsec-field-manual/#domain-social-engineering-human-layer-defense)
 
 This is the domain with no dollar cost and the highest neglect rate: most breaches start here, not with a technical exploit.
 
@@ -305,47 +323,53 @@ This is the domain with no dollar cost and the highest neglect rate: most breach
 
 ---
 
-## 10. Physical Security
+## 11. Physical Security
 
 **In plain terms:** locks, screens, and what's in view when you're out or traveling.
 
 **Start here:** set a passcode on your phone (not just a swipe or pattern) and a short auto-lock time.
 
+**Tools for this area:** [OPSEC Field Manual: physical security](../opsec-field-manual/#domain-physical-security)
+
 |                          | **Budget**                                                                                                                                                                                                                     | **Mid**                                                                                        | **No-Limit**                                                            |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Device physical security | Auto-lock timers set aggressively, Find My/anti-theft enabled                                                                                                                                                                  | Cable locks for stationary equipment, privacy screens in public                                | Faraday bags for travel with sensitive devices, tamper-evident seals    |
-| Home                     | Standard door/window security, don't broadcast an empty-house schedule on social media                                                                                                                                         | Smart locks/cameras on a segmented IoT VLAN (ties back to Domain 4)                            | Professional security assessment, monitored alarm system                |
+| Home                     | Standard door/window security, don't broadcast an empty-house schedule on social media                                                                                                                                         | Smart locks/cameras on a segmented IoT VLAN (ties back to Domain 5)                            | Professional security assessment, monitored alarm system                |
 | Hidden trackers          | Turn on your phone's built-in unknown-tracker alerts (iOS and Android have them; AirGuard on older Android) and check location sharing on your accounts. If a tracker turns up, plan for safety before removing it (Runbook L) | Same, plus a periodic check of devices, accounts and family-sharing settings you didn't set up | Same                                                                    |
 | Travel                   | Don't overshare real-time location; use offline maps where possible                                                                                                                                                            | Burner device or a wiped/minimal-data device for higher-risk travel                            | Dedicated travel-only hardware with no sensitive data ever synced to it |
 
 ---
 
-## 11. Legal & Documentation
+## 12. Legal & Documentation
 
 **In plain terms:** paperwork that protects you. A _credit freeze_ stops anyone opening loans or cards in your name; it's free in the US at Equifax, Experian and TransUnion, and you can lift it when you apply for credit yourself. The [CFPB](https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-freeze-or-security-freeze-on-my-credit-report-en-1341/) explains how freezes work. Outside the US, ask your country's credit bureaus whether they offer a freeze, a lock or a fraud alert. A _digital legacy_ plan lets someone you trust handle your accounts if you can't.
 
 **Start here:** freeze your credit at all three bureaus (US), or use whatever your country's bureaus offer.
 
+**Tools for this area:** [Digital Legacy Worksheet](../digital-legacy-worksheet/) · [OPSEC Field Manual: legal and documentation](../opsec-field-manual/#domain-legal-documentation)
+
 |                                    | **Budget**                                                                                                                 | **Mid**                                                                                                            | **No-Limit**                                                            |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
 | Credit freezes                     | Free at all 3 bureaus (US): do this regardless of tier                                                                     | Same + calendar reminder to review annually                                                                        | Same + monitoring service that auto-manages temporary lifts when needed |
 | Digital legacy                     | A written, offline document listing account recovery info location for a trusted person, without exposing live credentials | Password manager's built-in emergency access feature (Bitwarden, Proton Pass support this)                         | Formal estate planning inclusion of digital assets with an attorney     |
-| Business/creator entity separation | Keep personal and content-creator/business accounts distinct (ties to Domain 8)                                            | Consider an LLC or equivalent once that work starts generating real revenue, for liability and identity separation | Full legal review of content/IP exposure as revenue grows               |
+| Business/creator entity separation | Keep personal and content-creator/business accounts distinct (ties to Domain 9)                                            | Consider an LLC or equivalent once that work starts generating real revenue, for liability and identity separation | Full legal review of content/IP exposure as revenue grows               |
 
 ---
 
-## 12. Maintenance Cadence
+## 13. Maintenance Cadence
 
 **In plain terms:** security isn't a one-time job. These are small check-ins on a schedule, and the domain that turns this from a project into a habit.
 
 **Start here:** put a reminder in your calendar every three months to go through the Quarterly row.
+
+**Tools for this area:** [OPSEC Field Manual: audit cadence](../opsec-field-manual/#domain-maintenance-audit-cadence)
 
 | Frequency     | Action                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Weekly        | Patch/update check across OS, browser, apps (mostly automatic, spot-check). An update that fixes a flaw in CISA's [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) is being used in attacks now: install it the same day                                                                                                                        |
 | Monthly       | Review recent account activity/login alerts on email, financial accounts                                                                                                                                                                                                                                                                                                                               |
 | Quarterly     | Re-run OSINT self-audit; review app permissions on mobile; verify backups actually restore                                                                                                                                                                                                                                                                                                             |
-| Semi-annually | Revisit the Threat Model (Section 0): has anything about your exposure changed?                                                                                                                                                                                                                                                                                                                        |
+| Semi-annually | Revisit the Threat Model (Section 1): has anything about your exposure changed?                                                                                                                                                                                                                                                                                                                        |
 | Annually      | Full credential review: change only reused, weak or exposed passwords ([NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) advises against routine rotation), add 2FA where it's missing, delete accounts you no longer use; re-evaluate every tool in this document against current Privacy Guides/Consumer Reports data: this space moves fast enough that a stale list is a liability |
 
 ---
@@ -358,4 +382,4 @@ The twelve runbooks (A to L) for when prevention fails have their own page: **[I
 
 ## Closing note on tier selection
 
-The right answer for most people isn't "max out every row." It's: fully cover Domains 1, 2, 8, and 9 (passwords and email, two-factor login, your public footprint, and spotting scams) at whatever tier you can sustain (these are the highest-leverage, and largely free or near-free) before spending real money climbing the tiers in Domains 3–7. A No-Limit VPN and a Budget password manager is a worse security posture than the reverse.
+The right answer for most people isn't "max out every row." It's: fully cover Domains 2, 3, 9, and 10 (passwords and email, two-factor login, your public footprint, and spotting scams) at whatever tier you can sustain (these are the highest-leverage, and largely free or near-free) before spending real money climbing the tiers in Domains 4–8. A No-Limit VPN and a Budget password manager is a worse security posture than the reverse.

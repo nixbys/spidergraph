@@ -195,7 +195,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
   lines.push(
     "file. Use your password manager's emergency access feature instead: see",
   );
-  lines.push('Domain 11 of the Playbook and the Stack Builder for details.');
+  lines.push('Domain 12 of the Playbook and the Stack Builder for details.');
 
   const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
   const url = URL.createObjectURL(blob);

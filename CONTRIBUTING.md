@@ -47,7 +47,7 @@ The site says **what to do and why**; sources say **how**.
 check. If it will be wrong in six months, link it. If a reader would be stuck without it
 when a link breaks mid-incident, write it.
 
-For example, Domain 3 says what each tier aims for and links Privacy Guides' per-platform
+For example, Domain 4 says what each tier aims for and links Privacy Guides' per-platform
 guides for the settings.
 
 ## Citations and sources.json

@@ -1,10 +1,10 @@
-// Threat-profile intake: turns the Playbook's Section 0 answers into a suggested
+// Threat-profile intake: turns the Playbook's Section 1 answers into a suggested
 // Stack Builder tier, the domains to start with, a one-line summary and a Markdown
 // copy the reader can keep. Pure functions only (no DOM, no storage), so
 // test/intake.test.js covers them; public/pages/privacy-stack-builder.js and
 // public/pages/home.js do the rendering and saving.
 //
-// Section 0 of the Playbook is the single source for the questions: a change in
+// Section 1 of the Playbook is the single source for the questions: a change in
 // its wording or options means a change in INTAKE_QUESTIONS here.
 /* exported INTAKE_QUESTIONS, INTAKE_DOMAINS, suggestFromIntake, intakeMarkdown, intakeIsOld */
 
@@ -51,14 +51,14 @@ const INTAKE_QUESTIONS = {
 
 // Stack Builder domain -> Playbook section number and anchor.
 const INTAKE_DOMAINS = {
-  'Identity & Accounts': { n: 1, anchor: '1-identity-account-foundation' },
-  Authentication: { n: 2, anchor: '2-authentication-hardware-security' },
-  Endpoint: { n: 3, anchor: '3-operating-systems-endpoint' },
-  Network: { n: 4, anchor: '4-network-infrastructure' },
-  Communications: { n: 5, anchor: '5-communications' },
-  Data: { n: 6, anchor: '6-data-storage-backup' },
-  Financial: { n: 7, anchor: '7-financial-transactional' },
-  'Digital Footprint': { n: 8, anchor: '8-osint-digital-footprint' },
+  'Identity & Accounts': { n: 2, anchor: '2-identity-account-foundation' },
+  Authentication: { n: 3, anchor: '3-authentication-hardware-security' },
+  Endpoint: { n: 4, anchor: '4-operating-systems-endpoint' },
+  Network: { n: 5, anchor: '5-network-infrastructure' },
+  Communications: { n: 6, anchor: '6-communications' },
+  Data: { n: 7, anchor: '7-data-storage-backup' },
+  Financial: { n: 8, anchor: '8-financial-transactional' },
+  'Digital Footprint': { n: 9, anchor: '9-osint-digital-footprint' },
 };
 
 // Which domains protect each asset, most direct first.
@@ -86,7 +86,7 @@ const TIER_NAMES = { 1: 'Budget', 2: 'Mid', 3: 'No-Limit' };
 function suggestFromIntake(answers) {
   const a = answers || {};
   let tier = { free: 1, some: 2, nolimit: 3 }[a.budget] || 2;
-  // Section 0: most people only face opportunistic threats, and over-engineering
+  // Section 1: most people only face opportunistic threats, and over-engineering
   // for more wastes money; a high-friction setup gets abandoned.
   if (a.adversary === 'opportunistic' || a.friction === 'low')
     tier = Math.min(tier, 2);
@@ -130,7 +130,7 @@ function intakeIsOld(takenISO, now) {
   return (now || new Date()) > limit;
 }
 
-// The "write it down" copy Section 0 asks for.
+// The "write it down" copy Section 1 asks for.
 function intakeMarkdown(answers, result, takenISO, playbookUrl) {
   const a = answers || {};
   const label = (key, v) =>
@@ -142,7 +142,7 @@ function intakeMarkdown(answers, result, takenISO, playbookUrl) {
   const lines = [
     '# My threat model',
     '',
-    `Taken on ${takenISO.slice(0, 10)}. Revisit every 6 months (Playbook Section 0).`,
+    `Taken on ${takenISO.slice(0, 10)}. Revisit every 6 months (Playbook Section 1).`,
     '',
     `## ${INTAKE_QUESTIONS.protect.q}`,
     '',

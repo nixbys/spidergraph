@@ -21,7 +21,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 1. **Detect**: You know immediately.
 2. **Contain**: Trigger remote lock/wipe (Find My, Android Find My Device) within minutes. Change the passwords for any accounts that were logged in and not behind a separate app lock.
 3. **Eradicate**: Revoke that device's sessions from your password manager and any service with "manage devices" (Signal, Proton, etc.).
-4. **Recover**: Restore to a new device from your encrypted backup ([Domain 6](../playbook/#6-data-storage-backup): this is why the 3-2-1 exists).
+4. **Recover**: Restore to a new device from your encrypted backup ([Domain 7](../playbook/#7-data-storage-backup): this is why the 3-2-1 exists).
 5. **Lessons learned**: Was full-disk encryption on? If not, treat this as a full breach of everything on the device, not just a hardware loss.
 
 ### Runbook C: SIM Swap Attempt or Detected
@@ -38,7 +38,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 2. **Contain**: Document everything (screenshots, URLs, timestamps) before it can be edited or deleted; you'll need this for platform reports and potentially law enforcement. Do not engage publicly.
 3. **Eradicate**: File takedown/report requests with the hosting platform. If it's on a data broker/people-search site, expedite manual opt-out rather than waiting for the automated service's next cycle.
 4. **Recover**: Assess whether physical safety is a concern; if so, this escalates beyond a document like this: involve law enforcement and consider a temporary change in routine.
-5. **Lessons learned**: Trace back how the link was made (username reuse is the most common cause) and close that specific gap; this is exactly what [Domain 8](../playbook/#8-osint-digital-footprint)'s username audit is meant to prevent.
+5. **Lessons learned**: Trace back how the link was made (username reuse is the most common cause) and close that specific gap; this is exactly what [Domain 9](../playbook/#9-osint-digital-footprint)'s username audit is meant to prevent.
 
 ### Runbook E: Suspected Malware Infection
 
@@ -52,7 +52,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 
 1. **Detect**: A call/message creating urgency around money, credentials, or access, especially claiming to be someone you know or a trusted institution. A voice that sounds exactly like a family member can be cloned from a few seconds of audio.
 2. **Contain**: Do not act during the call. Hang up. Do not use any callback number they provided.
-3. **Verify**: Call back using a number you already had on file, or the family passphrase system from [Domain 9](../playbook/#9-social-engineering-human-layer-defense).
+3. **Verify**: Call back using a number you already had on file, or the family passphrase system from [Domain 10](../playbook/#10-social-engineering-human-layer-defense).
 4. **Recover**: If any information was given before you caught it, treat it like Runbook A/D depending on what was disclosed.
 5. **Lessons learned**: Share the specific pretext used with anyone else who might be targeted the same way (family, close contacts); social engineers often run the same script against multiple people in a network.
 
@@ -71,7 +71,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 3. **Eradicate**: Overwrite what's left. Replace personal details with plausible made-up values, delete the photos and content you can, and turn off search visibility and "find me by email or phone". Leave alone any field you still need to sign in or recover the account. Some services' terms forbid false details; whether to overwrite there is your decision.
 4. **Recover**: Write down which fields you changed, to what, and when, somewhere you'll find it again: the [Stuck Account Ledger](../stuck-account-ledger/) makes the replacement values in your browser and keeps this record, or use your password manager's notes. Reset flows and security questions may now depend on values you won't remember, and the record is what lets you get back in to close the account later.
 5. **Verify**: Check again after 30 and 90 days that the new values stuck. Some services restore old profile data or suggest it back to you.
-6. **Lessons learned**: Before signing up somewhere new, check whether you can leave. An email alias and the minimum real details ([Domain 1](../playbook/#1-identity-account-foundation)) keep the next stuck account harmless.
+6. **Lessons learned**: Before signing up somewhere new, check whether you can leave. An email alias and the minimum real details ([Domain 2](../playbook/#2-identity-account-foundation)) keep the next stuck account harmless.
 
 ### Runbook I: Estate / Legacy Access (a family member has died or can no longer manage their accounts)
 
@@ -99,7 +99,7 @@ _Steps 2–4 use US services; outside the US, see the note after the steps._
 2. **Contain (first 15 minutes)**: Disconnect the device from the network. **Unplug any backup drive before anything else**, so it isn't encrypted too. Don't sign in to anything else from that device. Photograph the ransom note. Don't pay: the FBI advises against it, because paying doesn't guarantee your files come back and it funds more attacks ([IC3: Ransomware](https://www.ic3.gov/CrimeInfo/Ransomware)).
 3. **Eradicate**: Check [No More Ransom](https://www.nomoreransom.org) for a free decryptor for that strain. Report it (US: [IC3](https://www.ic3.gov); outside the US, your national police or cybercrime reporting service). Then wipe and reinstall. A system restore point isn't enough on its own, because your files and settings stay as they are.
 4. **Recover**: Restore files (not programs or scripts) from a backup made before the infection, and restore overwritten cloud files from version history. Most ransomware now copies files before encrypting them, so treat it as a data leak too: Runbook A for accounts that were signed in on the device (including the session steps in Runbook E), Runbook D if personal information is published.
-5. **Lessons learned**: How did it get in? Close that gap, and keep one backup disconnected except while a backup runs ([Domain 6](../playbook/#6-data-storage-backup)).
+5. **Lessons learned**: How did it get in? Close that gap, and keep one backup disconnected except while a backup runs ([Domain 7](../playbook/#7-data-storage-backup)).
 
 ### Runbook L: Stalkerware or Hidden Tracker (someone seems to know where you are or what you said)
 

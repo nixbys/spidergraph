@@ -102,7 +102,7 @@ describe('intakeMarkdown and age', () => {
     expect(md).toContain('Identity (cost of failure: High');
     expect(md).toContain('Who might target you (adversary)\n\nSkipped');
     expect(md).toContain(
-      'https://example.org/playbook/#1-identity-account-foundation',
+      'https://example.org/playbook/#2-identity-account-foundation',
     );
   });
 

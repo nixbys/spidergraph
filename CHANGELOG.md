@@ -98,6 +98,18 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Playbook sections are numbered from 1, so the count matches what people say
+  aloud: Threat Modeling is section 1 and the twelve control domains run from 2
+  to 13. Every "Domain N" mention, link, framework mapping and source note moved
+  with them. Links to the old numbers still land on the right section:
+  `#3-operating-systems-endpoint` now opens section 4.
+- Each Playbook section has a "Tools for this area" line linking the tools that
+  check it, down to the matching part of the Stack Builder or OPSEC Field
+  Manual. Before, the Playbook linked only four of the nine tools.
+- The home page groups its cards under three headings: Learn what to do, Check
+  and track your setup, and When something goes wrong. Your Spidergraph shows
+  one line until something is saved, instead of seven "Not started yet"
+  cards.
 - Stack Builder threat profile: redesigned so it is clear what it does and what each
   answer changes. Questions are numbered tap targets instead of plain checkboxes, and the
   cost-of-failure choice appears only for the assets you pick (six greyed-out dropdowns

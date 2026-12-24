@@ -86,22 +86,33 @@ h1 span {
 .mystatus {
   margin-bottom: 40px;
 }
-.mystatus-head {
+.mystatus-head,
+.group-head {
   display: flex;
   align-items: baseline;
   gap: 10px;
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
-.mystatus-head h3 {
+.mystatus-head h3,
+.group-head h2 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 15px;
   margin: 0;
   color: var(--text);
 }
-.mystatus-head .hint {
+.mystatus-head .hint,
+.group-head .hint {
   font-size: 12px;
   color: var(--muted2);
+}
+.mystatus-empty {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.mystatus-grid[hidden] {
+  display: none;
 }
 .mystatus-grid {
   display: grid;
@@ -170,6 +181,9 @@ h1 span {
   color: var(--blue);
 }
 
+.group {
+  margin-bottom: 40px;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -234,7 +248,7 @@ h1 span {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.card h2 {
+.card h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 20px;
   font-weight: 600;

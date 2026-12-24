@@ -133,11 +133,13 @@
   ];
 
   const grid = document.getElementById('myStatusGrid');
+  let startedCount = 0;
   TOOLS.forEach((t) => {
     const store = spidergraphStore(t.key);
     const saved = store.load();
     const data = saved ? (saved.data !== undefined ? saved.data : saved) : null;
     const started = !!saved;
+    if (started) startedCount++;
     const el = document.createElement('a');
     el.className =
       'mystatus-item ' + t.accent + (started ? '' : ' not-started');
@@ -151,6 +153,16 @@
 `;
     grid.appendChild(el);
   });
+  // Seven "Not started yet" cards say less than one line: show the grid once
+  // anything is saved, so it then also shows what's left.
+  if (startedCount === 0) {
+    grid.hidden = true;
+    const empty = document.createElement('p');
+    empty.className = 'mystatus-empty';
+    empty.textContent =
+      'Nothing saved in this browser yet. Progress from each tool below shows up here. Coming from another browser? Restore your backup file.';
+    grid.after(empty);
+  }
 
   const backupStatus = document.getElementById('backupStatus');
   function setBackupStatus(msg, ok) {

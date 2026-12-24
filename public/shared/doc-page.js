@@ -83,12 +83,26 @@
     });
     // The ids only exist now, after the browser's own jump to the URL's #fragment
     // already failed, so a shared link to a runbook or section needs this.
+    // getElementById, not querySelector: section ids start with a digit
+    // ("4-operating-systems-endpoint"), which is not a valid CSS selector.
     if (location.hash) {
-      let target = null;
+      let id = location.hash.slice(1);
       try {
-        target = document.querySelector(decodeURIComponent(location.hash));
+        id = decodeURIComponent(id);
       } catch {
-        /* not a valid selector: stay at the top */
+        /* malformed escape: try the raw text */
+      }
+      let target = document.getElementById(id);
+      // The Playbook's sections were renumbered from 1 (Threat Modeling was 0), so
+      // an older link such as #3-operating-systems-endpoint finds the heading of
+      // the same name under its new number.
+      if (!target && /^\d+-/.test(id)) {
+        const name = id.replace(/^\d+-/, '');
+        target =
+          [...document.querySelectorAll('#content h2[id]')].find(
+            (h) => h.id.replace(/^\d+-/, '') === name,
+          ) || null;
+        if (target) window.history.replaceState(null, '', '#' + target.id);
       }
       if (target) target.scrollIntoView({ block: 'start' });
     }
