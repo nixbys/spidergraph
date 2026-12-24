@@ -4,153 +4,153 @@
     {
       "id": "privacyguides-basics-multi-factor-authen",
       "url": "https://www.privacyguides.org/en/basics/multi-factor-authentication/",
-      "claim": "Playbook: 2. Authentication & Hardware Security (Multifactor Authentication)",
+      "claim": "Playbook: 3. Authentication & Hardware Security (Multifactor Authentication)",
       "verified": "2026-12-23",
       "fingerprint": "f05a3520a326717c83bbeb4c28acdf33b9e29dc96bee51ef9dc198034d91851a"
     },
     {
       "id": "pages-800-63-4-sp800-63b-html",
       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
-      "claim": "Playbook: 2. Authentication & Hardware Security (NIST SP 800-63B); Report: Maintenance & Audit Cadence",
+      "claim": "Playbook: 3. Authentication & Hardware Security (NIST SP 800-63B); Report: Maintenance & Audit Cadence",
       "verified": "2026-11-30",
       "fingerprint": "9ade57e5d118760328bb8e451a06d5644e36c14dde87d3a4945ae642dbbae892"
     },
     {
       "id": "consumer-articles-malware-how-protect-ag",
       "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (FTC)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (FTC)",
       "verified": "2026-12-23"
     },
     {
       "id": "privacyguides-os-windows",
       "url": "https://www.privacyguides.org/en/os/windows/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Windows)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Windows)",
       "verified": "2026-08-07",
       "fingerprint": "718a3bf2d8ca8bd0d3a13ca9414ea8b656c34f99bdb380bee9eee18a8b1549df"
     },
     {
       "id": "privacyguides-os-macos-overview",
       "url": "https://www.privacyguides.org/en/os/macos-overview/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (macOS)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (macOS)",
       "verified": "2026-11-29",
       "fingerprint": "07d8305112f944bd15a7f166b18b0096e51efe99cece3d18ee1e94d2fbc10dc2"
     },
     {
       "id": "privacyguides-os-linux-overview",
       "url": "https://www.privacyguides.org/en/os/linux-overview/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Linux)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Linux)",
       "verified": "2026-08-07",
       "fingerprint": "3c26e16e286f1b8b46713dca87ba32c7e3a9119104b82ee29f1906d2ca339927"
     },
     {
       "id": "privacyguides-os-ios-overview",
       "url": "https://www.privacyguides.org/en/os/ios-overview/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (iOS)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (iOS)",
       "verified": "2026-11-29",
       "fingerprint": "413bfdb555edec50c31e3e8f4ae84e23e55a20235d5e8028700087855c77bfee"
     },
     {
       "id": "privacyguides-os-android-overview",
       "url": "https://www.privacyguides.org/en/os/android-overview/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Android)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Android)",
       "verified": "2026-11-29",
       "fingerprint": "b0b94539be41422bc0eb0c2aa2786431d9de73580fd87cd2e6e2471bdbdcff7b"
     },
     {
       "id": "privacyguides-desktop",
       "url": "https://www.privacyguides.org/en/desktop/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Desktop)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Desktop)",
       "verified": "2026-11-29",
       "fingerprint": "e6e869867fc45b53a9aafb33cbeae912de4dbd16f94df72e84a075679d4eb4ac"
     },
     {
       "id": "techlore-the-real-privacy-enemy-is-ourse",
       "url": "https://techlore.tech/the-real-privacy-enemy-is-ourselves/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (\"The Real Privacy Enemy is Ourselves\")",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (\"The Real Privacy Enemy is Ourselves\")",
       "verified": "2026-08-07",
       "fingerprint": "e2424329f725379292ac68c97107c67fe42b24dbd3643570cbf644153c2a8820"
     },
     {
       "id": "plexus",
       "url": "https://plexus.techlore.tech/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Plexus)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Plexus)",
       "verified": "2026-12-23",
       "fingerprint": "1d11c2581708d17960a8608ed05bf9f12323e8ac85703f1ca103b7f5cb394ce1"
     },
     {
       "id": "privacy",
       "url": "https://privacy.sexy/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (privacy.sexy)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (privacy.sexy)",
       "verified": "2026-12-23",
       "fingerprint": "2ef11740c1e5dad88868cc3c68f99b230d5162a4b241b3b15888a8736b5b7d2f"
     },
     {
       "id": "learn-windows-security-configuration-fra",
       "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Microsoft Security Baselines)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Microsoft Security Baselines)",
       "verified": "2026-12-23",
       "fingerprint": "cda94f50c5b8657c51c091275d46abea02acbeb24eaf16c3aaf940e4ba590c02"
     },
     {
       "id": "safing",
       "url": "https://safing.io/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Portmaster)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Portmaster)",
       "verified": "2026-12-23",
       "fingerprint": "2571cc97db977641d8b9266be3bf51cd0fdcbd3a287e368bb9aed06257546c43"
     },
     {
       "id": "github-henrypp-simplewall",
       "url": "https://github.com/henrypp/simplewall",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Simplewall)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Simplewall)",
       "verified": "2026-12-23",
       "fingerprint": "c79571aef7ca7488506c9abb43bb25a84f14351d9f2383cd4db9f49eb5f8412c"
     },
     {
       "id": "github-usnistgov-macos-security",
       "url": "https://github.com/usnistgov/macos_security",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (NIST macOS Security Compliance Project)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (NIST macOS Security Compliance Project)",
       "verified": "2026-12-23",
       "fingerprint": "94fa8185ad3f7c7e24747bcd9824aaffae35df33959540f0260ce8a3d6129cd5"
     },
     {
       "id": "objective-see-products-lulu-html",
       "url": "https://objective-see.org/products/lulu.html",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (LuLu)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (LuLu)",
       "verified": "2026-12-23",
       "fingerprint": "074a154ccc0a8fada89dfc6c0f12686e14c2bf246497efb01074d5553c017565"
     },
     {
       "id": "obdev-littlesnitch-index-html",
       "url": "https://www.obdev.at/products/littlesnitch/index.html",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Little Snitch)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Little Snitch)",
       "verified": "2026-12-23",
       "fingerprint": false
     },
     {
       "id": "github-nixbys-linux-hardening",
       "url": "https://github.com/nixbys/linux-hardening",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (linux-hardening)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (linux-hardening)",
       "verified": "2026-12-23",
       "fingerprint": "f312ea493354569f24245af589ede54e7706898a08e32b109b3540354b20429b"
     },
     {
       "id": "github-evilsocket-opensnitch",
       "url": "https://github.com/evilsocket/opensnitch",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (OpenSnitch)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (OpenSnitch)",
       "verified": "2026-12-23",
       "fingerprint": "188ec6522624b9aba869121e4193802fa82bfc6b8c7393cedcd24c8001c7bb98"
     },
     {
       "id": "cisa-projectupskill-module5",
       "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5",
-      "claim": "Playbook: 4. Network & Infrastructure (CISA Project Upskill, Module 5)",
+      "claim": "Playbook: 5. Network & Infrastructure (CISA Project Upskill, Module 5)",
       "verified": "2026-12-23",
       "fingerprint": "7f2414ba45f869875c69c5f9954dc5dec965f0973f93278a5c7fb57dd1a76ee6"
     },
     {
       "id": "vpn",
       "url": "https://vpn.techlore.tech/",
-      "claim": "Playbook: 4. Network & Infrastructure (VPN Finder)",
+      "claim": "Playbook: 5. Network & Infrastructure (VPN Finder)",
       "verified": "2026-12-23",
       "fingerprint": "8b80e068cc7e40136d6365e605982eba56bec35a5191a44641a2dded8c85b286"
     },
@@ -178,14 +178,14 @@
     {
       "id": "cisa-stopransomware-ransomware-guide",
       "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
-      "claim": "Playbook: 6. Data Storage & Backup (CISA #StopRansomware Guide)",
+      "claim": "Playbook: 7. Data Storage & Backup (CISA #StopRansomware Guide)",
       "verified": "2026-12-23",
       "fingerprint": "3326f473f9fbdc50770c7e6cb941ef63de21e8ff24d230ac0bf34393bae8fbbb"
     },
     {
       "id": "docs-users-faq-html",
       "url": "https://docs.syncthing.net/users/faq.html",
-      "claim": "Playbook: 6. Data Storage & Backup (Syncthing FAQ)",
+      "claim": "Playbook: 7. Data Storage & Backup (Syncthing FAQ)",
       "verified": "2026-12-23",
       "fingerprint": "45258e447f721679324955e73b9e312cd3afdadd85e00a988fe837abb6476bbd"
     },
@@ -240,42 +240,42 @@
     {
       "id": "ic3-2024-psa241203",
       "url": "https://www.ic3.gov/PSA/2024/PSA241203",
-      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (IC3 PSA I-120324)",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (IC3 PSA I-120324)",
       "verified": "2026-12-23",
       "fingerprint": "fb4c794a33ee00681f67d8ea21816594a6a2e1ab778a4ac34bef470c5cb0ee25"
     },
     {
       "id": "cisa-cybersecurity-advisories-aa25-141b",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141b",
-      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (CISA/FBI AA25-141B)",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (CISA/FBI AA25-141B)",
       "verified": "2026-12-23",
       "fingerprint": "53133122b750a4ed35886570d6ca296a9920678985a9ad8526f6d12cda2a1cae"
     },
     {
       "id": "attack-t1204-004",
       "url": "https://attack.mitre.org/techniques/T1204/004/",
-      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (MITRE ATT&CK T1204.004)",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (MITRE ATT&CK T1204.004)",
       "verified": "2026-12-23",
       "fingerprint": "91a3212d37ebd97d3a96a7bc1a12781845e3f34488f5da1fad2017465b9ffceb"
     },
     {
       "id": "cisa-31-cisa-releases-guidance-phishing",
       "url": "https://www.cisa.gov/news-events/alerts/2022/10/31/cisa-releases-guidance-phishing-resistant-and-numbers-matching-multifactor-authentication",
-      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (CISA)",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (CISA)",
       "verified": "2026-12-23",
       "fingerprint": "0204e186da6a61295b8c7f973f6899323e8953b1646e0204409fe93ac70012fc"
     },
     {
       "id": "ssd-glossary-ip-address",
       "url": "https://ssd.eff.org/glossary/ip-address",
-      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (EFF SSD: IP address)",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (EFF SSD: IP address)",
       "verified": "2026-12-23",
       "fingerprint": "043567b3635fc541731907b9d479bb468c071fb4ea5bb11be9471603b8331549"
     },
     {
       "id": "ssd-module-choosing-vpn-thats-right-you",
       "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
-      "claim": "Playbook: 9. Social Engineering & Human-Layer Defense (EFF SSD: Choosing a VPN)",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (EFF SSD: Choosing a VPN)",
       "verified": "2026-12-23",
       "fingerprint": "fb03864fded7875a65e49a995f744c8f4f284b7d37f5c42e908f257b121acf05"
     },
@@ -419,28 +419,28 @@
     {
       "id": "passkeys",
       "url": "https://passkeys.2fa.directory/",
-      "claim": "Playbook: 2. Authentication & Hardware Security (Passkeys Directory)",
+      "claim": "Playbook: 3. Authentication & Hardware Security (Passkeys Directory)",
       "verified": "2026-12-23",
       "fingerprint": "2cf154e36d598abd2873becf456b441bb343ace1f7e8874583d7641a80472cf3"
     },
     {
       "id": "cisa-mfa",
       "url": "https://www.cisa.gov/MFA",
-      "claim": "Playbook: 2. Authentication & Hardware Security (CISA: More than a Password)",
+      "claim": "Playbook: 3. Authentication & Hardware Security (CISA: More than a Password)",
       "verified": "2026-12-23",
       "fingerprint": "efea29039ffafa4d3f1215616d438a85c4da755abd1e4c548f26709202870bad"
     },
     {
       "id": "accessnow-help",
       "url": "https://www.accessnow.org/help/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Digital Security Helpline)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Digital Security Helpline)",
       "verified": "2026-12-23",
       "fingerprint": false
     },
     {
       "id": "citizenlab",
       "url": "https://citizenlab.ca/",
-      "claim": "Playbook: 3. Operating Systems & Endpoint (Citizen Lab)",
+      "claim": "Playbook: 4. Operating Systems & Endpoint (Citizen Lab)",
       "verified": "2026-12-23",
       "fingerprint": false
     },
@@ -461,14 +461,14 @@
     {
       "id": "consumerfinance-ask-cfpb-what-is-a-credi",
       "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-freeze-or-security-freeze-on-my-credit-report-en-1341/",
-      "claim": "Playbook: 11. Legal & Documentation (CFPB)",
+      "claim": "Playbook: 12. Legal & Documentation (CFPB)",
       "verified": "2026-12-23",
       "fingerprint": "9f3fcb61e09e6bbd84655200a5ca64ec6aa70aea4cba7fe1e9c729cb016ebf98"
     },
     {
       "id": "cisa-known-exploited-vulnerabilities-cat",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "claim": "Playbook: 12. Maintenance Cadence (Known Exploited Vulnerabilities catalog)",
+      "claim": "Playbook: 13. Maintenance Cadence (Known Exploited Vulnerabilities catalog)",
       "verified": "2026-12-23",
       "fingerprint": false
     },

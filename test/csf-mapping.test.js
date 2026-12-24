@@ -54,7 +54,7 @@ describe('CSF 2.0 mapping', () => {
       'href="#runbook-h-stuck-account-no-delete-option-deactivate-only-data-kept-after-deletion-or-other-services-still-sign-in-through-it"',
     );
     expect(csfSectionHtml(md, map)).toContain(
-      'href="#9-social-engineering-human-layer-defense"',
+      'href="#10-social-engineering-human-layer-defense"',
     );
   });
 

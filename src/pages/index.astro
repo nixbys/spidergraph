@@ -51,13 +51,13 @@ const base = import.meta.env.BASE_URL;
         <li>
           <b>Use a password manager</b>, so every account has its own strong
           password. When one site leaks, the rest stay safe.{' '}
-          <a href={`${base}playbook/#1-identity-account-foundation`}>How →</a>
+          <a href={`${base}playbook/#2-identity-account-foundation`}>How →</a>
         </li>
         <li>
           <b>Turn on two-factor authentication (2FA) for your email</b>: a
           second step at login, such as a code from an app, so a stolen password
           isn't enough. Email first, because it can reset everything else.{' '}
-          <a href={`${base}playbook/#2-authentication-hardware-security`}>
+          <a href={`${base}playbook/#3-authentication-hardware-security`}>
             How →
           </a>
         </li>
@@ -65,7 +65,7 @@ const base = import.meta.env.BASE_URL;
           <b>Freeze your credit</b> at Equifax, Experian and TransUnion (US).
           It's free, and it stops anyone opening loans or cards in your name.
           Elsewhere, ask your country's credit bureaus what they offer.{' '}
-          <a href={`${base}playbook/#11-legal-documentation`}>How →</a>
+          <a href={`${base}playbook/#12-legal-documentation`}>How →</a>
         </li>
       </ol>
       <p>
@@ -113,162 +113,183 @@ const base = import.meta.env.BASE_URL;
       </div>
     </div>
 
-    <div class="grid">
-      <a class="card doc" href={`${base}playbook/`}>
-        <div class="card-top">
-          <span class="card-code">DOC-01</span>
-          <span class="card-type">Reference</span>
-        </div>
-        <h2>Personal Security Playbook</h2>
-        <p>
-          What to do, area by area: accounts, devices, network, money, your
-          public footprint and more. Twelve domains, each with a free starting
-          point and upgrades from Budget → Mid → No-Limit.
-        </p>
-        <div class="go">Read the playbook →</div>
-      </a>
+    <section class="group" aria-labelledby="group-learn">
+      <div class="group-head">
+        <h2 id="group-learn">Learn what to do</h2>
+        <span class="hint">
+          The plan, its short version, and plain-language terms
+        </span>
+      </div>
+      <div class="grid">
+        <a class="card doc" href={`${base}playbook/`}>
+          <div class="card-top">
+            <span class="card-code">DOC-01</span>
+            <span class="card-type">Reference</span>
+          </div>
+          <h3>Personal Security Playbook</h3>
+          <p>
+            What to do, area by area: accounts, devices, network, money, your
+            public footprint and more. Twelve domains, each with a free starting
+            point and upgrades from Budget → Mid → No-Limit.
+          </p>
+          <div class="go">Read the playbook →</div>
+        </a>
+        <a class="card gen" href={`${base}report/`}>
+          <div class="card-top">
+            <span class="card-code">DOC-02</span>
+            <span class="card-type">Generated</span>
+          </div>
+          <h3>Recommendations Report</h3>
+          <p>
+            The single best pick in each category, the habits that close the
+            remaining gaps, and every source behind this site, plus where to
+            keep learning.
+          </p>
+          <div class="go">View the report →</div>
+        </a>
+        <a class="card doc" href={`${base}glossary/`}>
+          <div class="card-top">
+            <span class="card-code">DOC-04</span>
+            <span class="card-type">Reference</span>
+          </div>
+          <h3>Glossary</h3>
+          <p>
+            Every term on the site in plain language, from 2FA and TOTP to OSINT
+            and zero-knowledge, with the technical detail for those who want it.
+          </p>
+          <div class="go">Look up a term →</div>
+        </a>
+      </div>
+    </section>
 
-      <a class="card tool" href={`${base}privacy-stack-builder/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-01</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>Privacy Stack Builder</h2>
-        <p>
-          Pick what you use now in 15 slots (password manager, browser, VPN and
-          more) and a target tier. See the gaps, what upgrades cost, and a radar
-          chart of your coverage, like a parts list for your security.
-        </p>
-        <div class="go">Open the builder →</div>
-      </a>
+    <section class="group" aria-labelledby="group-check">
+      <div class="group-head">
+        <h2 id="group-check">Check and track your setup</h2>
+        <span class="hint">
+          Each one saves to this browser and shows up under Your Spidergraph
+        </span>
+      </div>
+      <div class="grid">
+        <a class="card tool" href={`${base}privacy-stack-builder/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-01</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>Privacy Stack Builder</h3>
+          <p>
+            Pick what you use now in 15 slots (password manager, browser, VPN
+            and more) and a target tier. See the gaps, what upgrades cost, and a
+            radar chart of your coverage, like a parts list for your security.
+          </p>
+          <div class="go">Open the builder →</div>
+        </a>
+        <a class="card tool2" href={`${base}opsec-field-manual/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-02</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>OPSEC Field Manual</h3>
+          <p>
+            OPSEC (operational security) is the habits side: 44 of them across
+            six areas, from spotting scam calls to locking devices and keeping
+            documents in order. Nothing to buy; check off what you already do.
+          </p>
+          <div class="go">Start the audit →</div>
+        </a>
+        <a class="card tool3" href={`${base}broker-removal-tracker/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-03</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>Broker Removal Tracker</h3>
+          <p>
+            People-search sites publish your address, phone number and
+            relatives. Direct links to the official opt-out page for ~16 of the
+            biggest (Spokeo, BeenVerified, Whitepages, MyLife and more), with
+            your progress tracked as you go.
+          </p>
+          <div class="go">Start tracking →</div>
+        </a>
+        <a class="card tool4" href={`${base}breach-check-tracker/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-04</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>Breach Check Tracker</h3>
+          <p>
+            Check each of your email addresses once a quarter on Have I Been
+            Pwned, a free site that shows if an address was in a data breach.
+            This page tracks which you've checked; it never looks anything up
+            itself.
+          </p>
+          <div class="go">Start tracking →</div>
+        </a>
+        <a class="card tool5" href={`${base}digital-legacy-worksheet/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-05</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>Digital Legacy Worksheet</h3>
+          <p>
+            Organize who should be able to reach your accounts in an emergency
+            and where recovery info lives: without ever writing down a live
+            password. Export a working note, not a legal document.
+          </p>
+          <div class="go">Start the worksheet →</div>
+        </a>
+        <a class="card tool7" href={`${base}stuck-account-ledger/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-07</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>Stuck Account Ledger</h3>
+          <p>
+            For accounts a service won't delete: replace your real details with
+            made-up ones generated in your browser, and record what you changed,
+            where and when, so a security question can't lock you out later.
+          </p>
+          <div class="go">Start the ledger →</div>
+        </a>
+      </div>
+    </section>
 
-      <a class="card tool2" href={`${base}opsec-field-manual/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-02</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>OPSEC Field Manual</h2>
-        <p>
-          OPSEC (operational security) is the habits side: 44 of them across six
-          areas, from spotting scam calls to locking devices and keeping
-          documents in order. Nothing to buy; check off what you already do.
-        </p>
-        <div class="go">Start the audit →</div>
-      </a>
-
-      <a class="card tool3" href={`${base}broker-removal-tracker/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-03</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>Broker Removal Tracker</h2>
-        <p>
-          People-search sites publish your address, phone number and relatives.
-          Direct links to the official opt-out page for ~16 of the biggest
-          (Spokeo, BeenVerified, Whitepages, MyLife and more), with your
-          progress tracked as you go.
-        </p>
-        <div class="go">Start tracking →</div>
-      </a>
-
-      <a class="card tool4" href={`${base}breach-check-tracker/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-04</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>Breach Check Tracker</h2>
-        <p>
-          Check each of your email addresses once a quarter on Have I Been
-          Pwned, a free site that shows if an address was in a data breach. This
-          page tracks which you've checked; it never looks anything up itself.
-        </p>
-        <div class="go">Start tracking →</div>
-      </a>
-
-      <a class="card tool5" href={`${base}digital-legacy-worksheet/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-05</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>Digital Legacy Worksheet</h2>
-        <p>
-          Organize who should be able to reach your accounts in an emergency and
-          where recovery info lives: without ever writing down a live password.
-          Export a working note, not a legal document.
-        </p>
-        <div class="go">Start the worksheet →</div>
-      </a>
-
-      <a class="card tool6" href={`${base}incident-response-card/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-06</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>Incident Response Card</h2>
-        <p>
-          Fill in your bank, card and phone company fraud numbers once, then
-          print a compact card with the first three things to do if you're
-          hacked or scammed, ready before you need it under pressure.
-        </p>
-        <div class="go">Build your card →</div>
-      </a>
-
-      <a class="card tool7" href={`${base}stuck-account-ledger/`}>
-        <div class="card-top">
-          <span class="card-code">TOOL-07</span>
-          <span class="card-type">Interactive</span>
-        </div>
-        <h2>Stuck Account Ledger</h2>
-        <p>
-          For accounts a service won't delete: replace your real details with
-          made-up ones generated in your browser, and record what you changed,
-          where and when, so a security question can't lock you out later.
-        </p>
-        <div class="go">Start the ledger →</div>
-      </a>
-
-      <a class="card gen" href={`${base}report/`}>
-        <div class="card-top">
-          <span class="card-code">DOC-02</span>
-          <span class="card-type">Generated</span>
-        </div>
-        <h2>Recommendations Report</h2>
-        <p>
-          The single best pick in each category, the habits that close the
-          remaining gaps, and every source behind this site, plus where to keep
-          learning.
-        </p>
-        <div class="go">View the report →</div>
-      </a>
-
-      <a class="card doc" href={`${base}runbooks/`}>
-        <div class="card-top">
-          <span class="card-code">DOC-03</span>
-          <span class="card-type">Reference</span>
-        </div>
-        <h2>Incident Response Runbooks</h2>
-        <p>
-          Something already went wrong? Twelve step-by-step plans, from a
-          phishing click or a lost phone to a SIM swap, ransomware or identity
-          theft, in the Detect → Contain → Eradicate → Recover order security
-          teams use.
-        </p>
-        <div class="go">Open the runbooks →</div>
-      </a>
-
-      <a class="card doc" href={`${base}glossary/`}>
-        <div class="card-top">
-          <span class="card-code">DOC-04</span>
-          <span class="card-type">Reference</span>
-        </div>
-        <h2>Glossary</h2>
-        <p>
-          Every term on the site in plain language, from 2FA and TOTP to OSINT
-          and zero-knowledge, with the technical detail for those who want it.
-        </p>
-        <div class="go">Look up a term →</div>
-      </a>
-    </div>
+    <section class="group" aria-labelledby="group-respond">
+      <div class="group-head">
+        <h2 id="group-respond">When something goes wrong</h2>
+        <span class="hint">
+          Step-by-step plans, and a card to print before you need it
+        </span>
+      </div>
+      <div class="grid">
+        <a class="card doc" href={`${base}runbooks/`}>
+          <div class="card-top">
+            <span class="card-code">DOC-03</span>
+            <span class="card-type">Reference</span>
+          </div>
+          <h3>Incident Response Runbooks</h3>
+          <p>
+            Something already went wrong? Twelve step-by-step plans, from a
+            phishing click or a lost phone to a SIM swap, ransomware or identity
+            theft, in the Detect → Contain → Eradicate → Recover order security
+            teams use.
+          </p>
+          <div class="go">Open the runbooks →</div>
+        </a>
+        <a class="card tool6" href={`${base}incident-response-card/`}>
+          <div class="card-top">
+            <span class="card-code">TOOL-06</span>
+            <span class="card-type">Interactive</span>
+          </div>
+          <h3>Incident Response Card</h3>
+          <p>
+            Fill in your bank, card and phone company fraud numbers once, then
+            print a compact card with the first three things to do if you're
+            hacked or scammed, ready before you need it under pressure.
+          </p>
+          <div class="go">Build your card →</div>
+        </a>
+      </div>
+    </section>
 
     <div class="about">
       <h3>How the pieces connect</h3>
