@@ -18,6 +18,12 @@
   --amber-dim: #e8a23d22;
   --red-dim: #e0596b22;
   --blue-dim: #5b8def22;
+  /* Roles. One colour per job across the site: teal is the brand and the main
+     action; status badges use teal (done), amber (partly), red (gap) and blue
+     (beyond the target); everything else stays neutral. */
+  --border-hover: var(--border-hover);
+  --focus: var(--blue);
+  --primary: var(--teal);
   /* Native controls (checkboxes, radios, scrollbars, date pickers, select menus)
      otherwise render in light mode on the dark page. */
   color-scheme: dark;
@@ -70,7 +76,7 @@ select {
   background-position: right 12px center;
 }
 select:focus-visible {
-  outline: 2px solid var(--accent, var(--blue));
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 /* The open list of a dropdown (shared/select.js), styled like the nav menu

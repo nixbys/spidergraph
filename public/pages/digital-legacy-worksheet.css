@@ -40,7 +40,7 @@ header {
 }
 .reset-btn:focus-visible,
 #exportBtn:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -94,7 +94,7 @@ header {
   transition: all 0.15s ease;
 }
 .intro-card .links a:hover {
-  border-color: #374252;
+  border-color: var(--border-hover);
   background: var(--surface3);
 }
 
@@ -166,7 +166,7 @@ header {
 .field input:focus-visible,
 .field textarea:focus-visible,
 .field select:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .radio-group {
@@ -184,7 +184,6 @@ header {
 }
 .radio-option input {
   margin-top: 3px;
-  accent-color: var(--amber);
 }
 .radio-option .opt-label {
   font-weight: 500;
@@ -246,7 +245,7 @@ header {
   font-size: 13.5px;
 }
 .add-row input:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .add-row button {
@@ -254,8 +253,8 @@ header {
   font-size: 12px;
   font-weight: 600;
   color: var(--bg);
-  background: var(--amber);
-  border: 1px solid var(--amber);
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: 8px;
   padding: 9px 16px;
   cursor: pointer;
@@ -295,7 +294,7 @@ header {
   transition: all 0.15s ease;
 }
 .card a.card-link:hover {
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 button#exportBtn {
   width: 100%;

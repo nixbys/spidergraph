@@ -124,7 +124,7 @@ h1 span {
   transition: all 0.15s ease;
 }
 .mystatus-item:hover {
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 .mystatus-item.not-started {
   opacity: 0.6;
@@ -200,7 +200,7 @@ h1 span {
 /* hover:hover so touch screens, which keep :hover after a tap, don't leave a card lifted. */
 @media (hover: hover) {
   .card:hover {
-    border-color: #374252;
+    border-color: var(--border-hover);
     transform: translateY(-2px);
   }
 }
@@ -266,7 +266,7 @@ h1 span {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 15px;
   margin: 0 0 12px;
-  color: var(--muted);
+  color: var(--text);
 }
 .about p {
   color: var(--muted2);
@@ -360,10 +360,10 @@ h1 span {
 }
 .backup-btn:hover {
   color: var(--text);
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 .backup-btn:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .backup-btn.primary {

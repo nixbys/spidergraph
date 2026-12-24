@@ -110,7 +110,7 @@ header {
   color: var(--text);
 }
 .tier-btn:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .tier-btn.active {
@@ -244,7 +244,7 @@ header {
   transition: border-color 0.15s ease;
 }
 .row:hover {
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 /* Mid widths (the sidebar still beside the list, or a tablet): the name and
    notes take the full row, with the menu and badge on a line beneath, instead
@@ -336,7 +336,7 @@ select {
   margin: 0;
 }
 .reset-btn:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -393,7 +393,7 @@ select {
   border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--border);
-  color: var(--teal);
+  color: var(--muted);
   font-size: 18px;
   cursor: pointer;
   display: flex;
@@ -416,11 +416,11 @@ select {
   transform: translateY(0);
 }
 .scroll-top-btn:hover {
-  border-color: #374252;
+  border-color: var(--border-hover);
   color: var(--text);
 }
 .scroll-top-btn:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 svg#radar {
@@ -523,7 +523,7 @@ footer {
   display: none;
 }
 .intake > summary:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: 12px;
 }
@@ -681,7 +681,7 @@ footer {
   margin-top: 2px;
 }
 .chip:hover .chip-text {
-  border-color: #3a4656;
+  border-color: var(--border-hover);
 }
 .chip input:checked + .chip-text {
   border-color: var(--teal);
@@ -693,7 +693,7 @@ footer {
 }
 .chip input:focus-visible + .chip-text,
 .seg input:focus-visible + span {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .chip.is-disabled {
@@ -766,8 +766,8 @@ footer {
   font-size: 12px;
   font-weight: 600;
   color: var(--bg);
-  background: var(--teal);
-  border: 1px solid var(--teal);
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: 8px;
   padding: 10px 16px;
   cursor: pointer;
@@ -777,7 +777,7 @@ footer {
   filter: brightness(1.08);
 }
 .primary-btn:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -839,7 +839,7 @@ footer {
   border-color: var(--teal);
 }
 .domain-chip:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .small-link {

@@ -25,19 +25,9 @@ h1 span {
   font-weight: 500;
 }
 
-/* Links in running text, where a page has not styled them itself. :where() keeps
-   this at zero specificity, so every page rule for a link still wins. */
-:where(.wrap) :where(a:not([class])) {
-  color: var(--teal);
-  text-underline-offset: 2px;
-}
-:where(.wrap) :where(a:not([class])):hover {
-  color: var(--text);
-}
-
 .reset-btn:hover {
   color: var(--text);
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 
 /* Icon-only button (each page's reset). Its name is in aria-label, and
@@ -66,10 +56,10 @@ h1 span {
 }
 .icon-btn:hover {
   color: var(--text);
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 .icon-btn:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .icon-btn[data-tip]::after {
@@ -223,11 +213,11 @@ h1 span {
 
 .history-restore-btn:hover {
   color: var(--text);
-  border-color: #374252;
+  border-color: var(--border-hover);
 }
 
 .history-restore-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 

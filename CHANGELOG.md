@@ -102,6 +102,13 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- One colour per role across the site, set in the shared tokens: teal for the
+  brand and the main action button on every page (it was blue, amber or red
+  depending on the page), one focus ring colour, and neutral back-to-top
+  buttons, doc-page headings, inline code and category chips (the Broker
+  Removal Tracker's request methods, the ledger's outcome tag). Teal, amber,
+  red and blue are kept for status.
+
 - Dropdown lists open in the site's own style, matching the navigation menu,
   instead of the desktop theme's colours. Long options show in full, and the
   current choice has a check mark. The keyboard works as before, and phones keep

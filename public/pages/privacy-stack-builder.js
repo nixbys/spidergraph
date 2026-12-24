@@ -622,7 +622,7 @@ const DATA = [
         cost: 149,
       },
     ],
-    rec: "In Consumer Reports' 2024 test, EasyOptOuts removed more than DeleteMe (65% vs 27%), Optery slightly more (68%), and opting out yourself the most (70%). Layer, don't just upgrade. These services cover US people-search sites. Doing the manual tier yourself? The <a href='../broker-removal-tracker/' style='color:var(--red)'>Broker Removal Tracker</a> walks the top ~16 sites one by one with direct links to each site's own opt-out page.",
+    rec: "In Consumer Reports' 2024 test, EasyOptOuts removed more than DeleteMe (65% vs 27%), Optery slightly more (68%), and opting out yourself the most (70%). Layer, don't just upgrade. These services cover US people-search sites. Doing the manual tier yourself? The <a href='../broker-removal-tracker/'>Broker Removal Tracker</a> walks the top ~16 sites one by one with direct links to each site's own opt-out page.",
     legacyNotes: [
       'The $149/yr option also offered Optery Ultimate; removed on 2026-11-16 because Ultimate costs $249/yr, not $149/yr.',
     ],
@@ -1031,7 +1031,7 @@ function drawRadar() {
     const t = document.createElementNS(ns, 'text');
     t.setAttribute('x', x);
     t.setAttribute('y', y);
-    t.setAttribute('fill', '#5e6b7c');
+    t.style.fill = 'var(--muted2)';
     t.setAttribute('font-size', '11');
     t.setAttribute('font-family', 'IBM Plex Mono, monospace');
     t.setAttribute('text-anchor', 'middle');
