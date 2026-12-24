@@ -22,9 +22,6 @@
   .hero {
     margin-bottom: 40px;
   }
-  .flow {
-    margin-top: 24px;
-  }
 }
 .eyebrow {
   font-family: 'IBM Plex Mono', monospace;
@@ -448,4 +445,19 @@ h1 span {
 }
 .backup-status.err {
   color: var(--red);
+}
+
+/* After the base .flow rules so these win: stack the three steps on phones
+   instead of wrapping one arrow onto a line of its own. */
+@media (max-width: 600px) {
+  .flow {
+    margin-top: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .flow .arrow {
+    transform: rotate(90deg);
+    margin-left: 14px;
+  }
 }

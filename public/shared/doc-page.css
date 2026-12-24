@@ -265,6 +265,16 @@
   color: var(--text);
   vertical-align: top;
 }
+/* Narrow screens: keep columns readable and let the table scroll sideways
+   instead of squeezing every cell into a one-word-wide column. */
+@media (max-width: 600px) {
+  #content td {
+    min-width: 11rem;
+  }
+  #content td:first-child {
+    min-width: 6.5rem;
+  }
+}
 #content tr:hover td {
   background: var(--surface2);
 }

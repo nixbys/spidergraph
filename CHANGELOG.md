@@ -168,6 +168,13 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Full-length visual pass on every page: four sentences lost the space before a
+  bold word or code ("steps ofRunbook H") on the Stuck Account Ledger, Digital
+  Legacy Worksheet and Broker Removal Tracker; on phones, Playbook and report
+  tables keep readable column widths and scroll sideways instead of squeezing
+  each cell to a word or two, the home page's three steps stack instead of
+  wrapping an arrow onto its own line, and the Stuck Account Ledger's
+  delete-option menu fills the row like the inputs beside it.
 - Design consistency pass, from a browser audit of every page at desktop and phone
   widths: checkboxes, radios, scrollbars, date pickers and dropdown menus follow the dark
   theme instead of rendering light; links in running text on tool pages use the teal
