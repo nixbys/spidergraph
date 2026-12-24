@@ -8,7 +8,7 @@ const DOMAINS = [
         crit: true,
       },
       {
-        t: 'I never act on urgency alone — a request framed as urgent gets slower, not faster, verification',
+        t: 'I never act on urgency alone: a request framed as urgent gets slower, not faster, verification',
       },
       {
         t: 'My close family/contacts and I use a verbal passphrase to verify money/credential requests',
@@ -47,7 +47,7 @@ const DOMAINS = [
         t: "Find My / anti-theft tracking is enabled and I've confirmed it actually works",
       },
       {
-        t: 'Full-disk encryption is verified — not assumed — on every device',
+        t: 'Full-disk encryption is verified, not assumed, on every device',
       },
       { t: 'I use a privacy screen filter in public or shared workspaces' },
       {
@@ -74,7 +74,7 @@ const DOMAINS = [
         crit: true,
       },
       {
-        t: 'A trusted person has offline instructions for where my recovery info lives — not live credentials',
+        t: 'A trusted person has offline instructions for where my recovery info lives, not live credentials',
       },
       {
         t: "My password manager's emergency access / legacy contact feature is actually configured",
@@ -110,7 +110,7 @@ const DOMAINS = [
         t: "I've audited old or dormant accounts still tied to my real identity",
       },
       {
-        t: 'Every account password is unique and generated — no reuse anywhere',
+        t: 'Every account password is unique and generated, no reuse anywhere',
       },
       {
         t: 'I avoid posting real-time location; anything location-tagged goes up after the fact, not during',
@@ -165,10 +165,10 @@ const DOMAINS = [
         crit: true,
       },
       {
-        t: 'I work through the Broker Removal Tracker at least once and revisit it quarterly — broker listings reappear on their own re-scrape cycle',
+        t: 'I work through the Broker Removal Tracker at least once and revisit it quarterly; broker listings reappear on their own re-scrape cycle',
       },
       {
-        t: "I revisit my threat model — what I'm protecting, from whom — every 6 months",
+        t: "I revisit my threat model (what I'm protecting, from whom) every 6 months",
       },
       {
         t: 'Once a year I review every saved login for reused, weak or exposed passwords, missing 2FA and accounts I no longer use, and fix those, rather than waiting for a breach alert',
@@ -290,7 +290,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 function render() {
-  // Scoring itself lives in public/shared/opsec-scoring.js (unit-tested there) — this just
+  // Scoring itself lives in public/shared/opsec-scoring.js (unit-tested there): this just
   // maps the computed result to this page's own DOM.
   const r = computeReadiness(DOMAINS, state);
 
@@ -414,11 +414,11 @@ function generateReport() {
     month: 'long',
     day: 'numeric',
   });
-  // Same scoring as render() above, from public/shared/opsec-scoring.js — this function
+  // Same scoring as render() above, from public/shared/opsec-scoring.js: this function
   // only adds its own per-item [x]/[ ] text formatting on top.
   const r = computeReadiness(DOMAINS, state);
   const lines = [];
-  lines.push('BEHAVIORAL & OPSEC AUDIT — RECOMMENDATIONS REPORT');
+  lines.push('BEHAVIORAL & OPSEC AUDIT: RECOMMENDATIONS REPORT');
   lines.push(`Generated ${now}`);
   lines.push('='.repeat(60));
   lines.push('');
@@ -442,7 +442,7 @@ function generateReport() {
   lines.push(`  Overall readiness:       ${r.overallPct}%`);
   lines.push('');
   lines.push(
-    '  Unchecked critical items are the highest-leverage next actions —',
+    '  Unchecked critical items are the highest-leverage next actions:',
   );
   lines.push(
     '  address those before lower-weight items, regardless of domain.',
@@ -473,8 +473,8 @@ function generateReport() {
 
 const historyStore = spidergraphHistory('spidergraph-opsec-v1');
 
-// Rebuilds the checked/unchecked map from a saved snapshot and re-renders everything —
-// data is the flat "CODE-idx" -> bool map, same shape store.load() saves.
+// Rebuilds the checked/unchecked map from a saved snapshot and re-renders everything.
+// Data is the flat "CODE-idx" -> bool map, same shape store.load() saves.
 function restoreSnapshot(data) {
   if (!data) return;
   if (
@@ -499,7 +499,7 @@ function renderHistory() {
   const el = document.getElementById('historyList');
   if (snapshots.length === 0) {
     el.innerHTML =
-      '<div class="history-empty">No snapshots yet — save one to start tracking your audit over time.</div>';
+      '<div class="history-empty">No snapshots yet: save one to start tracking your audit over time.</div>';
     return;
   }
   el.innerHTML = snapshots

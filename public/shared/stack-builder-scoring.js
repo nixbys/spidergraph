@@ -4,20 +4,20 @@
 // This is the one piece of that page's logic where a bug would silently mis-score a
 // user's real security posture, so it's worth the extraction even though the rest of
 // render() stays inline (DOM writes aren't meaningfully testable in isolation, and
-// this project deliberately doesn't chase 100% coverage — see CONTRIBUTING.md).
+// this project deliberately doesn't chase 100% coverage: see CONTRIBUTING.md).
 //
-// A plain classic script, loaded via <script src> exactly like persist.js/history.js
-// — not an ES module. That was a deliberate second attempt, not the first: it was
+// A plain classic script, loaded via <script src> exactly like persist.js/history.js,
+// not an ES module. That was a deliberate second attempt, not the first: it was
 // briefly written as an ES module imported by a small wrapper <script>, which broke
 // at runtime (module scripts are always deferred regardless of where they sit in the
 // HTML, so the later is:inline script that calls these functions actually ran BEFORE
-// the "earlier" module's top-level code did — caught by a Playwright console-error
+// the "earlier" module's top-level code did: caught by a Playwright console-error
 // check, not by lint/typecheck/tests, none of which execute the page). Converting the
 // *consuming* is:inline script to a module instead (to fix the ordering) was tried
 // too, and also reverted: dropping is:inline exposes that ~500-line script to
 // astro check's strict type-checking for the first time (it's opaque to typecheck
 // while is:inline), which surfaced 180+ pre-existing implicit-any/DOM-typing issues
-// unrelated to this change — a much bigger undertaking than extracting one function.
+// unrelated to this change: a much bigger undertaking than extracting one function.
 // Matching the project's own already-proven pattern (persist.js/history.js) sidesteps
 // both problems at once. See test/helpers/load-classic-script.js for how tests run
 // this exact file, rather than a parallel ES-module rewrite of it.
@@ -37,7 +37,7 @@ function classifyStatus(tier, target) {
 }
 
 /**
- * Whether a slot counts as "covered" for the overall percentage — meeting or
+ * Whether a slot counts as "covered" for the overall percentage: meeting or
  * exceeding target both count, only below-target and unset (gap) don't.
  * @param {'gap'|'optimal'|'below'|'above'} status
  * @returns {boolean}

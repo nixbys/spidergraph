@@ -1,15 +1,15 @@
 // Pure scoring logic for the OPSEC Field Manual, extracted out of the tightly
 // DOM-coupled render() function in src/pages/opsec-field-manual/index.astro so it's
 // actually unit-testable (see test/opsec-scoring.test.js) without spinning up a DOM.
-// This is the 44-item audit's actual scoring engine — a bug here silently mis-scores
+// This is the 44-item audit's actual scoring engine: a bug here silently mis-scores
 // someone's real behavioral security posture, which is this tool's whole point, so
 // it's worth extracting even though the rest of render() (DOM writes) stays inline.
 //
-// A plain classic script, loaded via <script src> exactly like persist.js/history.js
-// — not an ES module. See the long comment at the top of stack-builder-scoring.js for
+// A plain classic script, loaded via <script src> exactly like persist.js/history.js,
+// not an ES module. See the long comment at the top of stack-builder-scoring.js for
 // why (short version: an ES-module version of this file broke at runtime from a
-// script-ordering bug, and the fix that avoided that bug — dropping is:inline on the
-// consuming script — broke astro check instead by exposing a previously-opaque script
+// script-ordering bug, and the fix that avoided that bug: dropping is:inline on the
+// consuming script: broke astro check instead by exposing a previously-opaque script
 // to full type-checking for the first time). See test/helpers/load-classic-script.js
 // for how tests run this exact file.
 /* exported computeReadiness */
@@ -21,7 +21,7 @@
 
 /**
  * Compute per-domain and overall readiness from the domain list + current checkbox
- * state. Domain order in the returned domainPct object matches `domains`' own order —
+ * state. Domain order in the returned domainPct object matches `domains`' own order;
  * callers that need "weakest first" or similar should sort the entries themselves.
  * @param {Domain[]} domains
  * @param {OpsecState} state

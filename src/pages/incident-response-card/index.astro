@@ -4,7 +4,7 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
-  title="Spidergraph — Incident Response Card"
+  title="Spidergraph: Incident Response Card"
   description="Build your own printable incident-response wallet card: bank, card, and carrier fraud lines plus the first three things to do under pressure."
   path="incident-response-card/"
   current="incident-response"
@@ -27,8 +27,8 @@ const base = import.meta.env.BASE_URL;
         </h1>
         <div class="sub">
           Fill in your bank, card and phone company fraud numbers once, then
-          print or save the card — three steps and four numbers, ready before
-          you need them under pressure.
+          print or save the card: three steps and four numbers, ready before you
+          need them under pressure.
         </div>
       </div>
       <button type="button" class="reset-btn" id="resetBtn">
@@ -106,8 +106,8 @@ const base = import.meta.env.BASE_URL;
               <span class="step-num">1</span>
               <span>
                 Change the password on the affected account from a known-clean
-                device. If it's email, do this first — email is the recovery
-                path for everything else.
+                device. If it's email, do this first: email is the recovery path
+                for everything else.
               </span>
             </li>
             <li>
@@ -154,7 +154,7 @@ const base = import.meta.env.BASE_URL;
         <div class="card">
           <div class="card-title">Companion tool</div>
           <p class="small">
-            Who calls on your behalf if you can't is a different question — see
+            Who calls on your behalf if you can't is a different question: see
             the Digital Legacy Worksheet.
           </p>
           <a class="card-link" href="../digital-legacy-worksheet/">
@@ -184,13 +184,13 @@ const base = import.meta.env.BASE_URL;
       <b>Companion pages:</b> the full Detect → Contain → Eradicate → Recover
       runbooks have their own page, <b>Incident Response Runbooks</b>.
       Everything you type here stays in this browser only, in{' '}
-      <code>localStorage</code> — nothing is sent anywhere, and printing happens
+      <code>localStorage</code>: nothing is sent anywhere, and printing happens
       entirely on your own device.
     </footer>
   </div>
 
   <div id="printCard" class="print-card">
-    <div class="print-card-title">SPIDERGRAPH — INCIDENT RESPONSE CARD</div>
+    <div class="print-card-title">SPIDERGRAPH · INCIDENT RESPONSE CARD</div>
     <div class="print-row">
       <b>1.</b> Change password from a clean device (email first).
     </div>
@@ -203,19 +203,19 @@ const base = import.meta.env.BASE_URL;
     <hr />
     <div class="print-row">
       <b>Bank fraud line:</b>
-      <span id="pBank">—</span>
+      <span id="pBank">–</span>
     </div>
     <div class="print-row">
       <b>Card fraud line:</b>
-      <span id="pCard">—</span>
+      <span id="pCard">–</span>
     </div>
     <div class="print-row">
       <b>Carrier fraud line:</b>
-      <span id="pCarrier">—</span>
+      <span id="pCarrier">–</span>
     </div>
     <div class="print-row">
       <b>Non-emergency police:</b>
-      <span id="pPolice">—</span>
+      <span id="pPolice">–</span>
     </div>
     <div class="print-row" id="pNoteRow" hidden>
       <b>Note:</b>

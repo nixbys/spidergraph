@@ -1,4 +1,4 @@
-/* Spidergraph design tokens — shared across every page.
+/* Spidergraph design tokens: shared across every page.
    The one place the palette is defined: edit here, not per page. */
 :root {
   --bg: #0f1419;

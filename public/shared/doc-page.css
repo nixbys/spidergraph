@@ -125,7 +125,7 @@
 
 /* Markdown source can contain long unbroken tokens (e.g. a slash-joined parenthetical
    like "PeopleConnect (Intelius/TruthFinder/USSearch/Instant Checkmate)") that have no
-   natural wrap point — without this, one long enough token forces the whole page wider
+   natural wrap point: without this, one long enough token forces the whole page wider
    than the viewport on narrow phones. overflow-wrap is inherited, so this one rule on
    the #content root covers every descendant (p/li/h1-h3/td/etc.) below it. */
 #content {

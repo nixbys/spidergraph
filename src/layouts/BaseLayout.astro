@@ -8,7 +8,7 @@ export interface Props {
   title: string;
   description: string;
   ogDescription?: string;
-  path: string; // e.g. "playbook/" — used for the canonical/og:url and Nav's `current`-adjacent link building
+  path: string; // e.g. "playbook/": used for the canonical/og:url and Nav's `current`-adjacent link building
   current:
     | 'home'
     | 'playbook'
@@ -54,7 +54,7 @@ const accentVar: Record<string, string> = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- GitHub Pages serves static files only — there's no way to set this as a real response
+    <!-- GitHub Pages serves static files only: there's no way to set this as a real response
      header, so a <meta> CSP is the ceiling of what's enforceable here (no frame-ancestors/
      report-uri support in the meta form, that's a browser-spec limitation, not an oversight).
      script-src is 'self' only: every script is a same-origin file (no inline <script>, no
@@ -68,7 +68,7 @@ const accentVar: Record<string, string> = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <!-- Browser-chrome color, read by the browser directly from this static attribute before
-     any stylesheet loads — can't reference var(--bg) here. Keep this literal in sync by
+     any stylesheet loads: can't reference var(--bg) here. Keep this literal in sync by
      hand if tokens.css's --bg ever changes; it's the one color in the whole site that
      structurally can't be sourced from the token file. -->
     <meta name="theme-color" content="#0f1419" />
@@ -82,7 +82,7 @@ const accentVar: Record<string, string> = {
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <!-- summary_large_image, not summary — og-image.png is a 1200x630 wide banner; the
+    <!-- summary_large_image, not summary: og-image.png is a 1200x630 wide banner; the
      small "summary" card type crops a wide image into an odd square instead of
      showing it properly. -->
     <meta name="twitter:card" content="summary_large_image" />

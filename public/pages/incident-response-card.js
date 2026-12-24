@@ -84,12 +84,12 @@ function renderScore() {
 }
 
 function renderPrintCard() {
-  document.getElementById('pBank').textContent = state.bankLine.trim() || '—';
-  document.getElementById('pCard').textContent = state.cardLine.trim() || '—';
+  document.getElementById('pBank').textContent = state.bankLine.trim() || '–';
+  document.getElementById('pCard').textContent = state.cardLine.trim() || '–';
   document.getElementById('pCarrier').textContent =
-    state.carrierLine.trim() || '—';
+    state.carrierLine.trim() || '–';
   document.getElementById('pPolice').textContent =
-    state.policeLine.trim() || '—';
+    state.policeLine.trim() || '–';
   const noteRow = document.getElementById('pNoteRow');
   if (state.note.trim()) {
     noteRow.hidden = false;
@@ -129,7 +129,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
     day: 'numeric',
   });
   const lines = [];
-  lines.push('SPIDERGRAPH — INCIDENT RESPONSE CARD');
+  lines.push('SPIDERGRAPH · INCIDENT RESPONSE CARD');
   lines.push(`Generated ${now}`);
   lines.push('='.repeat(60));
   lines.push('');
@@ -176,8 +176,8 @@ renderPrintCard();
 
 const historyStore = spidergraphHistory('spidergraph-incident-card-v1');
 
-// Rebuilds state from a saved snapshot and re-renders every field + the print card —
-// data is the full card state object, same shape store.load() saves.
+// Rebuilds state from a saved snapshot and re-renders every field + the print card.
+// Data is the full card state object, same shape store.load() saves.
 function restoreSnapshot(data) {
   if (!data) return;
   if (
@@ -209,7 +209,7 @@ function renderHistory() {
   const el = document.getElementById('historyList');
   if (snapshots.length === 0) {
     el.innerHTML =
-      '<div class="history-empty">No snapshots yet — save one to start tracking completeness over time.</div>';
+      '<div class="history-empty">No snapshots yet: save one to start tracking completeness over time.</div>';
     return;
   }
   el.innerHTML = snapshots

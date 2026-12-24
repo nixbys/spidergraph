@@ -20,7 +20,7 @@ function renderList() {
   emptyEl.hidden = items.length > 0;
   items.forEach((it) => {
     // <label>, not <div>: makes the whole row a tap target on mobile, not just the raw
-    // 20x20px checkbox (which is below WCAG's 24x24px minimum on its own) — matches the
+    // 20x20px checkbox (which is below WCAG's 24x24px minimum on its own): matches the
     // OPSEC Field Manual's checklist rows, which already use this pattern. Native label
     // click-forwarding correctly skips the link and the remove button inside it, so
     // tapping either of those still does its own thing rather than also toggling the box.
@@ -44,7 +44,7 @@ function renderList() {
 
     const cb = row.querySelector('input[type=checkbox]');
     // it.label is free-text the user typed (or restored from an imported backup
-    // file, not just hand-entered here) — set via setAttribute rather than
+    // file, not just hand-entered here): set via setAttribute rather than
     // interpolated into the innerHTML template above, since setAttribute can't be
     // broken out of via an embedded quote the way a template-string attribute
     // can. escapeHtml() (used for the visible <span> above) isn't sufficient on
@@ -124,7 +124,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
     day: 'numeric',
   });
   const lines = [];
-  lines.push('BREACH CHECK TRACKER — PROGRESS EXPORT');
+  lines.push('BREACH CHECK TRACKER: PROGRESS EXPORT');
   lines.push(`Generated ${now}`);
   lines.push('='.repeat(60));
   lines.push('');
@@ -133,7 +133,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
   } else {
     items.forEach((it) => {
       lines.push(
-        `[${it.checked ? 'x' : ' '}] ${it.label}${it.checkedOn ? ` — last checked ${it.checkedOn}` : ''}`,
+        `[${it.checked ? 'x' : ' '}] ${it.label}${it.checkedOn ? `: last checked ${it.checkedOn}` : ''}`,
       );
     });
   }
@@ -142,7 +142,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
   lines.push('-'.repeat(60));
   lines.push(`Checked: ${done}/${items.length}`);
   lines.push('');
-  lines.push('Checks were performed manually by you at haveibeenpwned.com —');
+  lines.push('Checks were performed manually by you at haveibeenpwned.com;');
   lines.push('this export only reflects what you told this page, nothing was');
   lines.push('looked up automatically.');
 
@@ -159,7 +159,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
 const historyStore = spidergraphHistory('spidergraph-breach-check-v1');
 
-// Rebuilds the address list from a saved snapshot and re-renders everything — data is
+// Rebuilds the address list from a saved snapshot and re-renders everything: data is
 // the items array, same shape store.load() saves. Re-keys defensively so a restore can
 // never collide with ids created since the snapshot was taken.
 function restoreSnapshot(data) {
@@ -186,7 +186,7 @@ function renderHistory() {
   const el = document.getElementById('historyList');
   if (snapshots.length === 0) {
     el.innerHTML =
-      '<div class="history-empty">No snapshots yet — save one to start tracking progress over time.</div>';
+      '<div class="history-empty">No snapshots yet: save one to start tracking progress over time.</div>';
     return;
   }
   el.innerHTML = snapshots

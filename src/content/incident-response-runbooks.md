@@ -11,34 +11,34 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 ### Runbook A: Suspected Credential Compromise (phishing click, password reuse breach, suspicious login alert)
 
 1. **Detect**: Login alert from an unfamiliar location/device, password manager breach-monitor flag, or you clicked something you shouldn't have.
-2. **Contain (first 15 minutes)**: Change the password on the affected account immediately from a known-clean device (one you have no reason to think is infected). If it's your email, do this first, before anything else — email is the recovery path for everything else.
+2. **Contain (first 15 minutes)**: Change the password on the affected account immediately from a known-clean device (one you have no reason to think is infected). If it's your email, do this first, before anything else: email is the recovery path for everything else.
 3. **Eradicate**: Revoke all active sessions/devices on the account. Check and remove any unfamiliar forwarding rules, recovery emails, or connected apps that may have been added.
-4. **Recover**: Re-enable 2FA/hardware key if it was somehow removed. Check every account that uses this one for password recovery — assume lateral compromise (the attacker using this account to get into those too) until verified otherwise.
-5. **Lessons learned**: Was the password unique? If not, that's the actual root cause — fix the password manager gap, not just this one account.
+4. **Recover**: Re-enable 2FA/hardware key if it was somehow removed. Check every account that uses this one for password recovery: assume lateral compromise (the attacker using this account to get into those too) until verified otherwise.
+5. **Lessons learned**: Was the password unique? If not, that's the actual root cause: fix the password manager gap, not just this one account.
 
 ### Runbook B: Lost or Stolen Device
 
 1. **Detect**: You know immediately.
 2. **Contain**: Trigger remote lock/wipe (Find My, Android Find My Device) within minutes. Change the passwords for any accounts that were logged in and not behind a separate app lock.
 3. **Eradicate**: Revoke that device's sessions from your password manager and any service with "manage devices" (Signal, Proton, etc.).
-4. **Recover**: Restore to a new device from your encrypted backup ([Domain 6](../playbook/#6-data-storage-backup) — this is why the 3-2-1 exists).
+4. **Recover**: Restore to a new device from your encrypted backup ([Domain 6](../playbook/#6-data-storage-backup): this is why the 3-2-1 exists).
 5. **Lessons learned**: Was full-disk encryption on? If not, treat this as a full breach of everything on the device, not just a hardware loss.
 
 ### Runbook C: SIM Swap Attempt or Detected
 
 1. **Detect**: Sudden loss of cell service, a carrier notice of a SIM change or number transfer you didn't ask for (US carriers must send one before processing it), unexpected "your SIM has been updated" notification, or 2FA codes stop arriving via SMS.
 2. **Contain**: Call your carrier immediately using a second phone/line; request an immediate freeze on the account and SIM.
-3. **Eradicate**: Change passwords on any account that had SMS-based 2FA, in order of sensitivity (email/financial first). This is the strongest argument in the entire document for hardware keys/TOTP over SMS 2FA — SMS is the attack vector (the way in), not the defense.
+3. **Eradicate**: Change passwords on any account that had SMS-based 2FA, in order of sensitivity (email/financial first). This is the strongest argument in the entire document for hardware keys/TOTP over SMS 2FA: SMS is the attack vector (the way in), not the defense.
 4. **Recover**: Turn on your carrier's free SIM-change and number-transfer (port-out) lock, which US carriers must offer under FCC rules, and set a carrier PIN or passcode. Outside the US, ask your carrier what protection it offers.
 5. **Lessons learned**: Audit every account still using SMS 2FA and migrate it.
 
 ### Runbook D: Doxxing / Personal Info Exposed Publicly
 
 1. **Detect**: You find (or someone alerts you to) your real name, address, or other PII posted publicly and tied to an identity you meant to keep separate.
-2. **Contain**: Document everything (screenshots, URLs, timestamps) before it can be edited or deleted — you'll need this for platform reports and potentially law enforcement. Do not engage publicly.
+2. **Contain**: Document everything (screenshots, URLs, timestamps) before it can be edited or deleted; you'll need this for platform reports and potentially law enforcement. Do not engage publicly.
 3. **Eradicate**: File takedown/report requests with the hosting platform. If it's on a data broker/people-search site, expedite manual opt-out rather than waiting for the automated service's next cycle.
-4. **Recover**: Assess whether physical safety is a concern; if so, this escalates beyond a document like this — involve law enforcement and consider a temporary change in routine.
-5. **Lessons learned**: Trace back how the link was made (username reuse is the most common cause) and close that specific gap — this is exactly what [Domain 8](../playbook/#8-osint-digital-footprint)'s username audit is meant to prevent.
+4. **Recover**: Assess whether physical safety is a concern; if so, this escalates beyond a document like this: involve law enforcement and consider a temporary change in routine.
+5. **Lessons learned**: Trace back how the link was made (username reuse is the most common cause) and close that specific gap; this is exactly what [Domain 8](../playbook/#8-osint-digital-footprint)'s username audit is meant to prevent.
 
 ### Runbook E: Suspected Malware Infection
 
@@ -54,15 +54,15 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 2. **Contain**: Do not act during the call. Hang up. Do not use any callback number they provided.
 3. **Verify**: Call back using a number you already had on file, or the family passphrase system from [Domain 9](../playbook/#9-social-engineering-human-layer-defense).
 4. **Recover**: If any information was given before you caught it, treat it like Runbook A/D depending on what was disclosed.
-5. **Lessons learned**: Share the specific pretext used with anyone else who might be targeted the same way (family, close contacts) — social engineers often run the same script against multiple people in a network.
+5. **Lessons learned**: Share the specific pretext used with anyone else who might be targeted the same way (family, close contacts); social engineers often run the same script against multiple people in a network.
 
 ### Runbook G: Financial Fraud / Unauthorized Transaction (on an account you already have)
 
 1. **Detect**: An unrecognized charge, a bank/card fraud alert, or money missing that you didn't move. A new account or credit inquiry you didn't start is identity theft: go to Runbook J.
-2. **Contain (first 15 minutes)**: Call the fraud line on the back of your card or your bank's official number — not a number from a text or email claiming to be them. Freeze the specific card/account if the institution supports instant in-app freezing; this is faster than waiting on hold and doesn't require explaining anything yet. Report it fast: in the US, your loss on a debit card is capped at $50 if you report within two business days and $500 within 60 days of the statement, with no cap after that; on a credit card it's at most $50 ([FTC](https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards)).
+2. **Contain (first 15 minutes)**: Call the fraud line on the back of your card or your bank's official number, not a number from a text or email claiming to be them. Freeze the specific card/account if the institution supports instant in-app freezing; this is faster than waiting on hold and doesn't require explaining anything yet. Report it fast: in the US, your loss on a debit card is capped at $50 if you report within two business days and $500 within 60 days of the statement, with no cap after that; on a credit card it's at most $50 ([FTC](https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards)).
 3. **Eradicate**: Dispute the specific transaction(s) formally, in writing where the institution allows it, not just verbally. If you find a new account or credit line in your name, follow Runbook J as well.
 4. **Recover**: Change the password on the affected account and any account that shares a password with it, and check that the replacement card is what's saved with your merchants.
-5. **Lessons learned**: Trace how the exposure likely happened — card skimmed, merchant breach, phished, or a data-broker-listed detail used for account takeover — and close that specific gap. This is exactly why the incident-contact list from the OPSEC Field Manual's Legal & Documentation domain (bank fraud line, carrier fraud line, non-emergency police line, written down _before_ you need it) is worth having ready rather than searched for mid-incident.
+5. **Lessons learned**: Trace how the exposure likely happened (card skimmed, merchant breach, phished, or a data-broker-listed detail used for account takeover) and close that specific gap. This is exactly why the incident-contact list from the OPSEC Field Manual's Legal & Documentation domain (bank fraud line, carrier fraud line, non-emergency police line, written down _before_ you need it) is worth having ready rather than searched for mid-incident.
 
 ### Runbook H: Stuck Account (no delete option, deactivate-only, data kept after "deletion", or other services still sign in through it)
 

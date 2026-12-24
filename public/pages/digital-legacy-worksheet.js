@@ -88,7 +88,7 @@ function renderAccounts() {
     row.innerHTML = `<span></span><button type="button" title="Remove">✕</button>`;
     row.querySelector('span').textContent = label;
     // label is free-text the user typed (or restored from an imported backup
-    // file) — set via setAttribute rather than interpolated into the innerHTML
+    // file): set via setAttribute rather than interpolated into the innerHTML
     // template above, since setAttribute can't be broken out of via an embedded
     // quote the way a template-string attribute can (unlike .textContent just
     // above, which is always safe regardless of content).
@@ -161,7 +161,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
     'set-up-tested': 'Set up and tested',
   };
   const lines = [];
-  lines.push('DIGITAL LEGACY WORKSHEET — EXPORT');
+  lines.push('DIGITAL LEGACY WORKSHEET: EXPORT');
   lines.push(`Generated ${now}`);
   lines.push(
     'This is a working note, not a legal document or a substitute for an attorney.',
@@ -193,7 +193,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
     'Reminder: no actual password or account number should ever appear in this',
   );
   lines.push(
-    "file. Use your password manager's emergency access feature instead — see",
+    "file. Use your password manager's emergency access feature instead: see",
   );
   lines.push('Domain 11 of the Playbook and the Stack Builder for details.');
 
@@ -210,7 +210,7 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
 const historyStore = spidergraphHistory('spidergraph-digital-legacy-v1');
 
-// Rebuilds state from a saved snapshot and re-renders every field — data is the full
+// Rebuilds state from a saved snapshot and re-renders every field: data is the full
 // worksheet state object, same shape store.load() saves.
 function restoreSnapshot(data) {
   if (!data) return;
@@ -247,7 +247,7 @@ function renderHistory() {
   const el = document.getElementById('historyList');
   if (snapshots.length === 0) {
     el.innerHTML =
-      '<div class="history-empty">No snapshots yet — save one to start tracking completeness over time.</div>';
+      '<div class="history-empty">No snapshots yet: save one to start tracking completeness over time.</div>';
     return;
   }
   el.innerHTML = snapshots

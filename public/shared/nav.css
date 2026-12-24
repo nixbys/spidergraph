@@ -1,21 +1,21 @@
-/* Spidergraph top nav — shared across every page.
+/* Spidergraph top nav: shared across every page.
    Per-page accent: set --accent / --accent-dim / --accent-border in the page's own
    <style> block before this stylesheet is used (defaults render the neutral/home look).
    Requires shared/tokens.css to be loaded first for --bg/--border/etc.
 
    2026-08-05: restructured from a flat 9-item list (Home/Playbook/6 tools/Report) into
-   Home / Playbook / "Tools ▾" dropdown / Report — 9 top-level items had gone past
+   Home / Playbook / "Tools ▾" dropdown / Report: 9 top-level items had gone past
    comfortable flat-nav range. The dropdown uses a
    native <details>/<summary> element rather than a hand-rolled ARIA widget: free keyboard
    support (Tab + Enter/Space) and screen-reader semantics, no custom open/close state to
    get wrong. shared/nav.js only adds outside-click / Escape-to-close on top of that.
    Because the panel needs to render *outside* .topnav-inner's box, .topnav-inner no longer
-   clips overflow (flex-wrap instead of overflow-x:auto — see the git history if you want
+   clips overflow (flex-wrap instead of overflow-x:auto, see the git history if you want
    the old horizontal-scroll-fade version); 4 top-level items comfortably wrap to a second
    line on narrow viewports instead of needing to scroll.
 
    2026-08-08: redesigned the dropdown panel itself to reuse the site's own recurring
-   motifs instead of reading as a plain link list — see the comment block above
+   motifs instead of reading as a plain link list: see the comment block above
    .nav-tools-panel below. */
 .topnav {
   position: sticky;
@@ -64,12 +64,12 @@
 }
 
 /* 2026-08-09: dropped the separate "Home" text link (it duplicated this same href one
-   element away) — .brand is now the sole way back home, so it picks up the same
+   element away): .brand is now the sole way back home, so it picks up the same
    hover/current treatment every other top-level link gets, instead of being inert. The
    border-right separator is set as its own declaration after the `border` shorthand so
    it keeps winning on the right edge in the resting state; :hover/.current's border-color
    then legitimately overrides all four sides (higher specificity), turning the separator
-   into a full outline as part of that state — not a bug, that's the point. */
+   into a full outline as part of that state: not a bug, that's the point. */
 .brand {
   display: flex;
   align-items: center;
@@ -111,7 +111,7 @@
   color: var(--accent, var(--text));
 }
 
-/* Tools dropdown — the <summary> itself matches every other top-level nav link */
+/* Tools dropdown: the <summary> itself matches every other top-level nav link */
 .nav-tools {
   position: relative;
   flex-shrink: 0;
@@ -162,7 +162,7 @@
 /* Panel content, redesigned 2026-08-08 to read as a compact version of the homepage's
    own tool grid/"Your Spidergraph" cards rather than a generic link list:
    - group labels reuse the accent-dot + uppercase-mono-label motif from .eyebrow
-     (every page's own header uses this exact pattern — see shared/doc-page.css)
+     (every page's own header uses this exact pattern: see shared/doc-page.css)
    - each item gets its own accent dot (that tool's own page color) plus a "TOOL-0X"
      code badge, mirroring the homepage grid cards' <span class="card-code"> and the
      "Your Spidergraph" widget's per-tool accent-coloring
@@ -309,7 +309,7 @@
 }
 
 /* Below ~600px, "Tools" itself can wrap to a second/third line at almost any horizontal
-   position depending on how much of Home/Playbook/Report wrapped above it — anchoring the
+   position depending on how much of Home/Playbook/Report wrapped above it: anchoring the
    panel to .nav-tools's own position (like the default rule above does) can push a
    320px-wide panel straight off the edge of a narrow viewport. Anchor to .topnav instead
    (position:sticky already gives it a positioning context) so the panel always sits

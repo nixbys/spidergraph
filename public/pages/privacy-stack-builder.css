@@ -1,5 +1,5 @@
 /* Stack Builder-only overrides + layout. Shared tokens/nav/brand live in shared/.
- is:global — this page creates rows/gap items/history entries via JS at runtime;
+ is:global: this page creates rows/gap items/history entries via JS at runtime;
  Astro's default scoped CSS wouldn't match dynamically-created elements. */
 
 /* header */

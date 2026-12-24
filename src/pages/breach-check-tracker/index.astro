@@ -4,8 +4,8 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
-  title="Spidergraph — Breach Check Tracker"
-  description="Track your own quarterly Have I Been Pwned checks across every email/alias you use — a self-managed local checklist, no lookups performed here."
+  title="Spidergraph: Breach Check Tracker"
+  description="Track your own quarterly Have I Been Pwned checks across every email/alias you use: a self-managed local checklist, no lookups performed here."
   path="breach-check-tracker/"
   current="breach-check"
   accent="blue"
@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL;
           List every email address and alias you actually use, then check each
           one yourself once a quarter on Have I Been Pwned, a free site that
           shows whether an address appeared in a known data breach. This page
-          never looks anything up for you — it only remembers which addresses
+          never looks anything up for you: it only remembers which addresses
           you've checked and when.
         </div>
       </div>
@@ -41,14 +41,14 @@ const base = import.meta.env.BASE_URL;
 
     <div class="intro-card">
       <b>Why this exists:</b> Domain 1 and Domain 8 of the Playbook both
-      recommend a Have I Been Pwned check as a free, do-this-first step — but
+      recommend a Have I Been Pwned check as a free, do-this-first step: but
       until now nothing on this site made that a trackable habit the way the
       Broker Removal Tracker does for opt-outs. This tool deliberately does{' '}
       <b>not</b> query any breach database itself: it would need a backend and
       your email to do that server-side, which is exactly the kind of feature
       Spidergraph's own scope rules out (see the Playbook, or CONTRIBUTING.md if
       you're a contributor). Instead, add your own addresses below, click
-      through to Have I Been Pwned to check each one yourself, and tick it off —
+      through to Have I Been Pwned to check each one yourself, and tick it off:
       same shape as the rest of this site: you provide the input, you do the
       verification, this page just remembers your progress.
       <div class="links">
@@ -81,8 +81,8 @@ const base = import.meta.env.BASE_URL;
         </div>
 
         <div id="emptyState" class="empty-state" hidden>
-          Nothing tracked yet — add an email address or alias above to start
-          your quarterly Have I Been Pwned habit.
+          Nothing tracked yet: add an email address or alias above to start your
+          quarterly Have I Been Pwned habit.
         </div>
         <div id="addrList"></div>
       </div>
@@ -156,7 +156,7 @@ const base = import.meta.env.BASE_URL;
     <footer>
       <b>Companion pages:</b> the "why" behind this habit lives in Domains 1 and
       8 of the <b>Playbook</b>. Your address list and checked/unchecked state
-      stay in this browser only, in <code>localStorage</code> — nothing is sent
+      stay in this browser only, in <code>localStorage</code>: nothing is sent
       anywhere, and this page never transmits an address you enter to Have I
       Been Pwned or anywhere else; it only opens a link you click yourself.{' '}
       <b>Reset tracker</b> clears everything.

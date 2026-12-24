@@ -32,7 +32,7 @@ const DATA = [
         cost: 72,
       },
     ],
-    rec: 'Bitwarden Premium or Proton Pass — cross-platform, hardware-key lockable.',
+    rec: 'Bitwarden Premium or Proton Pass: cross-platform, hardware-key lockable.',
     legacyNotes: [
       "1Password (Families/Business-grade) was listed at $60/yr; corrected to $72/yr on 2026-07-25 following 1Password's March 2026 price increase ($59.88→$71.88/yr).",
       "Bitwarden Premium was listed at $10/yr; corrected to $20/yr on 2026-08-07 following Bitwarden's January 2026 price increase ($9.99→$19.80/yr, its first change in ten years).",
@@ -108,9 +108,9 @@ const DATA = [
         cost: 58,
       },
     ],
-    rec: 'Two hardware keys — one carried, one stored offsite as a lockout backup.',
+    rec: 'Two hardware keys: one carried, one stored offsite as a lockout backup.',
     legacyNotes: [
-      "Tier 2/3 hardware-key cost was listed at $0 (an oversight — the Playbook's own prose already documented a $25–60/key range); corrected on 2026-08-09 to $29 (1x Yubico Security Key C NFC, the budget FIDO2-only option) / $58 (2x), matching current Yubico pricing. This is a one-time hardware cost, not a recurring subscription, unlike every other priced slot in this picker — see NET-02's self-hosted-router tier for the only other one-time-cost precedent.",
+      "Tier 2/3 hardware-key cost was listed at $0 (an oversight: the Playbook's own prose already documented a $25–60/key range); corrected on 2026-08-09 to $29 (1x Yubico Security Key C NFC, the budget FIDO2-only option) / $58 (2x), matching current Yubico pricing. This is a one-time hardware cost, not a recurring subscription, unlike every other priced slot in this picker: see NET-02's self-hosted-router tier for the only other one-time-cost precedent.",
       'One key without a backup scored as Mid (tier 2) until 2026-12-23. Mid now means two keys, matching the Playbook and Privacy Guides; a single key scores as Budget, since losing it leaves only recovery codes.',
     ],
   },
@@ -152,7 +152,7 @@ const DATA = [
             cost: 0,
           },
         ],
-        rec: "Privacy Guides/Techlore rate Linux as the stronger privacy default (less baked-in telemetry) — but staying on Windows for compatibility or comfort isn't a failure. Sandbox/Hyper-V VM isolation is the realistic ceiling here since Windows has no Qubes-equivalent compartmentalization. Avoid modified ISOs like Tiny11 or Windows AME: they fall behind on security updates and AV definitions.",
+        rec: "Privacy Guides/Techlore rate Linux as the stronger privacy default (less baked-in telemetry), but staying on Windows for compatibility or comfort isn't a failure. Sandbox/Hyper-V VM isolation is the realistic ceiling here since Windows has no Qubes-equivalent compartmentalization. Avoid modified ISOs like Tiny11 or Windows AME: they fall behind on security updates and AV definitions.",
       },
       macos: {
         options: [
@@ -183,7 +183,7 @@ const DATA = [
             cost: 0,
           },
         ],
-        rec: "Privacy Guides/Techlore rate Linux as the stronger privacy default — but neither treats staying in the Apple ecosystem as a mistake. FileVault + Lockdown Mode cover most of the realistic gain here; no third-party antivirus needed, XProtect plus Apple Silicon's Secure Enclave is the hardware ceiling.",
+        rec: "Privacy Guides/Techlore rate Linux as the stronger privacy default, but neither treats staying in the Apple ecosystem as a mistake. FileVault + Lockdown Mode cover most of the realistic gain here; no third-party antivirus needed, XProtect plus Apple Silicon's Secure Enclave is the hardware ceiling.",
       },
       linux: {
         options: [
@@ -212,7 +212,7 @@ const DATA = [
             cost: 0,
           },
         ],
-        rec: 'The Privacy Guides/Techlore-preferred desktop default — avoids the telemetry baked into mainstream proprietary OSes. Immutable/atomic distro further limits persistence of malware and config drift.',
+        rec: 'The Privacy Guides/Techlore-preferred desktop default. It avoids the telemetry baked into mainstream proprietary OSes. Immutable/atomic distro further limits persistence of malware and config drift.',
       },
     },
   },
@@ -252,7 +252,7 @@ const DATA = [
             cost: 0,
           },
         ],
-        rec: "GrapheneOS on Android is Privacy Guides' preferred mobile pick, but staying on iOS is a legitimate, common choice, not a compromise to feel bad about. Lockdown Mode is the realistic ceiling here — meaningfully shrinks attack surface at the cost of some convenience features.",
+        rec: "GrapheneOS on Android is Privacy Guides' preferred mobile pick, but staying on iOS is a legitimate, common choice, not a compromise to feel bad about. Lockdown Mode is the realistic ceiling here: meaningfully shrinks attack surface at the cost of some convenience features.",
       },
       android: {
         options: [
@@ -278,12 +278,12 @@ const DATA = [
           },
           {
             id: 'graphene',
-            label: 'GrapheneOS on a Pixel — full de-Googled hardened AOSP',
+            label: 'GrapheneOS on a Pixel: full de-Googled hardened AOSP',
             tier: 3,
             cost: 0,
           },
         ],
-        rec: 'GrapheneOS on Pixel hardware is the Privacy Guides-preferred mobile ceiling — only Pixel devices support it, due to firmware/bootloader requirements.',
+        rec: 'GrapheneOS on Pixel hardware is the Privacy Guides-preferred mobile ceiling; only Pixel devices support it, due to firmware/bootloader requirements.',
       },
     },
   },
@@ -309,7 +309,7 @@ const DATA = [
         cost: 130,
       },
     ],
-    rec: 'A VPN shifts trust from your ISP — it is not anonymity. Pick based on payment privacy (cash/Monero accepted) if that matters to your model.',
+    rec: 'A VPN shifts trust from your ISP; it is not anonymity. Pick based on payment privacy (cash/Monero accepted) if that matters to your model.',
   },
 
   {
@@ -343,7 +343,7 @@ const DATA = [
         cost: 150,
       },
     ],
-    rec: 'DNS changes alone are oversold — real gains come from router firmware + network segmentation.',
+    rec: 'DNS changes alone are oversold; real gains come from router firmware + network segmentation.',
   },
 
   {
@@ -486,7 +486,7 @@ const DATA = [
     ],
     rec: 'Client-side encryption (Cryptomator) matters more than which provider you pick.',
     legacyNotes: [
-      "This slot's cryptomator-tier cost was still listed at $115/yr — the Playbook's own equivalent row was corrected to ~$90/yr (Filen's actual Pro III annual price) on 2026-07-25, but that correction was never propagated here, so the two representations of this recommendation had drifted apart. Synced to $90/yr on 2026-08-07.",
+      "This slot's cryptomator-tier cost was still listed at $115/yr: the Playbook's own equivalent row was corrected to ~$90/yr (Filen's actual Pro III annual price) on 2026-07-25, but that correction was never propagated here, so the two representations of this recommendation had drifted apart. Synced to $90/yr on 2026-08-07.",
     ],
   },
 
@@ -560,7 +560,7 @@ const DATA = [
         cost: 300,
       },
     ],
-    rec: "One leaked merchant database shouldn't expose your real card everywhere else — Privacy.com's free tier alone (12 cards/month, no monthly fee) covers most people's actual usage.",
+    rec: "One leaked merchant database shouldn't expose your real card everywhere else; Privacy.com's free tier alone (12 cards/month, no monthly fee) covers most people's actual usage.",
     legacyNotes: [
       'The $300/yr option was labeled Privacy.com Pro; relabeled Premium on 2026-11-16, the tier that actually costs $300/yr (Pro is $120/yr).',
     ],
@@ -593,7 +593,7 @@ const DATA = [
         cost: 250,
       },
     ],
-    rec: 'The freeze is the actual control — it prevents new accounts from opening at all. Monitoring only tells you after the fact, so do the freeze even if you also pay for monitoring.',
+    rec: 'The freeze is the actual control; it prevents new accounts from opening at all. Monitoring only tells you after the fact, so do the freeze even if you also pay for monitoring.',
   },
 
   {
@@ -622,7 +622,7 @@ const DATA = [
         cost: 149,
       },
     ],
-    rec: "In Consumer Reports' 2024 test, EasyOptOuts removed more than DeleteMe (65% vs 27%), Optery slightly more (68%), and opting out yourself the most (70%) — layer, don't just upgrade. These services cover US people-search sites. Doing the manual tier yourself? The <a href='../broker-removal-tracker/' style='color:var(--red)'>Broker Removal Tracker</a> walks the top ~16 sites one by one with direct links to each site's own opt-out page.",
+    rec: "In Consumer Reports' 2024 test, EasyOptOuts removed more than DeleteMe (65% vs 27%), Optery slightly more (68%), and opting out yourself the most (70%). Layer, don't just upgrade. These services cover US people-search sites. Doing the manual tier yourself? The <a href='../broker-removal-tracker/' style='color:var(--red)'>Broker Removal Tracker</a> walks the top ~16 sites one by one with direct links to each site's own opt-out page.",
     legacyNotes: [
       'The $149/yr option also offered Optery Ultimate; removed on 2026-11-16 because Ultimate costs $249/yr, not $149/yr.',
     ],
@@ -876,7 +876,7 @@ function render() {
     cost += cur.tier > 0 ? cur.cost : 0;
 
     // Classification itself lives in public/shared/stack-builder-scoring.js (unit-tested
-    // there) — this just maps the returned status to this page's own DOM/copy.
+    // there): this just maps the returned status to this page's own DOM/copy.
     const statusKey = classifyStatus(cur.tier, target);
     if (isCovered(statusKey)) atTarget++;
     if (statusKey === 'below') below++;
@@ -886,13 +886,13 @@ function render() {
     if (statusKey === 'gap') {
       gapItems.push({
         name: d.name,
-        msg: `Nothing set — start with: ${currentOptions(d)[1].label}`,
+        msg: `Nothing set; start with: ${currentOptions(d)[1].label}`,
       });
     } else if (statusKey === 'below') {
       const recOpt = currentOptions(d).find((o) => o.tier === target);
       gapItems.push({
         name: d.name,
-        msg: `Below target — consider: ${recOpt ? recOpt.label : currentRec(d)}`,
+        msg: `Below target; consider: ${recOpt ? recOpt.label : currentRec(d)}`,
       });
     }
 
@@ -1049,7 +1049,7 @@ function generateReport() {
     ios: 'iOS',
     android: 'Android',
   };
-  lines.push('PRIVACY & SECURITY STACK — RECOMMENDATIONS REPORT');
+  lines.push('PRIVACY & SECURITY STACK: RECOMMENDATIONS REPORT');
   lines.push(`Generated ${now} · Target tier: ${TIERS[target]}`);
   lines.push(
     `Platform: Desktop = ${platformLabels[platformState.desktop]}, Mobile = ${platformLabels[platformState.mobile]}`,
@@ -1060,7 +1060,7 @@ function generateReport() {
   DATA.forEach((d) => {
     const cur = getOption(d, state[d.code]);
     cost += cur.tier > 0 ? cur.cost : 0;
-    // Same classification as render() above, from public/shared/stack-builder-scoring.js —
+    // Same classification as render() above, from public/shared/stack-builder-scoring.js;
     // only the report's own label/action wording differs per branch below.
     const statusKey = classifyStatus(cur.tier, target);
     if (isCovered(statusKey)) atTarget++;
@@ -1080,7 +1080,7 @@ function generateReport() {
       action = `Upgrade to: ${recOpt ? recOpt.label : currentRec(d)}. ${currentRec(d)}`;
     } else {
       status = 'EXCEEDS TARGET';
-      action = 'Already above target tier — no action needed.';
+      action = 'Already above target tier: no action needed.';
     }
     lines.push(`[${d.code}] ${d.name}`);
     lines.push(`  Current:  ${cur.label}`);
@@ -1114,7 +1114,7 @@ function generateReport() {
   lines.push('  see recommendations-report.md.');
   lines.push('');
   lines.push(
-    '  This space moves fast — re-verify pricing and tier details at each',
+    '  This space moves fast: re-verify pricing and tier details at each',
   );
   lines.push(
     "  vendor's site before purchasing, and re-run this audit periodically.",
@@ -1133,7 +1133,7 @@ function generateReport() {
 
 const historyStore = spidergraphHistory('spidergraph-stack-builder-v1');
 
-// Rebuilds target/platformState/state from a saved snapshot and re-renders everything —
+// Rebuilds target/platformState/state from a saved snapshot and re-renders everything,
 // used by both the "Restore" buttons below. Snapshot data is a fully self-contained
 // {target, platformState, state} object (see history.js), same shape store.load() saves.
 function restoreSnapshot(data) {
@@ -1176,7 +1176,7 @@ function renderHistory() {
   const el = document.getElementById('historyList');
   if (snapshots.length === 0) {
     el.innerHTML =
-      '<div class="history-empty">No snapshots yet — save one to start tracking your build over time.</div>';
+      '<div class="history-empty">No snapshots yet: save one to start tracking your build over time.</div>';
     return;
   }
   el.innerHTML = snapshots
@@ -1205,7 +1205,7 @@ document.getElementById('snapshotBtn').addEventListener('click', () => {
     if (cur.tier === 0) gap++;
     else if (cur.tier >= target) atTarget++;
   });
-  const tierName = TIERS[target] || '—';
+  const tierName = TIERS[target] || '–';
   const summary = `Target: ${tierName} tier · ${atTarget}/${DATA.length} at target, ${gap} gaps`;
   historyStore.save(summary, { target, platformState, state });
   renderHistory();
