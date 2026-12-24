@@ -65,6 +65,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- Domain 2: two hardware keys at Mid (the Report already said so), turning off weaker
+  2FA fallbacks, and where to keep second factors. The Stack Builder scores two keys as
+  Mid and a single key as Budget; a saved single-key choice is kept.
 - README and home page: how Spidergraph differs from its sources now names Techlore's
   SPA Quiz, which also scores habits, and lists what the sources still don't cover. The
   Playbook links Techlore's VPN Finder (Domain 4) and Plexus (GrapheneOS row); the

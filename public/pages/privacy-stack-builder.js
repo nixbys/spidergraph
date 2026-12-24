@@ -83,13 +83,21 @@ const DATA = [
       },
       {
         id: 'key1',
-        label: '1x Hardware key (YubiKey) on core accounts',
-        tier: 2,
+        label: '1x Hardware key on core accounts, no backup key yet',
+        tier: 1,
         cost: 29,
       },
       {
+        id: 'key2-core',
+        label:
+          '2x Hardware keys on email + password manager, backup kept elsewhere',
+        tier: 2,
+        cost: 58,
+      },
+      {
         id: 'key2',
-        label: '2x Hardware keys, primary + offsite backup',
+        label:
+          '2x Hardware keys on every FIDO2-capable account, backup offsite',
         tier: 3,
         cost: 58,
       },
@@ -97,6 +105,7 @@ const DATA = [
     rec: 'Two hardware keys — one carried, one stored offsite as a lockout backup.',
     legacyNotes: [
       "Tier 2/3 hardware-key cost was listed at $0 (an oversight — the Playbook's own prose already documented a $25–60/key range); corrected on 2026-08-09 to $29 (1x Yubico Security Key C NFC, the budget FIDO2-only option) / $58 (2x), matching current Yubico pricing. This is a one-time hardware cost, not a recurring subscription, unlike every other priced slot in this picker — see NET-02's self-hosted-router tier for the only other one-time-cost precedent.",
+      'One key without a backup scored as Mid (tier 2) until 2026-12-23. Mid now means two keys, matching the Playbook and Privacy Guides; a single key scores as Budget, since losing it leaves only recovery codes.',
     ],
   },
 
