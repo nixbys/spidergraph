@@ -28,6 +28,11 @@ describe('labelTableCells', () => {
         '<table><thead><tr><th>Say "hi"</th></tr></thead><tbody><tr><td>x</td></tr></tbody></table>',
       ),
     ).toContain('data-label="Say &quot;hi&quot;"');
+    expect(
+      labelTableCells(
+        '<table><thead><tr><th>A &amp; B <scr<b></b>ipt>x</th></tr></thead><tbody><tr><td>y</td></tr></tbody></table>',
+      ),
+    ).toContain('data-label="A &amp; B x"');
     const bare = '<table><tr><td>x</td></tr></table>';
     expect(labelTableCells(bare)).toBe(bare);
   });

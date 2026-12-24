@@ -2,14 +2,19 @@
 // needs its column's name for that, so this copies the header text onto every
 // body cell as data-label at build time. Cells under an empty header get none.
 
-const strip = (s: string) =>
-  s
-    .replace(/<[^>]*>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/"/g, '&quot;')
-    .trim();
+// Header text as a safe attribute value. Tags are removed until none are left
+// (one pass can leave a new tag behind), any stray < or > is dropped, and
+// entities from marked (&amp;, &quot;) are kept as they are: they are already
+// valid inside an attribute, so nothing is decoded and escaped twice.
+function strip(html: string): string {
+  let text = html;
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^<>]*>/g, '');
+  } while (text !== previous);
+  return text.replace(/[<>]/g, '').replace(/"/g, '&quot;').trim();
+}
 
 export function labelTableCells(html: string): string {
   return html.replace(/<table>([\s\S]*?)<\/table>/g, (table, inner: string) => {
