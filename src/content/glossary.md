@@ -162,6 +162,10 @@ Hardware features that check your computer starts only trusted software (Secure 
 
 Three copies of your data, on two different kinds of storage, with one copy kept somewhere else (another building or the cloud). One fire, theft or failed drive can't take everything.
 
+### De-Googled
+
+A phone or app setup with Google's services removed or replaced, such as GrapheneOS on a Pixel. It cuts what Google collects, but some apps that depend on Google services may not work, so check them first.
+
 ### Sandbox
 
 A walled-off space an app runs in, so it can't reach the rest of the device. Phones sandbox every app; stronger sandboxing limits what a malicious app can do.

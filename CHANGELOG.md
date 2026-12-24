@@ -65,6 +65,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Changed
 
+- README and home page: how Spidergraph differs from its sources now names Techlore's
+  SPA Quiz, which also scores habits, and lists what the sources still don't cover. The
+  Playbook links Techlore's VPN Finder (Domain 4) and Plexus (GrapheneOS row); the
+  Report lists SPA Tools with a note on referral codes. Glossary: de-Googled.
 - Consistency: each Recommendations Report pick links to its Playbook row, and Part 2
   links the Incident Response Card instead of restating it. Encrypted DNS moves to the
   Playbook's Budget tier to match the Stack Builder. The Report, README, home page and
