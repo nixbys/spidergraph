@@ -402,7 +402,7 @@ function drawRadar(domainPct) {
     const t = document.createElementNS(ns, 'text');
     t.setAttribute('x', x);
     t.setAttribute('y', y);
-    t.setAttribute('fill', '#5e6b7c');
+    t.style.fill = 'var(--muted2)';
     t.setAttribute('font-size', '11');
     t.setAttribute('font-family', 'IBM Plex Mono, monospace');
     t.setAttribute('text-anchor', 'middle');

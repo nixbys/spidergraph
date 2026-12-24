@@ -150,7 +150,7 @@
   border-color: var(--border);
 }
 .nav-tools > summary:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .nav-tools > summary.current {
@@ -241,7 +241,7 @@
   background: var(--accent-dim, var(--surface2));
 }
 .nav-tools-item:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 .nav-tools-dot {
