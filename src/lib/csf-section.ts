@@ -108,14 +108,14 @@ export function annotateReport(html: string, map: CsfReportMapping): string {
   let out = html;
   for (const [name, ids] of Object.entries(map.report)) {
     const label = esc(name);
+    // A Part 1 category may link to its Playbook row; the tags go after the link.
     const cell = new RegExp(
-      `(<td[^>]*>)${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(</td>)`,
+      `(<td[^>]*>)((?:<a [^>]*>)?${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:</a>)?)(</td>)`,
     );
     const head = new RegExp(
       `(<h3[^>]*>${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h3>)`,
     );
-    if (cell.test(out))
-      out = out.replace(cell, `$1${label} ${tags(ids, map)}$2`);
+    if (cell.test(out)) out = out.replace(cell, `$1$2 ${tags(ids, map)}$3`);
     else if (head.test(out))
       out = out.replace(head, `$1\n<p class="csf-tags">${tags(ids, map)}</p>`);
   }
