@@ -129,7 +129,7 @@ const DOMAINS = [
         t: "I know my mobile carrier's specific process for locking a SIM against unauthorized swap",
       },
       {
-        t: "I've actually restored a file from backup in the last 6 months to confirm it works",
+        t: "I've actually restored a file from backup in the last 3 months to confirm it works",
         crit: true,
       },
       {

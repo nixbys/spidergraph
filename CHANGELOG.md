@@ -15,6 +15,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Runbook K: Ransomware. Runbook E now covers signing out of all sessions and revoking
+  tokens after malware, since stolen session cookies survive a password change. Domain 6
+  keeps one backup disconnected at every tier, stops counting Syncthing as a backup on
+  its own, and asks for a quarterly restore test everywhere; the Stack Builder, Report
+  and Field Manual match. Glossary: ransomware and infostealer.
 - CONTRIBUTING: a "Write or link?" section on when content belongs on the site and when
   to link a source.
 - Where you live: the site says it's written for US readers and marks US-only steps
