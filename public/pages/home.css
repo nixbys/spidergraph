@@ -24,23 +24,7 @@
   }
 }
 .eyebrow {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
   margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--blue);
-  border-radius: 1px;
-  display: inline-block;
 }
 h1 {
   font-family: 'Space Grotesk', sans-serif;
@@ -204,7 +188,7 @@ h1 span {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 26px;
   text-decoration: none;
   color: var(--text);
@@ -247,6 +231,7 @@ h1 span {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--muted2);
 }
 .card h3 {
   font-family: 'Space Grotesk', sans-serif;
@@ -266,61 +251,7 @@ h1 span {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.card.doc .card-type {
-  color: var(--blue);
-}
-.card.doc .go {
-  color: var(--blue);
-}
-.card.tool .card-type {
-  color: var(--teal);
-}
-.card.tool .go {
-  color: var(--teal);
-}
-.card.tool2 .card-type {
-  color: var(--amber);
-}
-.card.tool2 .go {
-  color: var(--amber);
-}
-.card.tool3 .card-type {
-  color: var(--red);
-}
-.card.tool3 .go {
-  color: var(--red);
-}
-.card.tool4 .card-type {
-  color: var(--blue);
-}
-.card.tool4 .go {
-  color: var(--blue);
-}
-.card.tool5 .card-type {
-  color: var(--amber);
-}
-.card.tool5 .go {
-  color: var(--amber);
-}
-.card.tool6 .card-type {
-  color: var(--amber);
-}
-.card.tool6 .go {
-  color: var(--amber);
-}
-.card.tool7 .card-type {
-  color: var(--red);
-}
-.card.tool7 .go {
-  color: var(--red);
-}
-.card.gen .card-type {
-  color: var(--teal);
-}
-.card.gen .go {
-  color: var(--teal);
+  color: var(--text);
 }
 
 .about {
@@ -328,23 +259,20 @@ h1 span {
   padding-top: 32px;
   border-top: 1px solid var(--border);
 }
+.about section + section {
+  margin-top: 28px;
+}
 .about h3 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 15px;
   margin: 0 0 12px;
   color: var(--muted);
 }
-.about h3.about-next {
-  margin-top: 28px;
-}
-.about a {
-  color: var(--teal);
-}
 .about p {
   color: var(--muted2);
   font-size: 13px;
   line-height: 1.7;
-  max-width: 72ch;
+  margin: 0;
 }
 
 .start-here {
@@ -377,9 +305,6 @@ h1 span {
 }
 .start-here li b {
   color: var(--text);
-}
-.start-here a {
-  color: var(--teal);
 }
 .start-here p {
   font-size: 13px;

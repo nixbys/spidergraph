@@ -14,23 +14,7 @@ header {
   margin-bottom: 28px;
 }
 .eyebrow {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
   margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--blue);
-  border-radius: 1px;
-  display: inline-block;
 }
 .sub {
   color: var(--muted);
@@ -107,7 +91,7 @@ header {
   text-align: center;
   white-space: nowrap;
   padding: 9px 10px;
-  border-radius: 7px;
+  border-radius: 8px;
   cursor: pointer;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
@@ -178,41 +162,72 @@ header {
   margin-top: 0;
 }
 
-.rows-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-bottom: 10px;
-}
-/* Key to the badges on each row and area heading. */
 .rows-key {
-  flex: 1 1 420px;
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.9;
-  color: var(--muted);
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
-.rows-key .status {
-  display: inline-flex;
-  min-height: 0;
-  padding: 1px 6px 1px calc(6px + 0.03em);
-  margin-right: 4px;
-  vertical-align: 1px;
-}
-.rows-key .priority-badge {
-  margin: 0 4px 0 0;
+.rows-key-title {
+  margin-bottom: 10px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--muted2);
+}
+/* One badge and its meaning per item; items wrap as whole pairs. */
+.rows-key-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.rows-key-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Every badge in the key shares one box: same height, same type, the
+   word centred by flex rather than by padding guesswork. */
+.rows-key-list .status,
+.rows-key-list .priority-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  /* Capitals have no descenders, so a centred line box reads low: 3px of
+     bottom padding lifts the letters to the optical middle. */
+  padding: 0 8px 3px calc(8px + 0.06em);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rows-key-list .priority-badge {
   color: var(--teal);
 }
-.section-jump {
-  max-width: 220px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
+.rows-key-list .code-chip {
+  margin: 0;
+}
+
+/* The jump menu: first in the sticky sidebar on wide screens. */
+.sidebar > .jump-box {
+  order: -1;
+}
+.jump-box .section-jump {
+  width: 100%;
 }
 
 .row {
@@ -299,31 +314,14 @@ header {
   font-style: normal;
 }
 
+/* Dropdowns fill their grid cell; the look comes from shared/tokens.css. */
 select {
   width: 100%;
-  background: var(--surface2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  /* Right padding clears the arrow drawn 12px from the edge. */
-  padding: 10px 32px 10px 12px;
-  text-overflow: ellipsis;
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 13.5px;
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238695a7'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-}
-select:focus {
-  outline: 2px solid var(--blue);
-  outline-offset: 1px;
 }
 
 .reset-btn {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -501,14 +499,6 @@ footer {
   color: var(--muted2);
   line-height: 1.6;
 }
-footer a {
-  color: var(--teal);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--teal) 33%, transparent);
-}
-footer a:hover {
-  border-bottom-color: var(--teal);
-}
 
 /* Threat-profile intake */
 .intake {
@@ -586,12 +576,6 @@ footer a:hover {
 }
 .intake-body {
   padding: 0 18px 18px;
-}
-.intake a {
-  color: var(--teal);
-}
-.intake a:hover {
-  color: var(--text);
 }
 .intake-lede {
   margin: 0 0 10px;

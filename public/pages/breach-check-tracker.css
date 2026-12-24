@@ -12,23 +12,7 @@ header {
   margin-bottom: 24px;
 }
 .eyebrow {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
   margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--blue);
-  border-radius: 1px;
-  display: inline-block;
 }
 .sub {
   color: var(--muted);
@@ -40,7 +24,7 @@ header {
 
 .reset-btn {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -249,7 +233,7 @@ header {
   font-size: 12px;
 }
 .addr-meta a {
-  color: var(--blue);
+  color: var(--text);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-decoration: none;
