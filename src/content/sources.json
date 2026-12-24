@@ -506,6 +506,34 @@
       "claim": "Report: Part 4: Recommended Sources to Keep Building From (Secure Our World)",
       "verified": "2026-12-23",
       "fingerprint": "bd16431873f970e1b99d5ea76c9b7be04dbdb2e98106daaaa41ddc3e44c26142"
+    },
+    {
+      "id": "adac-keyless-ten-years",
+      "url": "https://presse.adac.de/meldungen/adac-ev/technik/zehn-jahre-keyless-test-oft-noch-unsicher.html",
+      "claim": "Playbook: 11. Physical Security (keyless car theft)",
+      "verified": "2026-12-23",
+      "fingerprint": "16482d500f99df6eb4ab472e9696888ee767bf809e1dfd8035dd128b2d3f0933"
+    },
+    {
+      "id": "mattblaze-faraday-bags",
+      "url": "https://www.mattblaze.org/blog/faraday/",
+      "claim": "Playbook: 11. Physical Security (testing Faraday bags)",
+      "verified": "2026-12-23",
+      "fingerprint": "97b51bef56924f79238ffe6612dd55211fc826c83d9317ea8337071e98c33984"
+    },
+    {
+      "id": "fcc-juice-jacking",
+      "url": "https://www.fcc.gov/juice-jacking-tips-to-avoid-it",
+      "claim": "Playbook: 11. Physical Security (public USB charging)",
+      "verified": "2026-12-23",
+      "fingerprint": false
+    },
+    {
+      "id": "hacklore-usb-charging",
+      "url": "https://www.hacklore.org/myths/usb-charging",
+      "claim": "Playbook: 11. Physical Security (public USB charging)",
+      "verified": "2026-12-23",
+      "fingerprint": "d3faefdfd771254dff4ac32a5a93d6824d20cff775ba1308fbb089d421ae1ca7"
     }
   ]
 }

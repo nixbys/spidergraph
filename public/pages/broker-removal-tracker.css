@@ -117,7 +117,7 @@ header {
 }
 .list-head-title {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -185,7 +185,7 @@ header {
 }
 .method-tag {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 2px 7px;

@@ -41,6 +41,9 @@ body {
     radial-gradient(circle at 100% 20%, #141b24 0%, transparent 40%), var(--bg);
   color: var(--text);
   font-family: 'IBM Plex Sans', sans-serif;
+  /* Pages and components that set none inherit this instead of the
+     browser's 1.2, which is cramped for wrapped text. */
+  line-height: 1.5;
   min-height: 100vh;
   padding: 32px 20px 100px;
 }

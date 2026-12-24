@@ -1,11 +1,12 @@
 ---
+import { labelTableCells } from '../../lib/table-labels';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { marked } from 'marked';
 // Plain-language meanings of the terms used across the site, rendered the same way
 // as the Playbook (see src/pages/playbook/index.astro).
 import md from '../../content/glossary.md?raw';
 
-const contentHtml = marked.parse(md) as string;
+const contentHtml = labelTableCells(marked.parse(md) as string);
 const base = import.meta.env.BASE_URL;
 ---
 

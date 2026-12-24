@@ -138,7 +138,7 @@
 }
 .nav-tools > summary::after {
   content: '▾';
-  font-size: 9px;
+  font-size: 11px;
   transition: transform 0.15s ease;
 }
 .nav-tools[open] > summary::after {
@@ -196,7 +196,7 @@
 }
 .nav-tools-group-label {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted2);
@@ -285,7 +285,7 @@
 }
 .nav-tools-item-code {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   white-space: nowrap;
   opacity: 0.85;

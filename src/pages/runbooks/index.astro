@@ -1,4 +1,5 @@
 ---
+import { labelTableCells } from '../../lib/table-labels';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { marked } from 'marked';
 // Split out of the Playbook (#53) so someone mid-incident lands on a short page of
@@ -11,9 +12,10 @@ import sources from '../../content/sources.json';
 import { annotateVerified } from '../../lib/verified';
 
 // Each runbook's CSF 2.0 references go after the runbooks (see src/lib/csf-section.ts).
-const contentHtml =
+const contentHtml = labelTableCells(
   (marked.parse(annotateVerified(md, sources, '### ')) as string) +
-  csfSectionHtml(md, csfMap);
+    csfSectionHtml(md, csfMap),
+);
 const base = import.meta.env.BASE_URL;
 ---
 

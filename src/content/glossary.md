@@ -110,6 +110,10 @@ A link that records the IP address of whoever opens it, often disguised as a nor
 
 Publishing someone's private details, such as a home address, phone number or workplace, to harass or intimidate them. It usually draws on [data brokers](#data-broker) and old accounts.
 
+### Relay attack
+
+Theft that carries a wireless key's signal from where the key is to where the car or door is, so it opens as if the key were next to it. Keyless car fobs are the usual target. A tested [Faraday bag](#faraday-bag) or a key that checks distance stops it.
+
 ### Identity theft
 
 Someone using your personal details to open accounts, take out loans or file taxes in your name. A [credit freeze](#credit-freeze) is the strongest free protection in the US.
