@@ -26,7 +26,9 @@ const base = import.meta.env.BASE_URL;
         class="section-jump"
         aria-label="Jump to section"
       >
-        <option value="">Jump to section…</option>
+        <option value="" hidden>
+          Jump to section…
+        </option>
       </select>
     </div>
     <div id="content" set:html={contentHtml} />

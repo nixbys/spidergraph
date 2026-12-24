@@ -73,6 +73,70 @@ select:focus-visible {
   outline: 2px solid var(--accent, var(--blue));
   outline-offset: 1px;
 }
+/* The open list of a dropdown (shared/select.js), styled like the nav menu
+   panel. Phones keep the browser's own picker. */
+.dd-list {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--text);
+}
+.dd-list:focus {
+  outline: none;
+}
+.dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dd-item.active {
+  background: var(--surface2);
+}
+.dd-item[aria-selected='true'] {
+  color: var(--accent, var(--text));
+  font-weight: 600;
+}
+.dd-item[aria-selected='true']::after {
+  content: '✓';
+  font-weight: 400;
+}
+.dd-item[aria-disabled='true'] {
+  color: var(--muted2);
+  cursor: default;
+}
+.dd-group + .dd-group,
+.dd-item + .dd-group {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.dd-group-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  padding: 8px 10px 6px;
+}
+@media print {
+  .dd-list {
+    display: none;
+  }
+}
 /* The small label above each page title: neutral text, with only the dot
    carrying the page's accent. */
 .eyebrow {
