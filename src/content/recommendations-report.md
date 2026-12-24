@@ -2,11 +2,11 @@
 
 ### Synthesized from the Personal Security Playbook, Stack Builder, and OPSEC Field Manual
 
-The short version of everything on this site: the single best pick in each category, the habits that close the remaining gaps, and where every recommendation came from. Unfamiliar terms are in the [Glossary](../glossary/). Both interactive tools (the **Stack Builder** and **OPSEC Field Manual**) also have a **Generate Report** button that exports a version of this same report reflecting your actual live selections — this document is the reference version; theirs is the personalized one.
+The short version of everything on this site: the single best pick in each category, the habits that close the remaining gaps, and where every recommendation came from. Unfamiliar terms are in the [Glossary](../glossary/). Both interactive tools (the **Stack Builder** and **OPSEC Field Manual**) also have a **Generate Report** button that exports a version of this same report reflecting your actual live selections: this document is the reference version; theirs is the personalized one.
 
 ---
 
-## Part 1: Highly Recommended Stack — Top Pick Per Category
+## Part 1: Highly Recommended Stack (Top Pick Per Category)
 
 If you only take one thing from each category, take this. Each category links to its row in the [Playbook](../playbook/), which holds the detail and the other tiers. These are the picks that showed up as the strongest option across independent testing, audits, or documented track record, not just the most expensive.
 
@@ -32,15 +32,15 @@ Written for US readers: picks marked US only work there. Outside the US, ask you
 
 ---
 
-## Part 2: Best Practices & Techniques — Closing the Gap to 100%
+## Part 2: Best Practices & Techniques (Closing the Gap to 100%)
 
 Organized to match the OPSEC Field Manual's six domains. These are the habits the [Playbook](../playbook/) and the Field Manual's checklist don't spell out; for the controls themselves, follow the links.
 
 ### Social Engineering & Human-Layer Defense
 
-- **Build the callback habit physically, not just mentally**: save your bank's, carrier's, and any financial institution's real number in your phone under a clearly labeled contact now, before you need it under pressure. The failure mode isn't not knowing you should verify — it's not having the real number on hand in the moment.
+- **Build the callback habit physically, not just mentally**: save your bank's, carrier's, and any financial institution's real number in your phone under a clearly labeled contact now, before you need it under pressure. The failure mode isn't not knowing you should verify: it's not having the real number on hand in the moment.
 - **Run the family passphrase conversation as a specific scenario, not an abstract rule**: "if someone calls claiming to be me asking for money or a code, ask them [passphrase]" is concrete and memorable; "be careful of scams" is not.
-- **Treat security questions as a second password field**: generate random answers and store them in your password manager rather than answering truthfully — "mother's maiden name" is frequently public-record discoverable.
+- **Treat security questions as a second password field**: generate random answers and store them in your password manager rather than answering truthfully; "mother's maiden name" is frequently public-record discoverable.
 
 ### Physical Security
 
@@ -51,8 +51,8 @@ Organized to match the OPSEC Field Manual's six domains. These are the habits th
 ### Legal & Documentation
 
 - **Freeze, don't just monitor, credit**: monitoring tells you after something happened; a freeze (free, all three bureaus) prevents new accounts from opening at all. Do this even if you also pay for monitoring.
-- **Use your password manager's built-in emergency access feature** rather than writing down actual passwords anywhere — Bitwarden and Proton Pass both support a trusted-contact request-and-wait-period model that gives access without exposing live credentials today.
-- **Separate business and personal at the account level before revenue makes it complicated**, not after — a dedicated email alias and, once revenue justifies it, a separate legal entity.
+- **Use your password manager's built-in emergency access feature** rather than writing down actual passwords anywhere: Bitwarden and Proton Pass both support a trusted-contact request-and-wait-period model that gives access without exposing live credentials today.
+- **Separate business and personal at the account level before revenue makes it complicated**, not after: a dedicated email alias and, once revenue justifies it, a separate legal entity.
 
 ### Operational Discipline
 
@@ -64,12 +64,12 @@ Organized to match the OPSEC Field Manual's six domains. These are the habits th
 
 - **Fill in the [Incident Response Card](../incident-response-card/) now** and print it or save it as a pinned note. A short card with your own fraud lines is more useful mid-incident than a long document you have to search; the [runbooks](../runbooks/) have the full steps.
 - **Actually restore a file from backup today**, not "confirm the backup ran." A backup that's never been restored is a hypothesis, not a safety net.
-- **Know each platform's specific report-abuse flow before you need it** — Meta, X, and Reddit all have different doxxing/impersonation reporting paths; bookmark them.
+- **Know each platform's specific report-abuse flow before you need it**: Meta, X, and Reddit all have different doxxing/impersonation reporting paths; bookmark them.
 
 ### Maintenance & Audit Cadence
 
 - **Treat some updates as urgent**: when an update fixes a flaw listed in CISA's [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), attackers are already using it. Install that one today instead of waiting for the weekly check.
-- **Anchor the quarterly OSINT self-audit to a recurring calendar date you already have** (e.g., the same week as a bill or subscription renewal) rather than an arbitrary "every 3 months" that quietly slips. Pair it with a pass through the <a href="../broker-removal-tracker/">Broker Removal Tracker</a> — broker listings reappear on their own re-scrape cycle, so this is a recurring task, not a one-time fix.
+- **Anchor the quarterly OSINT self-audit to a recurring calendar date you already have** (e.g., the same week as a bill or subscription renewal) rather than an arbitrary "every 3 months" that quietly slips. Pair it with a pass through the <a href="../broker-removal-tracker/">Broker Removal Tracker</a>: broker listings reappear on their own re-scrape cycle, so this is a recurring task, not a one-time fix.
 - **Treat the annual credential review as a checklist, not a vibe**: use your password manager's health or breach report (or export your logins) to find reused, weak or exposed passwords, accounts without 2FA, and accounts you no longer use. Change or delete those, starting with the ones tied to financial or identity recovery. Don't change healthy passwords on a schedule: [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) advises against it, because forced changes lead to weaker, predictable passwords.
 
 ---
@@ -86,25 +86,25 @@ Organized to match the OPSEC Field Manual's six domains. These are the habits th
 
 ### Independent testing and journalism used for specific claims
 
-- **Consumer Reports** (2024 data broker removal effectiveness study, via Yael Grauer's methodology) — source for the EasyOptOuts (65%) vs. DeleteMe (27%) removal-rate comparison
-- **TechRadar** — DeleteMe pricing verification
-- **Cape.co, PrivacyOn** — secondary analysis of the Consumer Reports data broker findings
-- **The Hacker News, TechTimes** — Firefox 152.0.6 critical CVE / public exploit code reporting (MFSA 2026-67)
+- **Consumer Reports** (2024 data broker removal effectiveness study, via Yael Grauer's methodology): source for the EasyOptOuts (65%) vs. DeleteMe (27%) removal-rate comparison
+- **TechRadar**: DeleteMe pricing verification
+- **Cape.co, PrivacyOn**: secondary analysis of the Consumer Reports data broker findings
+- **The Hacker News, TechTimes**: Firefox 152.0.6 critical CVE / public exploit code reporting (MFSA 2026-67)
 - **9to5Linux, OMG Ubuntu, Linuxiac, Starry Hope, Baizaar**: Proton Drive Linux client status and Cryptomator platform support, checked on Linux. Client availability on Windows, macOS, iOS and Android comes from each vendor's own documentation (below)
 
 ### Official vendor documentation (pricing, feature, and platform-support claims)
 
-- **Proton** (proton.me, official blog, pricing pages, community UserVoice forum) — Unlimited plan pricing/bundling, hardware key 2FA behavior, Drive Linux roadmap
-- **Cryptomator** (cryptomator.org) — licensing model, platform availability, technical architecture (AES-256-SIV, zero-knowledge design)
-- **Filen, Backblaze, Mullvad, Bitwarden, Signal, EasyOptOuts** — official pricing and feature pages for each respective tool
-- **Burner, Hushed, Google Voice** — official pricing pages, verified 2026-11-16 for the Voice/Video & Burner Numbers recommendation
-- **Spokeo, BeenVerified, Whitepages, PeopleConnect (Intelius/TruthFinder/USSearch/Instant Checkmate), MyLife, Radaris, PeekYou, FastPeopleSearch, PeopleFinders, Nuwber, CheckPeople, BackgroundChecks.com, Social Catfish, TruePeopleSearch, USPhoneBook, ClustrMaps** — each site's own opt-out page, checked directly rather than sourced from a third-party guide, for the Broker Removal Tracker
+- **Proton** (proton.me, official blog, pricing pages, community UserVoice forum): Unlimited plan pricing/bundling, hardware key 2FA behavior, Drive Linux roadmap
+- **Cryptomator** (cryptomator.org): licensing model, platform availability, technical architecture (AES-256-SIV, zero-knowledge design)
+- **Filen, Backblaze, Mullvad, Bitwarden, Signal, EasyOptOuts**: official pricing and feature pages for each respective tool
+- **Burner, Hushed, Google Voice**: official pricing pages, verified 2026-11-16 for the Voice/Video & Burner Numbers recommendation
+- **Spokeo, BeenVerified, Whitepages, PeopleConnect (Intelius/TruthFinder/USSearch/Instant Checkmate), MyLife, Radaris, PeekYou, FastPeopleSearch, PeopleFinders, Nuwber, CheckPeople, BackgroundChecks.com, Social Catfish, TruePeopleSearch, USPhoneBook, ClustrMaps**: each site's own opt-out page, checked directly rather than sourced from a third-party guide, for the Broker Removal Tracker
 
 ---
 
 ## Part 4: Recommended Sources to Keep Building From
 
-The tools above will be stale within a year — this space moves fast. These are the sources worth following on an ongoing basis rather than just consulting once.
+The tools above will be stale within a year: this space moves fast. These are the sources worth following on an ongoing basis rather than just consulting once.
 
 | Source                                                                                                            | Best for                                                                                                                                                                                                                                                                                                                      | Cadence                                                               |
 | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -123,4 +123,4 @@ The tools above will be stale within a year — this space moves fast. These are
 | **Krebs on Security**                                                                                             | General infosec news with a track record of being first and accurate on major breaches                                                                                                                                                                                                                                        | As-needed / breaking news                                             |
 | **r/privacy, r/degoogle**                                                                                         | Community discussion, useful for surfacing questions to research further, not as a primary source on its own; verify anything specific against one of the sources above                                                                                                                                                       | Optional, treat critically                                            |
 
-**One habit worth adopting from this list specifically**: before renewing or newly subscribing to _any_ paid privacy/security tool, check Privacy Guides and Consumer Reports first — both this project's own EasyOptOuts/DeleteMe comparison and the Firefox critical-patch finding cited in Part 3 only surfaced because those sources get checked at the point of decision rather than relied on from memory.
+**One habit worth adopting from this list specifically**: before renewing or newly subscribing to _any_ paid privacy/security tool, check Privacy Guides and Consumer Reports first: both this project's own EasyOptOuts/DeleteMe comparison and the Firefox critical-patch finding cited in Part 3 only surfaced because those sources get checked at the point of decision rather than relied on from memory.
