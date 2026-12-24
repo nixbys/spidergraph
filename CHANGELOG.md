@@ -15,6 +15,13 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Authoritative sources: CISA (phishing-resistant MFA, Known Exploited Vulnerabilities,
+  Secure Our World), the Passkeys Directory, the CFPB on credit freezes, Privacy Rights
+  Clearinghouse's broker database and the IAPP state-law tracker, Access Now's helpline
+  and Citizen Lab for high-risk readers, vendor audit pages next to vendor claims, and
+  Consumer Reports' Security Planner. Each Playbook and Runbooks section shows when its
+  sources were last checked, and CONTRIBUTING adds a quarterly review against Privacy
+  Guides.
 - Threat-profile intake in the Stack Builder: five optional questions from Playbook
   Section 0 suggest a target tier and the domains to start with (listed first and marked
   Priority), with a one-line summary, a Markdown copy to keep, a 6-month retake reminder

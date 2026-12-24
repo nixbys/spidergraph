@@ -278,3 +278,9 @@
     max-width: none;
   }
 }
+
+#content .verified-line {
+  font-size: 0.8em;
+  color: var(--muted);
+  margin-top: -4px;
+}
