@@ -4,9 +4,13 @@ import { marked } from 'marked';
 import md from '../../content/recommendations-report.md?raw';
 import csfMap from '../../content/csf-mapping.json';
 import { annotateReport } from '../../lib/csf-section';
+import { subtitleAfterTitle } from '../../lib/subtitle';
 
 // CSF 2.0 tags beside each category and practice (src/lib/csf-section.ts).
-const contentHtml = annotateReport(marked.parse(md) as string, csfMap);
+const contentHtml = annotateReport(
+  subtitleAfterTitle(marked.parse(md) as string),
+  csfMap,
+);
 const base = import.meta.env.BASE_URL;
 ---
 

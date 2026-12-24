@@ -133,7 +133,8 @@ header {
   border-color: color-mix(in srgb, var(--amber) 33%, transparent);
 }
 .tier-btn.active[data-tier='2'] {
-  color: var(--blue);
+  /* Plain --blue on --surface3 is 4.3:1, under the 4.5:1 minimum for text. */
+  color: color-mix(in srgb, var(--blue) 75%, var(--text));
   border-color: color-mix(in srgb, var(--blue) 33%, transparent);
 }
 .tier-btn.active[data-tier='3'] {
@@ -589,7 +590,7 @@ footer a:hover {
   border: 1px solid var(--border);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  color: var(--muted);
+  color: var(--text);
   flex-shrink: 0;
 }
 .step-hint {
@@ -719,7 +720,7 @@ footer a:hover {
 }
 .primary-btn {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--bg);
   background: var(--teal);

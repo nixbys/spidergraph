@@ -18,6 +18,14 @@
   --amber-dim: #e8a23d22;
   --red-dim: #e0596b22;
   --blue-dim: #5b8def22;
+  /* Native controls (checkboxes, radios, scrollbars, date pickers, select menus)
+     otherwise render in light mode on the dark page. */
+  color-scheme: dark;
+  accent-color: var(--teal);
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
 }
 * {
   box-sizing: border-box;
@@ -100,6 +108,7 @@ body {
     --text: #000;
     --muted: #333;
     --muted2: #444;
+    color-scheme: light;
   }
   body {
     background: #fff;

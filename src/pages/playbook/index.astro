@@ -11,10 +11,11 @@ import csfMap from '../../content/csf-mapping.json';
 import { csfSectionHtml } from '../../lib/csf-section';
 import sources from '../../content/sources.json';
 import { annotateVerified } from '../../lib/verified';
+import { subtitleAfterTitle } from '../../lib/subtitle';
 
 // The framework references go after the playbook's own text (see src/lib/csf-section.ts).
 const contentHtml =
-  (marked.parse(annotateVerified(md, sources)) as string) +
+  subtitleAfterTitle(marked.parse(annotateVerified(md, sources)) as string) +
   csfSectionHtml(md, csfMap);
 const base = import.meta.env.BASE_URL;
 ---

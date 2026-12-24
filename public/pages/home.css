@@ -83,7 +83,7 @@ h1 span {
   color: var(--muted);
 }
 .flow .arrow {
-  color: var(--border);
+  color: var(--muted);
 }
 
 .mystatus {
@@ -124,6 +124,7 @@ h1 span {
 .mystatus-item {
   display: block;
   text-decoration: none;
+  color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;

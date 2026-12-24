@@ -226,6 +226,8 @@ header {
   font-size: 12px;
 }
 .broker-meta a {
+  display: inline-block;
+  padding: 5px 0;
   color: var(--red);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
