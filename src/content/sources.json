@@ -548,6 +548,34 @@
       "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (CISA)",
       "verified": "2026-12-25",
       "fingerprint": "0687ea2fe25f40f6cfb13bf02213e5002e5968f8ad07063099b89ac330f0a6a2"
+    },
+    {
+      "id": "google-deceased-account",
+      "url": "https://support.google.com/accounts/troubleshooter/6357590",
+      "claim": "Runbooks: I (Google's request for a deceased person's account)",
+      "verified": "2026-12-26",
+      "fingerprint": false
+    },
+    {
+      "id": "apple-deceased-account",
+      "url": "https://support.apple.com/en-us/102431",
+      "claim": "Runbooks: I (Apple's process)",
+      "verified": "2026-12-26",
+      "fingerprint": false
+    },
+    {
+      "id": "bitwarden-emergency-access",
+      "url": "https://bitwarden.com/help/emergency-access/",
+      "claim": "Playbook: 12. Legal & Documentation (Bitwarden emergency access)",
+      "verified": "2026-12-26",
+      "fingerprint": false
+    },
+    {
+      "id": "proton-emergency-access",
+      "url": "https://proton.me/support/emergency-access",
+      "claim": "Playbook: 12. Legal & Documentation (Proton emergency access)",
+      "verified": "2026-12-26",
+      "fingerprint": false
     }
   ]
 }

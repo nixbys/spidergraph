@@ -225,6 +225,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Runbook I (Estate / Legacy Access) saves data before closing accounts, and separates
+  the tools the owner sets up in advance from what survivors can request. Domain 12 and
+  the Digital Legacy Worksheet say what Bitwarden's and Proton's emergency access opens,
+  and why passwords don't belong in a will (#122).
 - After an update, browsers no longer pair a new page with an old saved script or
   stylesheet, which kept the Playbook's section menu broken for returning visitors
   after it was fixed. Every script and style link now carries a version.
