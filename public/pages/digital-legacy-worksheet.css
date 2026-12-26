@@ -71,7 +71,7 @@ header {
   line-height: 1.55;
 }
 .intro-card .warn b {
-  color: var(--red);
+  color: var(--red-text);
 }
 .intro-card .links {
   display: flex;

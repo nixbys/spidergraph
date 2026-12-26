@@ -123,8 +123,7 @@ header {
   border-color: color-mix(in srgb, var(--amber) 33%, transparent);
 }
 .tier-btn.active[data-tier='2'] {
-  /* Plain --blue on --surface3 is 4.3:1, under the 4.5:1 minimum for text. */
-  color: color-mix(in srgb, var(--blue) 75%, var(--text));
+  color: var(--blue-text);
   border-color: color-mix(in srgb, var(--blue) 33%, transparent);
 }
 .tier-btn.active[data-tier='3'] {
@@ -363,7 +362,7 @@ select {
 }
 .status.above {
   background: var(--blue-dim);
-  color: var(--blue);
+  color: var(--blue-text);
 }
 .status.below {
   background: var(--amber-dim);
@@ -371,7 +370,7 @@ select {
 }
 .status.gap {
   background: var(--red-dim);
-  color: var(--red);
+  color: var(--red-text);
 }
 
 /* sidebar */

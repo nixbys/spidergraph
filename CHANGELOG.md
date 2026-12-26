@@ -225,6 +225,13 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Printed pages use darker status colours that show up on white paper (#114).
+- Home page: tools you haven't started have a dashed border instead of faded text, so
+  their labels stay readable (#114).
+- Red and blue text on tinted badges, warnings and the menu's current page is bright
+  enough to read (at least 4.5:1) (#114).
+- Cards, rows and buttons get their slightly lighter border on hover again: the
+  shared colour was defined as itself, so browsers fell back to the text colour (#114).
 - The Stack Builder radar no longer cuts off long slot codes at its edges, and
   "Tool not listed?" regains the space before its link.
 
