@@ -225,6 +225,8 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Cards, rows and buttons get their slightly lighter border on hover again: the
+  shared colour was defined as itself, so browsers fell back to the text colour (#114).
 - The Stack Builder radar no longer cuts off long slot codes at its edges, and
   "Tool not listed?" regains the space before its link.
 

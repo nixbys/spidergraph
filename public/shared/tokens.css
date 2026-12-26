@@ -21,7 +21,7 @@
   /* Roles. One colour per job across the site: teal is the brand and the main
      action; status badges use teal (done), amber (partly), red (gap) and blue
      (beyond the target); everything else stays neutral. */
-  --border-hover: var(--border-hover);
+  --border-hover: #374252;
   --focus: var(--blue);
   --primary: var(--teal);
   /* Native controls (checkboxes, radios, scrollbars, date pickers, select menus)
