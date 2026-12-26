@@ -225,6 +225,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- After an update, browsers no longer pair a new page with an old saved script or
+  stylesheet, which kept the Playbook's section menu broken for returning visitors
+  after it was fixed. Every script and style link now carries a version.
 - The README demo and the image shown when the site is shared match the current
   site: the new Stack Builder layout, and seven tools instead of six.
 - The home page counts all 16 sites in the Broker Removal Tracker, not only the ones
