@@ -10,16 +10,15 @@
     const months = Math.floor(days / 30);
     return months === 1 ? '1 month ago' : `${months} months ago`;
   }
-  function pctChecked(map) {
+  // Pass a total when a tool saves only the items someone has touched.
+  function pctChecked(map, total = Object.keys(map).length) {
     const keys = Object.keys(map);
     if (keys.length === 0) return null;
     const done = keys.filter((k) => map[k] === true).length;
-    return {
-      done,
-      total: keys.length,
-      pct: Math.round((done / keys.length) * 100),
-    };
+    return { done, total, pct: Math.round((done / total) * 100) };
   }
+  // Sites in broker-removal-tracker.js; test/broker-count.test.js keeps them equal.
+  const BROKER_COUNT = 16;
   const TIER_NAMES = { 1: 'Budget', 2: 'Mid', 3: 'No-Limit' };
 
   const TOOLS = [
@@ -53,7 +52,7 @@
       href: base + 'broker-removal-tracker/',
       accent: 'tool-red',
       summarize(data) {
-        const p = data ? pctChecked(data) : null;
+        const p = data ? pctChecked(data, BROKER_COUNT) : null;
         return p
           ? `${p.done}/${p.total} sites requested (${p.pct}%)`
           : 'Not started yet';
