@@ -126,11 +126,12 @@ h1 span {
 .mystatus-item:hover {
   border-color: var(--border-hover);
 }
+/* Dashed and muted rather than faded: opacity made the labels too faint to read. */
 .mystatus-item.not-started {
-  opacity: 0.6;
+  border-style: dashed;
 }
-.mystatus-item.not-started:hover {
-  opacity: 1;
+.mystatus-item.not-started .mystatus-value {
+  color: var(--muted);
 }
 .mystatus-label {
   font-family: 'IBM Plex Mono', monospace;
