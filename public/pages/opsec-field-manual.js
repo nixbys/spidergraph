@@ -251,7 +251,7 @@ DOMAINS.forEach((d) => {
 
 jumpSel.addEventListener('change', () => {
   if (!jumpSel.value) return;
-  const target = document.querySelector(jumpSel.value);
+  const target = document.getElementById(jumpSel.value.slice(1));
   if (target)
     target.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches

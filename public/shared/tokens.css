@@ -195,6 +195,13 @@ a:hover {
   }
 }
 
+/* The nav bar stays at the top while scrolling, so anything a link, menu or Tab key
+   scrolls to stops below it instead of underneath. */
+#main,
+#main [id] {
+  scroll-margin-top: 80px;
+}
+
 /* Keyboard users reach this first; it stays off-screen until focused. */
 .skip-link {
   position: absolute;
