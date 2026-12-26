@@ -97,7 +97,6 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0 0 8px;
-  scroll-margin-top: 80px;
 }
 #content h2 {
   font-family: 'Space Grotesk', sans-serif;
@@ -107,7 +106,6 @@
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
-  scroll-margin-top: 80px;
 }
 #content h3 {
   font-family: 'Space Grotesk', sans-serif;

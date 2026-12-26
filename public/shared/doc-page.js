@@ -70,7 +70,9 @@
     if (runbooks) jumpSel.appendChild(runbooks);
     jumpSel.addEventListener('change', () => {
       if (!jumpSel.value) return;
-      const target = document.querySelector(jumpSel.value);
+      // getElementById, not querySelector: Playbook ids start with a digit
+      // ("4-operating-systems-endpoint"), which is not a valid CSS selector.
+      const target = document.getElementById(jumpSel.value.slice(1));
       if (target)
         target.scrollIntoView({
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -83,8 +85,6 @@
     });
     // The ids only exist now, after the browser's own jump to the URL's #fragment
     // already failed, so a shared link to a runbook or section needs this.
-    // getElementById, not querySelector: section ids start with a digit
-    // ("4-operating-systems-endpoint"), which is not a valid CSS selector.
     if (location.hash) {
       let id = location.hash.slice(1);
       try {

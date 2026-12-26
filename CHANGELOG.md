@@ -241,6 +241,10 @@ that makes the change, not as a separate retroactive pass.
   as tall as the menu beside it with its word centred, a long choice shows in
   full on hover, and "How the suggestion works" is tall enough to tap.
 - Placeholders that were cut off on phones are shorter.
+- The Playbook's "Jump to section" menu works again for numbered sections, which it
+  could not look up because their ids start with a digit.
+- Links to a runbook, a glossary term or the Stack Builder's intake no longer land
+  with the heading hidden behind the menu bar.
 - Full-length visual pass on every page: four sentences lost the space before a
   bold word or code ("steps ofRunbook H") on the Stuck Account Ledger, Digital
   Legacy Worksheet and Broker Removal Tracker; on phones, Playbook and report
