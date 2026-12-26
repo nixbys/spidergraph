@@ -51,7 +51,7 @@ Organized to match the OPSEC Field Manual's six domains. These are the habits th
 ### Legal & Documentation
 
 - **Freeze, don't just monitor, credit**: monitoring tells you after something happened; a freeze (free, all three bureaus) prevents new accounts from opening at all. Do this even if you also pay for monitoring.
-- **Use your password manager's built-in emergency access feature** rather than writing down actual passwords anywhere: Bitwarden and Proton Pass both support a trusted-contact request-and-wait-period model that gives access without exposing live credentials today.
+- **Use your password manager's built-in emergency access feature** rather than writing down actual passwords anywhere: Bitwarden and Proton both support a trusted-contact request-and-wait-period model that gives access without exposing live credentials today. Proton's opens the account, not only the passwords.
 - **Separate business and personal at the account level before revenue makes it complicated**, not after: a dedicated email alias and, once revenue justifies it, a separate legal entity.
 
 ### Operational Discipline
