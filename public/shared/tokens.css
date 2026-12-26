@@ -242,6 +242,12 @@ a:hover {
     --text: #000;
     --muted: #333;
     --muted2: #444;
+    --teal: #0b7a4b;
+    --amber: #8a5a00;
+    --red: #b3283c;
+    --blue: #2f5fc4;
+    --red-text: var(--red);
+    --blue-text: var(--blue);
     color-scheme: light;
   }
   body {
