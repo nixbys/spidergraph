@@ -211,7 +211,7 @@ header {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-text);
   border: 1px solid color-mix(in srgb, var(--red) 33%, transparent);
   background: var(--red-dim);
   padding: 2px 6px;

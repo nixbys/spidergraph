@@ -18,6 +18,10 @@
   --amber-dim: #e8a23d22;
   --red-dim: #e0596b22;
   --blue-dim: #5b8def22;
+  /* Red and blue as small text on their own -dim tint or on --surface3, where the
+     plain colours fall under the 4.5:1 minimum. */
+  --red-text: #ee7484;
+  --blue-text: #7aa3f3;
   /* Roles. One colour per job across the site: teal is the brand and the main
      action; status badges use teal (done), amber (partly), red (gap) and blue
      (beyond the target); everything else stays neutral. */

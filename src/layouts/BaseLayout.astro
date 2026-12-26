@@ -40,11 +40,11 @@ const canonical = `https://nixbys.github.io${base}${path}`;
 // second literal hex+alpha per accent) so this always tracks tokens.css's --teal/--amber/
 // etc. if their base hex ever changes, instead of needing a parallel edit here too.
 const accentVar: Record<string, string> = {
-  blue: ':root{ --accent:var(--blue); --accent-dim:var(--blue-dim); --accent-border:color-mix(in srgb, var(--blue) 33%, transparent); }',
+  blue: ':root{ --accent:var(--blue); --accent-text:var(--blue-text); --accent-dim:var(--blue-dim); --accent-border:color-mix(in srgb, var(--blue) 33%, transparent); }',
   teal: ':root{ --accent:var(--teal); --accent-dim:var(--teal-dim); --accent-border:color-mix(in srgb, var(--teal) 33%, transparent); }',
   amber:
     ':root{ --accent:var(--amber); --accent-dim:var(--amber-dim); --accent-border:color-mix(in srgb, var(--amber) 33%, transparent); }',
-  red: ':root{ --accent:var(--red); --accent-dim:var(--red-dim); --accent-border:color-mix(in srgb, var(--red) 33%, transparent); }',
+  red: ':root{ --accent:var(--red); --accent-text:var(--red-text); --accent-dim:var(--red-dim); --accent-border:color-mix(in srgb, var(--red) 33%, transparent); }',
   none: '',
 };
 ---
