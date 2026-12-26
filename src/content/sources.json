@@ -534,6 +534,20 @@
       "claim": "Playbook: 11. Physical Security (public USB charging)",
       "verified": "2026-12-23",
       "fingerprint": "d3faefdfd771254dff4ac32a5a93d6824d20cff775ba1308fbb089d421ae1ca7"
+    },
+    {
+      "id": "privacyguides-basics-account-creation",
+      "url": "https://www.privacyguides.org/en/basics/account-creation/",
+      "claim": "Playbook: 2. Identity & Account Foundation (Account Creation)",
+      "verified": "2026-12-25",
+      "fingerprint": "c4b7915638b4c7479132d9544ffb2ef6c85f02fadb51225d5b80c5e0a3ae035d"
+    },
+    {
+      "id": "cisa-using-caution-usb-drives",
+      "url": "https://www.cisa.gov/news-events/news/using-caution-usb-drives",
+      "claim": "Playbook: 10. Social Engineering & Human-Layer Defense (CISA)",
+      "verified": "2026-12-25",
+      "fingerprint": "0687ea2fe25f40f6cfb13bf02213e5002e5968f8ad07063099b89ac330f0a6a2"
     }
   ]
 }

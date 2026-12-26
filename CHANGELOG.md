@@ -15,6 +15,11 @@ that makes the change, not as a separate retroactive pass.
 
 ### Added
 
+- Account recovery and connected accounts (#112): recovery email and phone, testing a
+  recovery code, when to use "Sign in with...", a quarterly check of connected apps, and
+  a Runbook A branch for breaches that leak personal data but no password. Playbook
+  section 10 adds scams that quote leaked details, locked-device requests and found USB
+  drives.
 - Playbook section 11 covers keyless car theft (a car keys row, and what
   ADAC's tests of more than 850 cars found), how to check that a Faraday bag
   actually blocks signals, and why public USB charging is oversold. The

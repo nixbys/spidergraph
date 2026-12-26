@@ -12,6 +12,7 @@ Prevention lives in the [Personal Security Playbook](../playbook/), and the doma
 
 1. **Detect**: Login alert from an unfamiliar location/device, password manager breach-monitor flag, or you clicked something you shouldn't have.
 2. **Contain (first 15 minutes)**: Change the password on the affected account immediately from a known-clean device (one you have no reason to think is infected). If it's your email, do this first, before anything else: email is the recovery path for everything else.
+   - **If the breach notice says no password was exposed:** change the password only if you reused it. Expect scam messages that quote the leaked details, replace the leaked email with an alias, and check people-search sites for the leaked address and phone ([Domain 9](../playbook/#9-osint-digital-footprint)). If an ID or tax number (such as a US Social Security number) leaked, freeze your credit where your country allows it ([Domain 12](../playbook/#12-legal-documentation)) and see Runbook J.
 3. **Eradicate**: Revoke all active sessions/devices on the account. Check and remove any unfamiliar forwarding rules, recovery emails, or connected apps that may have been added.
 4. **Recover**: Re-enable 2FA/hardware key if it was somehow removed. Check every account that uses this one for password recovery: assume lateral compromise (the attacker using this account to get into those too) until verified otherwise.
 5. **Lessons learned**: Was the password unique? If not, that's the actual root cause: fix the password manager gap, not just this one account.
