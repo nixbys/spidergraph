@@ -225,6 +225,8 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- The README demo and the image shown when the site is shared match the current
+  site: the new Stack Builder layout, and seven tools instead of six.
 - The home page counts all 16 sites in the Broker Removal Tracker, not only the ones
   already ticked, so one opt-out no longer reads as 1/1 (100%) (#116).
 - Printed pages use darker status colours that show up on white paper (#114).

@@ -11,7 +11,7 @@ playbook, seven self-audit tools and a recommendations report. There is no backe
 account and no tracking. The name comes from the radar chart that plots your coverage
 across every security domain as one shape.
 
-![Stack Builder demo](public/spidergraph-demo.gif)
+![Stack Builder: choosing a tool for each slot fills the coverage radar from 0% to 100% of the target tier](public/spidergraph-demo.gif)
 
 ## How it differs from the guides it draws on
 
