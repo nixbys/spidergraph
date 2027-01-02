@@ -225,6 +225,10 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Quarterly check (#126): the Playbook no longer lists Optery Ultimate, which the Stack
+  Builder dropped in November; Cryptomator's mobile app is ~$40, not ~$30; and
+  California's DROP covers more than 650 data brokers, which must process requests every
+  30 days from 2027.
 - Runbook G (#125): says you owe nothing in the US when only the card number was used
   (on a debit card, if reported within 60 days of the statement), separately from the
   limits for a lost or stolen card, and adds what to do outside the US.
