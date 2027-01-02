@@ -225,6 +225,9 @@ that makes the change, not as a separate retroactive pass.
 
 ### Fixed
 
+- Runbook G (#125): says you owe nothing in the US when only the card number was used
+  (on a debit card, if reported within 60 days of the statement), separately from the
+  limits for a lost or stolen card, and adds what to do outside the US.
 - Runbook I (Estate / Legacy Access) saves data before closing accounts, and separates
   the tools the owner sets up in advance from what survivors can request. Domain 12 and
   the Digital Legacy Worksheet say what Bitwarden's and Proton's emergency access opens,
